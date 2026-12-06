@@ -20,12 +20,12 @@ public class BenchmarkCommandTests
         try
         {
             var text = Format(new Result(TestMachine, "en", "default", "tokenize,pos", 2000, 100, 3, 50, TestSide(1) with { WarmUps = 3 }, TestSide(2.5) with { WarmUps = 2 },
-                "Stanza 1.15.0, torch 2.14.1, Python 3.12.0", "identical CoNLL-U on both sides"));
+                "Stanza 1.15.1, torch 2.14.1, Python 3.12.0", "identical CoNLL-U on both sides"));
             Assert.Contains("| CPU | Test CPU 9000: 4 cores, 8 logical processors |", text);
             Assert.Contains("| RAM | 15.6 GB |", text);
             Assert.Contains("| .NET | .NET 10.0.0, SIMD Vector256 |", text);
             Assert.Contains("| StanzaSharp | 1.2.3, managed backend |", text);
-            Assert.Contains("| Python Stanza | Stanza 1.15.0, torch 2.14.1, Python 3.12.0 |", text);
+            Assert.Contains("| Python Stanza | Stanza 1.15.1, torch 2.14.1, Python 3.12.0 |", text);
             Assert.Contains("| Run | language en, default package (tokenize,pos); 2,000 words in 100 sentences, median of 3 timed runs after 3 warm-up runs (Stanza 2), the two sides alternating", text);
             Assert.Contains("| Output | identical CoNLL-U on both sides |", text);
             Assert.Contains("| | StanzaSharp | Python Stanza | StanzaSharp's advantage |", text);
@@ -163,7 +163,7 @@ public class BenchmarkCommandTests
         var output = new StringWriter();
         Assert.Equal(0, BenchmarkCommand.Run(["--quick", "--models", Repo.StanzaModels, "--python", PythonStanzaFactAttribute.Python], "usage", output));
         var text = output.ToString();
-        Assert.Contains("| Python Stanza | Stanza 1.15.0, torch ", text);
+        Assert.Contains("| Python Stanza | Stanza 1.15.1, torch ", text);
         Assert.Contains("| Output | identical CoNLL-U on both sides |", text);
         Assert.Contains("| | StanzaSharp | Python Stanza | StanzaSharp's advantage |", text);
     }

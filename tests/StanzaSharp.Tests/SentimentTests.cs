@@ -228,7 +228,7 @@ public class SentimentTests(ITestOutputHelper output, SharedPipelines pipelines,
         using var nlp = Pipeline.Load(Repo.Models, new PipelineOptions { Processors = "tokenize,mwt,pos,constituency,sentiment", Backend = Repo.PipelineBackendFor(managed) });
         var conllu = Conllu.Write(nlp.Process("I love it. I don't like this movie at all."));
 
-        // Python Stanza 1.15.0 with processors="tokenize,mwt,pos,constituency,sentiment".
+        // Python Stanza 1.15.1 with processors="tokenize,mwt,pos,constituency,sentiment".
         Assert.StartsWith("""
             # text = I love it.
             # sent_id = 0
