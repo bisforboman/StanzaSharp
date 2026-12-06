@@ -26,6 +26,11 @@ The managed (C# SIMD) backend: the owner's decisions, the backend seam per proce
       constructor: a name and a `Func<BackendModels>`; `ToString` = the name) has only `Managed` in the main package;
       `CudaBackend.Create(deviceIndex, disableTf32)` ("Cuda:N") and `CudaBackend.Cpu` ("TorchSharp") are in
       StanzaSharp.Cuda (owner, 2026-10-09: the CPU option stays public). Tests: `Repo.PipelineBackendFor`.
+  - Attention's exp (owner, 2026-12-06, #281/#290): `ManagedTransformer`'s attention takes its softmax numerators from
+    the managed polynomial `Exp` (GELU's) on every path instead of `Math.Exp`, the C runtime's (1.33× → 1.19× ONNX
+    Runtime on MiniLM, 1 thread). About 16% of its results are one double ulp from `Math.Exp`'s; no output state changed
+    on round 51's texts, and attention no longer depends on the platform's libm
+    (docs/performance/round-51-small-width-encoder.md).
 - **Status:** Phase 0 (kernels), Phase 1 (seam; tokenize and mwt ported) and Phase 2 (ner, pos, depparse, sentiment,
   lemma, constituency; `CharlmCache` backend-neutral) are done: every processor of both packages runs managed, and a
   managed pipeline loads no TorchSharp charlms. `docs/backends.md` has the design, the Cuda split plan, exactness, speed and
