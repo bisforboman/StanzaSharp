@@ -90,9 +90,12 @@ pos=lines_kb-swedish-bert,depparse=lines_kb-swedish-bert`.
 NER has the eight SUC types: `PER`, `LOC`, `ORG`, `TME` (time expressions), `MSR` (measures), `WRK` (works),
 `EVN` (events) and `OBJ` (objects).
 
-Stanza also has an NER model trained on the officially licensed SUC 3.0 (`suc3licensed`). StanzaSharp doesn't offer it;
-whether to is the owner's decision ([#280](https://github.com/bisforboman/StanzaSharp/issues/280)). What was found
-(2026-11-16):
+Stanza also has an NER model trained on the officially licensed SUC 3.0 (`suc3licensed`). StanzaSharp doesn't offer it
+(owner's decision, 2026-12-06, [#280](https://github.com/bisforboman/StanzaSharp/issues/280)). It was evaluated and
+matches Python Stanza byte for byte, but it doesn't help the masking use case (it leaks more names than `suc3shuffle`),
+its labels differ from every other Swedish NER, and the SUC licence's own text is unverified. The findings
+([#280](https://github.com/bisforboman/StanzaSharp/issues/280#issuecomment-6931931154), recorded in
+[#285](https://github.com/bisforboman/StanzaSharp/pull/285)), from 2026-11-16:
 
 - **Licence.** Stanford publishes `models/ner/suc3licensed.pt` in the same public, ungated repository as the other
   Swedish models, under the same `license: apache-2.0` model card. The training data is SUC 3.0 in its original order,
