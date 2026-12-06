@@ -1,7 +1,7 @@
 name: Benchmark
 
 # StanzaSharp vs Python Stanza on every free GitHub-hosted runner: `stanzasharp benchmark` (built from the checked-out
-# commit) with Python Stanza 1.15.0 next to it. Manual (Actions > Benchmark > Run workflow, or
+# commit) with Python Stanza 1.15.1 next to it. Manual (Actions > Benchmark > Run workflow, or
 # `gh workflow run benchmark.yml [-f lang=de]`), and nightly.yml's quick run of the runner matrix every night (owner's
 # decision, 2026-10-18); never on pushes or pull requests, and never a required check.
 # Free standard runners only (owner's rule): no larger or paid runners.

@@ -1,3 +1,4 @@
+using System.Buffers;
 using System.Text.Json.Nodes;
 using StanzaSharp.Nn;
 using StanzaSharp.Nn.Managed;
@@ -16,9 +17,15 @@ internal sealed class LemmaClassifier : IDisposable
 {
     private readonly string[] _labels;
     private readonly Dictionary<string, int> _uposToId, _known = [];
+    private readonly int _unknownWord, _unknownUpos;
     private readonly HashSet<string> _targetWords, _targetUpos;
     private readonly Pretrain _pretrain;
     private readonly ILemmaClassifierNet _net;
+
+    // stanza/models/common/vocab.py
+    private const string Unk = "<UNK>";
+    private const int PadId = 0, UnkId = 1;
+    private static readonly string[] VocabPrefix = ["<PAD>", Unk, "<EMPTY>", "<ROOT>"];
 
     /// <param name="node">The checkpoint's <c>contextual[i]</c> (get_save_dict).</param>
     /// <param name="net">Builds the network from the checkpoint and the node's state dict (a backend's).</param>
@@ -38,10 +45,17 @@ internal sealed class LemmaClassifier : IDisposable
             _labels[id!.GetValue<int>()] = label;
         _uposToId = node["upos_to_id"]!.AsObject().ToDictionary(kv => kv.Key, kv => kv.Value!.GetValue<int>());
 
-        // known_word_map = {word: idx for idx, word in enumerate(known_words)}: 0-based (the first word shares row 0, the
-        // padding row, with unknown words) and the last of a repeated word wins, as in Stanza.
+        // utils.unknown_upos_id: a tag the classifier never saw (only pretagged non-UD tags can be one) gets <UNK>'s id, or,
+        // in a classifier from before the VOCAB_PREFIX convention, which has no <UNK>, PAD_ID (0, the untrained padding row).
+        _unknownUpos = _uposToId.GetValueOrDefault(Unk, PadId);
+
+        // known_word_map: a classifier whose known_words start with VOCAB_PREFIX maps the words after it and gives unknown
+        // words UNK_ID; an older one numbers known_words from 0 (the first word shares row 0, the padding row, with unknown
+        // words). The last of a repeated word wins, as in Stanza.
         var known = Checkpoint.Strings(node["known_words"]);
-        for (int i = 0; i < known.Length; i++)
+        bool prefixed = known.Length >= VocabPrefix.Length && known.AsSpan(0, VocabPrefix.Length).SequenceEqual(VocabPrefix);
+        _unknownWord = prefixed ? UnkId : PadId;
+        for (int i = prefixed ? VocabPrefix.Length : 0; i < known.Length; i++)
             _known[known[i]] = i;
         _targetWords = [.. Checkpoint.Strings(node["target_words"])];
         _targetUpos = [.. Checkpoint.Strings(node["target_upos"])];
@@ -84,10 +98,10 @@ internal sealed class LemmaClassifier : IDisposable
             {
                 var lower = PyString.Lower(words[t].Text);
                 ids[r * width + t] = _pretrain.UnitToId(lower);
-                deltaIds[r * width + t] = _known.GetValueOrDefault(lower);
-                uposIds[r * width + t] = words[t].Upos is { } upos && _uposToId.TryGetValue(upos, out var id)
-                    ? id
-                    : throw new InvalidOperationException($"The contextual lemma classifier has no UPOS '{words[t].Upos}' (word '{words[t].Text}')");
+                deltaIds[r * width + t] = _known.GetValueOrDefault(lower, _unknownWord);
+
+                // convert_tags: upos_to_id.get(tag, unknown_upos_id). A word without a UPOS reaches it as None, unknown too.
+                uposIds[r * width + t] = words[t].Upos is { } upos && _uposToId.TryGetValue(upos, out var id) ? id : _unknownUpos;
             }
         }
 
@@ -115,8 +129,8 @@ internal interface ILemmaClassifierNet : IDisposable
 {
     /// <summary>
     /// LemmaClassifierLSTM.forward on one batch: [pretrain + delta embedding | UPOS embedding | forward charlm | backward
-    /// charlm] per word, the biLSTM over the whole padded width (Stanza packs every row at the padded length, so padding
-    /// reaches the backward direction), the output at each row's target position, then the MLP.
+    /// charlm] per word, the biLSTM packed at each row's sentence length (since Stanza 1.15.1; 1.15.0 packed every row at
+    /// the padded width, so padding reached the backward direction), the output at each row's target position, then the MLP.
     /// </summary>
     /// <param name="sentences">Each row's word texts (a sentence with two targets is two rows).</param>
     /// <param name="ids">[batch, width] pretrain ids of the lowercased words, padded with 0.</param>
@@ -173,41 +187,53 @@ internal sealed unsafe class ManagedLemmaClassifierNet : ILemmaClassifierNet
         for (int i = 1; i < n; i++)
             first[i] = first[i - 1] + sentences[i - 1].Count;
 
-        // The input rows, time-major (word (i, t) is row t·n + i): padding gets the pretrain's and the delta's row 0, UPOS
-        // row 0 and zero charlms, as pad_sequence pads the ids with 0 and the charlm outputs with zeros.
-        void Fill(int r0, int r1, float* x)
+        // pack_padded_sequence(..., enforce_sorted=False) at each row's sentence length: the packed rows, time-major with
+        // the longest rows first (step t holds the batchSizes[t] rows longer than t), so neither direction sees padding.
+        long[] lengths = [.. sentences.Select(s => (long)s.Count)];
+        var order = Enumerable.Range(0, n).OrderByDescending(i => lengths[i]).ToArray();
+        var batchSizes = PackedLstm.BatchSizes(lengths);
+        int packedRows = batchSizes.Sum(), h2 = _lstm.OutputSize;
+        var x = ArrayPool<float>.Shared.Rent(packedRows * _inSize);
+        var y = ArrayPool<float>.Shared.Rent(packedRows * h2);
+        var hidden = new float[n * h2];
+        try
         {
             var vectors = _pretrain.CpuVectors();
-            for (int r = r0; r < r1; r++)
+            for (int t = 0, row = 0; t < batchSizes.Length; t++)
             {
-                int i = r % n, t = r / n, k = i * width + t;
-                var dst = new Span<float>(x + (long)(r - r0) * _inSize, _inSize);
-                var pre = vectors.Slice((int)ids[k] * _dim, _dim);
-                var delta = _delta.AsSpan((int)deltaIds[k] * _dim, _dim);
-                for (int d = 0; d < _dim; d++)
-                    dst[d] = pre[d] + delta[d];
-                _upos.AsSpan((int)uposIds[k] * _uposDim, _uposDim).CopyTo(dst[_dim..]);
-                var charlms = dst[(_dim + _uposDim)..];
-                if (t < sentences[i].Count)
+                for (int r = 0; r < batchSizes[t]; r++, row++)
                 {
-                    forward.AsSpan((first[i] + t) * dim, dim).CopyTo(charlms);
-                    backward.AsSpan((first[i] + t) * dim, dim).CopyTo(charlms[dim..]);
-                }
-                else
-                {
-                    charlms.Clear();
+                    int i = order[r], k = i * width + t;
+                    var dst = x.AsSpan(row * _inSize, _inSize);
+                    var pre = vectors.Slice((int)ids[k] * _dim, _dim);
+                    var delta = _delta.AsSpan((int)deltaIds[k] * _dim, _dim);
+                    for (int d = 0; d < _dim; d++)
+                        dst[d] = pre[d] + delta[d];
+                    _upos.AsSpan((int)uposIds[k] * _uposDim, _uposDim).CopyTo(dst[_dim..]);
+                    forward.AsSpan((first[i] + t) * dim, dim).CopyTo(dst[(_dim + _uposDim)..]);
+                    backward.AsSpan((first[i] + t) * dim, dim).CopyTo(dst[(_dim + _uposDim + dim)..]);
                 }
             }
+
+            _lstm.ForwardPacked(x.AsSpan(0, packedRows * _inSize), _inSize, batchSizes, y, ct);
+
+            // Each row's output at its target word: packed row start[t] + rank.
+            var start = new int[batchSizes.Length];
+            for (int t = 1; t < start.Length; t++)
+                start[t] = start[t - 1] + batchSizes[t - 1];
+            for (int r = 0; r < n; r++)
+            {
+                int i = order[r];
+                y.AsSpan((start[positions[i]] + r) * h2, h2).CopyTo(hidden.AsSpan(i * h2));
+            }
+        }
+        finally
+        {
+            ArrayPool<float>.Shared.Return(x);
+            ArrayPool<float>.Shared.Return(y);
         }
 
-        int h2 = _lstm.OutputSize;
-        var z = new float[n * width * h2]; // batch-major: row i·width + t
-        _lstm.ForwardUnpacked(n, width, Fill, z, ct, lengths: [.. sentences.Select(s => s.Count)]);
-
-        // The target word's output, then Linear, ReLU, Linear.
-        var hidden = new float[n * h2];
-        for (int i = 0; i < n; i++)
-            z.AsSpan((i * width + positions[i]) * h2, h2).CopyTo(hidden.AsSpan(i * h2));
+        // Linear, ReLU, Linear.
         var (w0, b0) = _mlp[0];
         var mid = Gemm.Run(hidden, n, w0, b0);
         for (int k = 0; k < mid.Length; k++)

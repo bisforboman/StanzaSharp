@@ -1,6 +1,6 @@
 # StanzaSharp
 
-A native C# port of the inference side of [Stanza](https://github.com/stanfordnlp/stanza) 1.15.0, Stanford's
+A native C# port of the inference side of [Stanza](https://github.com/stanfordnlp/stanza) 1.15.1, Stanford's
 PyTorch-based NLP library. It runs Stanza's own pretrained models on a managed backend (C# SIMD kernels, the default)
 or through TorchSharp (the opt-in `StanzaSharp.Cuda` package), with output byte-identical to Python Stanza.
 

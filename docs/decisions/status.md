@@ -123,6 +123,15 @@ since 1.0, and every processor also has a managed net (see "Managed backend"), t
   byte for byte: 13 files, 8401 words, 650 of them through the seq2seq model (868 before the re-upload of 2026-10-30). It mirrors
   LemmaProcessor: dictionary skip, DeltaVocab, `batch_size` 50 batches sorted like `sort_all`, greedy
   decoding, edits, `<UNK>` fallback, and the `Word.lemma` setter turning `_` into null.
+  - Stanza 1.15.1 (adopted 2026-12-06, #279, owner's decision): trainer.postprocess blanks a seq2seq prediction as long
+    as `max_dec_len` (in code points; the decoder never ended it), so the word is its own lemma unless the edit class
+    says otherwise (English `lemma=combined_charlm`: `19,250,000`, which 1.15.0 lemmatized as `1925` and 46 zeros).
+  - Deliberate difference (owner's decision, 2026-12-06): Stanza 1.15.1's lemma result cache (`lemma_store_results`, on by
+    default: an LRU of 10,000 `(word, UPOS)` → lemma answers per Pipeline, kept across calls, contextual-classifier
+    words excluded) is not ported. It is mutable processor state, which the thread-safety rule forbids, so StanzaSharp
+    computes every word in every call. The lemmas are the same: a remembered answer is the seq2seq's own for that word
+    and tag, so only a seq2seq batch's makeup (which words skip it) differs, and that has moved no lemma in the golden
+    data, which Stanza made with the cache on.
 - `Ner.NerTagger` (processor `ner`, requires only tokenize: it reads token text, like Stanza) sets
   `Token.Ner` (BIOES) and `Sentence.Entities` (`Entity`: Text, Type, StartChar, EndChar, Tokens;
   `Document.Entities` concatenates them). `tests/golden/ner/` is reproduced byte for byte: 13 files,

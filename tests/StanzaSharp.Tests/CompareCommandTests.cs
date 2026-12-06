@@ -173,7 +173,7 @@ public class CompareCommandTests
 
     /// <summary>
     /// The tables built from the embedded stanza_resources.json (StanzaResources) agree with the file read on its own: the
-    /// Stanza release ModelDownloader pins, each package's models, each model and its dependencies, and each file's pinned SHA-256 (model_sha256.json). A language's entry
+    /// resources version ModelDownloader pins, each package's models, each model and its dependencies, and each file's pinned SHA-256 (model_sha256.json). A language's entry
     /// is regenerated as docs/decisions/packaging-and-releases.md says (tables from resources.json).
     /// </summary>
     [Theory]
@@ -182,7 +182,7 @@ public class CompareCommandTests
     {
         using var resource = typeof(Pipeline).Assembly.GetManifestResourceStream("stanza_resources.json")!;
         using var json = JsonDocument.Parse(resource);
-        Assert.Equal(ModelDownloader.StanzaVersion, json.RootElement.GetProperty("stanza_version").GetString());
+        Assert.Equal(ModelDownloader.ResourcesVersion, json.RootElement.GetProperty("stanza_version").GetString());
         var resources = json.RootElement.GetProperty(language);
         using var sha256Resource = typeof(Pipeline).Assembly.GetManifestResourceStream("model_sha256.json")!;
         using var sha256Json = JsonDocument.Parse(sha256Resource);

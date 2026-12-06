@@ -1,4 +1,4 @@
-{"transformer": "roberta-base", "transformers": "5.20.1", "tokenizers": "0.23.3", "stanza": "1.15.0", "cases": [
+{"transformer": "roberta-base", "transformers": "5.20.1", "tokenizers": "0.23.3", "stanza": "1.15.1", "cases": [
 {"words":["Barack","Obama","was","born","in","Hawaii","."],"ids":[0,4282,1284,21,2421,11,6467,479,2],"word_ids":[-1,0,1,2,3,4,5,6,-1]},
 {"words":["He","was","elected","president","in","2008","."],"ids":[0,91,21,2736,394,11,2266,479,2],"word_ids":[-1,0,1,2,3,4,5,6,-1]},
 {"words":["I","do","n't","think","it","'s","going","to","rain","today",",","but","we","'ll","see","."],"ids":[0,38,109,295,75,206,24,128,29,164,7,1895,452,2156,53,52,128,890,192,479,2],"word_ids":[-1,0,1,2,2,3,4,5,5,6,7,8,9,10,11,12,13,13,14,15,-1],"positions":[0,1,2,4,5,6,8,9,10,11,12,13,14,15,17,18,19,20]},

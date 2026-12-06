@@ -27,6 +27,30 @@ Packages, the public API, downloads, versions and the release process, with the 
   included) and de lemma models byte for byte like Stanza 1.15.1. TorchSharp 0.107.0 / libtorch 2.10.0 are still the
   latest and dotnet/TorchSharp#1583 is still open, so the `Scalars` workaround stays. The report is on #279.
 
+- Stanza 1.15.1 (owner's decisions, 2026-12-06, on #279's re-check; its own PR): `tools/requirements.txt` pins stanza
+  1.15.1 (torch stays 2.14.1), `ModelDownloader.StanzaVersion` is `1.15.1` (`compare`/`benchmark` ask for it) and every
+  golden set was regenerated with it (`make_golden.py`, every mode, en, de and `languages/`). Its resources version is
+  still 1.15.0 (`__resources_version__`; `ModelDownloader.ResourcesVersion`, the embedded resources.json and the
+  `stanza-<lang>` tags), so the pinned models, resources.json and SHA-256s do not change. Ported: (1) the lemmatizer
+  blanks a seq2seq prediction as long as `max_dec_len`, so it falls back to the word (b3613a49; status.md, "Lemma");
+  (2) coref's representative text is joined by each token's `spaces_after` (8772e02f: `$4.50`, `HARBORVIEW, Ore.`; we
+  had reproduced 1.15.0's single spaces on purpose; scope.md); (4) the contextual lemma classifier maps a UPOS it never
+  saw to `<UNK>`, or the padding id in an older classifier, instead of throwing (1.15.0 raised a `KeyError`), and reads
+  the `VOCAB_PREFIX` word ids of newly trained classifiers. Not in the re-check but in the same release and ported with
+  it: the classifier's biLSTM is packed at each row's sentence length (1.15.0 ran every row over the padded width), so a
+  row's logits no longer depend on its batch (checkpoint-findings.md). What moved in the golden data: coref's
+  representative texts (English, German, the roberta-large models; Spanish and French, #282, merged in and
+  regenerated with `--language-coref-only`: `retrasado,`, `L'un d'eux`), two lemmas (`atis_charlm` on a URL, German's
+  65-letter compound in `lemma/words.json`) and the classifier's logits (by up to 0.057; none of its 33 decisions, 39 on
+  `default_accurate`). Everything else was bit for bit the same apart from the version stamps, but for float noise from
+  the machine in a few score files, all within the tolerances (English and German sentiment logits, up to 4.5e-5;
+  German's `intermediates.safetensors`, up to 3e-5). Not ported (3): the lemma result cache (on by
+  default in 1.15.1, per Pipeline): mutable processor state, which the thread-safety rule forbids; a deliberate
+  difference (status.md, "Lemma"). Dutch keeps `alpino` as its default and does not follow 1.15.1's switch to
+  `combined` (scope.md). No public API change. `stanzasharp compare` against 1.15.1 on the en, de and sv defaults
+  (`docs/spot-check/default.txt`, `de.txt`, four Swedish news sentences): identical CoNLL-U. The re-uploaded models (en
+  pos/lemma, de lemma) are a separate decision and PR, stacked on this one.
+
 - Vulnerable packages (owner's decision, 2026-11-06, asked with the question prompt, for all of the owner's repositories.
   Q1 "A vulnerable NuGet package (direct or transitive) should fail which builds?", options "Every build (Recommended)",
   "CI and release only", "Release only"; answer "Every build". Q2 "Add the weekly check that opens an issue when main

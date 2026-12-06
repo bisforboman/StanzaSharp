@@ -91,9 +91,10 @@ start and end are its empty word's `Id`), `CorefAttachment(Chain, IsStart, IsEnd
 mention's empty word start and end but never representative). `Conllu` and `Json` write both as Stanza does
 (`coref_chains=` last in MISC; JSON's `coref_chains` after `end_char`, `[]` for a word in no mention once coref ran) and
 read them back, rebuilding the chains from the marks: mentions from each mention's first and last word, in document
-order, the representative from its marks and its text as `extract_text` builds it. That text joins the pieces with
-single spaces whatever the spacing (`$ 4.50`, `HARBORVIEW , Ore.`): Stanza reads the spacing from `token.misc`, which is
-empty in its documents. Golden `tests/golden/coref/` (`make_golden.py --coref-only`, 1.3 MB): Stanza's coref
+order, the representative from its marks and its text as `extract_text` builds it. That text joined the pieces with
+single spaces whatever the spacing (`$ 4.50`, `HARBORVIEW , Ore.`): Stanza 1.15.0 read the spacing from `token.misc`,
+which is empty in its documents. (Since Stanza 1.15.1, adopted 2026-12-06 in #279, it joins them by each token's
+`spaces_after`: `$4.50`, `HARBORVIEW, Ore.`; docs/decisions/scope.md.) Golden `tests/golden/coref/` (`make_golden.py --coref-only`, 1.3 MB): Stanza's coref
 (`COREF_PROCESSORS`: the default package's tokenize, mwt and pos, `udcoref_xlm-roberta-lora`) on corpus.txt and every
 validation text, 1,674 chains and 2,208 mentions (`<name>.conllu`, `<name>.chains.json`, `validation_dialogue.str.json`),
 and `crafted.*`, chains set by hand with empty words, since the English model predicts no zero mentions (nested mentions,

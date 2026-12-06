@@ -2,7 +2,7 @@
 
 StanzaSharp runs Stanza's Swedish models in plain .NET: tokenization, part-of-speech tags and morphological features,
 lemmas, dependency parsing and named entities, with no Python and no native libraries. On Swedish text the output is the
-same as Python Stanza 1.15.0's, byte for byte (`tests/golden/languages/sv`, checked by CI's nightly `languages` job).
+same as Python Stanza 1.15.1's, byte for byte (`tests/golden/languages/sv`, checked by CI's nightly `languages` job).
 
 **Before you build a product on it, read [Licences](#licences):** the Swedish tagger, parser and NER read word vectors
 whose licence is CC BY-NC-SA 4.0 (non-commercial).

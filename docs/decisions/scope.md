@@ -24,6 +24,10 @@ What StanzaSharp ports and supports, with the owner's decisions behind each part
   language: `python tools/stanza_resources.py add LANG` (its entry and the `Revisions` commit, the same day), a
   `SupportedPackages`/`DefaultOnly` entry, its `text.txt` and golden (`--languages-only --languages LANG`), `docs`;
   run `stanzasharp compare` against Python Stanza first (it finds what breaks). `benchmark` has texts for en and de only.
+  Dutch keeps `alpino` as its `default` (owner's decision, 2026-12-06, #279): Stanza 1.15.1's `default_packages.py`
+  makes Dutch's default `combined`, and Stanford's resources.json followed with a re-upload (2026-11-11/12: a new
+  `combined` package without MWT), but the pinned `nl` commit and its resources.json entry keep `alpino`, and so does
+  StanzaSharp for now. `compare` runs Stanza with the shipped resources.json, so both sides use `alpino`.
   The sweep (2026-10-30; owner's decisions: the zero-code languages first, then a PR per fix group; nightly all of them,
   a batch at a time; the sweep's short texts as golden): every other Stanza language's `default` through `compare`. 79
   matched byte for byte and ship with `default` only (`Pipeline.DefaultOnly`; their text 2–3 sentences, the historical
@@ -278,8 +282,10 @@ What StanzaSharp ports and supports, with the owner's decisions behind each part
     `Words`, `WordCount` or `Dependencies`). `Conllu`/`Json` write empty words after word `i` (inside an MWT too, `0.m`
     first; no dummy head) and `coref_chains=` last in MISC / `coref_chains` after `end_char`, and read both back:
     `CorefLinks.Rebuild` makes each chain's mentions from first/last-word marks (document order), the representative from
-    its last word's `repr` mark, its text as `extract_text` (pieces joined by single spaces: Stanza reads the spacing from
-    an empty `token.misc`). A word whose text is `_` keeps lemma `_` (Stanza's lemma setter). Golden `tests/golden/coref/`
+    its last word's `repr` mark, its text as `extract_text` (each piece followed by its token's `spaces_after`, a word inside a
+    multi-word token by none, the last piece's dropped: `$4.50`, `HARBORVIEW, Ore.`; Stanza 1.15.1, adopted 2026-12-06,
+    #279. 1.15.0 read the spacing from an empty `token.misc`, which always gave one space, and StanzaSharp reproduced
+    that until then: `$ 4.50`). A word whose text is `_` keeps lemma `_` (Stanza's lemma setter). Golden `tests/golden/coref/`
     (`make_golden.py --coref-only`; `electra_locally` also serves XLM-R and coref's own `load_tokenizer`): corpus +
     validation texts and `crafted.*` (chains set by hand with empty words); `CorefDocumentTests`, no models.
   - Coref PR (c), the processor (owner's decisions 2026-10-20: Q1 main package, Q2 opt-in processor, Q6 the default

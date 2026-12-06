@@ -7,7 +7,7 @@
 C# port of Stanza's inference pipelines for 108 languages ([docs/languages.md](docs/languages.md); tokenize, mwt, pos, lemma, depparse, ner, sentiment,
 constituency, and the optional coref).
 It runs Stanza's own pretrained models in plain .NET code, with no native dependencies. On the golden test texts
-(845 English and 181 German sentences, about 10 in each other language), the output is byte-identical to Python Stanza 1.15.0, on Linux, Windows and
+(845 English and 181 German sentences, about 10 in each other language), the output is byte-identical to Python Stanza 1.15.1, on Linux, Windows and
 macOS, x64 and Arm64.
 [docs/verification.md](docs/verification.md) shows what is compared, how, and how to check it on your own text.
 
@@ -160,19 +160,19 @@ runs in CI.
 
 ### Check it yourself
 
-`stanzasharp compare FILE` runs Python Stanza 1.15.0 and StanzaSharp on your own text, with the same model files
+`stanzasharp compare FILE` runs Python Stanza 1.15.1 and StanzaSharp on your own text, with the same model files
 (checksum-checked), and tells you whether the CoNLL-U output is identical or shows the first difference. It needs Python
-with `pip install stanza==1.15.0`:
+with `pip install stanza==1.15.1`:
 
 ```
 stanzasharp download models/stanza/en
 stanzasharp compare my-text.txt                   # --lang de, --package, --processors, --models DIR, --python PATH
 ```
 ```
-Stanza 1.15.0 (Python) and StanzaSharp on my-text.txt
+Stanza 1.15.1 (Python) and StanzaSharp on my-text.txt
   language:    en
   package:     default (tokenize,mwt,pos,lemma,constituency,depparse,sentiment,ner)
-  models:      /home/me/models/stanza/en: the same 11 files on both sides, checksums match Stanza 1.15.0's
+  models:      /home/me/models/stanza/en: the same 11 files on both sides, checksums match Stanza 1.15.1's
   text:        10 sentences, 140 words
   Stanza:      loaded in 10.4 s, processed in 25.3 s
   StanzaSharp: loaded in 5.8 s, processed in 14.4 s
@@ -191,7 +191,7 @@ The transformer models (`--package default_accurate`, the `_electra-large` model
 transformer from `DIR/transformer/`, where `download` puts it, so nothing is downloaded.
 
 `stanzasharp benchmark` measures speed on your machine: load time, each processor, words/s, one-sentence calls (median
-and p90) and peak memory on a built-in English text (2,009 words; `--lang de`: a German one), and, if Python Stanza 1.15.0 is installed, Stanza on the same text
+and p90) and peak memory on a built-in English text (2,009 words; `--lang de`: a German one), and, if Python Stanza 1.15.1 is installed, Stanza on the same text
 with the same models, so you see the ratio on your own hardware. It prints a Markdown block with the CPU, cores, RAM,
 OS, .NET and SIMD path, ready to paste into an issue. About two minutes with Python on 4 cores; `--quick` for a smoke
 test. See [docs/performance.md](docs/performance.md#run-it-yourself).

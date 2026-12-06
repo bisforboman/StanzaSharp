@@ -92,7 +92,7 @@
 20	info@example.com	Info@exame	PROPN	_	Number=Sing	19	_	_	SpaceAfter=No|start_char=394|end_char=410
 21	,	,	ADP	_	_	20	_	_	start_char=410|end_char=411
 22	visited	visit	VERB	_	Tense=Past|VerbForm=Fin	21	_	_	start_char=412|end_char=419
-23	https://www.example.org/about	Tttps:/weutoutoutoutoutoutoutoutoutoutoutoutoutout	PROPN	_	Number=Sing	22	_	_	start_char=420|end_char=449
+23	https://www.example.org/about	https://www.example.org/about	PROPN	_	Number=Sing	22	_	_	start_char=420|end_char=449
 24	yesterday.	yesterday	ADV	_	Degree=Pos	23	_	_	SpacesAfter=\n\n|start_char=450|end_char=460
 
 # text = Mary's sister wouldn't have gone if she'd known that the meeting, which was scheduled for 3 p.m. on Friday, had been cancelled; nobody told her. Wow... that's amazing!!

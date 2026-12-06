@@ -35,12 +35,18 @@ What the English checkpoints actually use (Stanza 1.15.0). Port only these paths
     lowercased, `target_upos`). Each runs **once per document**, every target word a row with its whole sentence,
     padded (ids 0) to the longest; argmax replaces the lemma. Per word [conll17 row of the lowercased word +
     `delta_embedding` row | `upos_emb` 20 | forward charlm | backward charlm] (2168; build_char_representation over the
-    word texts, no simplify_punct), a 1-layer biLSTM 2×128 **unpacked** (Stanza packs every row at the padded width:
-    `lengths` iterates the padded tensor), the output at the target, MLP 256 → 64 → ReLU → 2. Delta ids are 0-based
-    (`enumerate(known_words)`, so the first word shares the padding row with unknowns; a repeated word's last index
-    wins). The lemma model's resources.json dependencies add conll17, so `BackendModels.Lemma` takes a pretrain. Net
-    seam `ILemmaClassifierNet` (`LemmaClassifierNet` / `ManagedLemmaClassifierNet`: `ManagedLstm.ForwardUnpacked`,
-    `Gemm`; no new kernel). Not ported (unused): attention (`num_heads` > 0), no-charlm, the transformer variant.
+    word texts, no simplify_punct), a 1-layer biLSTM 2×128 packed at each row's sentence length (Stanza 1.15.1,
+    `enforce_sorted=False`; 1.15.0 packed every row at the padded width, since its `lengths` iterated the padded tensor,
+    so padding reached the backward direction and a row's logits depended on its batch), the output at the target, MLP
+    256 → 64 → ReLU → 2. Delta ids: a classifier whose `known_words` start with `VOCAB_PREFIX` (`<PAD>`, `<UNK>`,
+    `<EMPTY>`, `<ROOT>`; the ones trained since 1.15.1) maps the words after it and gives unknown words `UNK_ID`; an older
+    one numbers them from 0 (`enumerate(known_words)`, so the first word shares the padding row with unknowns). A
+    repeated word's last index wins. A UPOS tag the classifier never saw (`convert_tags`, 1.15.1) gets `<UNK>`'s id, or
+    in an older classifier, which has none, the padding id 0; 1.15.0 raised a `KeyError` and StanzaSharp threw. The
+    pinned classifiers know all 17 UD tags, so only pretagged non-UD tags reach this. The lemma model's resources.json
+    dependencies add conll17, so `BackendModels.Lemma` takes a pretrain. Net seam `ILemmaClassifierNet`
+    (`LemmaClassifierNet`: `Rnn.RunPackedAt`; `ManagedLemmaClassifierNet`: `ManagedLstm.ForwardPacked`, `Gemm`; no new
+    kernel). Not ported (unused): attention (`num_heads` > 0), no-charlm, the transformer variant.
   - `copy`: a copy gate mixes the vocab distribution with attention over the source chars (minus the
     POS step), scattered onto char ids. Characters missing from the vocab get ids past it (DeltaVocab,
     built per document over the model's words in code point order), so they can be copied.
