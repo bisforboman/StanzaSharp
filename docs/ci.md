@@ -58,7 +58,11 @@ How `.github/workflows/` test and publish StanzaSharp, and the decisions behind 
       pull request only with the transformer's paths (above); the matrix is `fromJSON(needs.changes.outputs.shards)`, so
       a shard left out is absent, not skipped (a skipped shard would fail `golden`).
       Its first step frees disk (the image's Android SDK, GHC, Swift): with every model cache restored, the downloads
-      filled an older runner image's disk (2026-11-03, 30 MB left).
+      filled an older runner image's disk (2026-11-03, 30 MB left). `tools/ci-models.sh transformer` also fetches
+      Spanish and French coref's tagger models (#282; owner's decision, 2026-12-06: shard 4, not nightly only): their
+      `default` tokenize, mwt and pos (about 370 MB), with XLM-R and the coref `.pt` linked from en's, so no second copy;
+      `TransformerCorefTests` runs them on both backends (about 30 s). Their golden data
+      (`tests/golden/languages/*/coref/`) is one of the paths that bring the shard into a pull request.
     - 1: the complement of 2, 3 and 4 (ConcurrencyTests' cancellation cases and every other class, new ones too):
       123 tests, 14.6 min. So the union is always the whole suite, each test once (checked with `--list-tests`).
     - Expected wall per shard on full: ~12–15 min (was 38–44 for one job); light: ~4–6 min.

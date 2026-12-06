@@ -104,6 +104,9 @@ Reads <out>/corpus.txt and writes:
                         the smaller languages' golden data (owner's decision, 2026-10-30: one hand-written text each, CoNLL-U
                         only): every package of LANGUAGES on languages/<lang>/text.txt, with the resources.json StanzaSharp
                         embeds (src/StanzaSharp/stanza_resources.json; `--languages-only`, some of them with `--languages`)
+  languages/<lang>/coref/<name>.conllu + .chains.json
+                        Spanish and French coref (#282): COREF_PROCESSORS on each languages/<lang>/coref/*.txt of
+                        COREF_LANGUAGES (`--language-coref-only`)
   pt/tiny_{legacy,zip}.pt + their stanza_convert.py output (.json/.safetensors)
                         small checkpoints in both torch.save formats for the C# .pt loader tests;
                         `python tools/make_golden.py --pt-only` regenerates just these
@@ -1446,6 +1449,34 @@ def write_coref_golden(models, out):
 
 
 
+# Spanish and French coref (#282; owner's decision, 2026-12-06): the same multilingual model as en and de, after the
+# languages' own default tokenize, mwt and pos (COREF_PROCESSORS' names: combined_nocharlm, combined, combined_charlm).
+COREF_LANGUAGES = ["es", "fr"]
+
+
+def write_language_coref_golden(models, out):
+    """
+    languages/<lang>/coref/<name>.conllu ("{:C}") and <name>.chains.json (doc.coref): Stanza's coref (COREF_PROCESSORS) on
+    each languages/<lang>/coref/*.txt for COREF_LANGUAGES (`--language-coref-only`; models in <models>/<lang>, XLM-R read
+    from <models>/en/transformer/, electra_locally).
+    """
+    electra_locally(models)
+    resources = str(Path(__file__).resolve().parent.parent / "src" / "StanzaSharp" / "stanza_resources.json")
+    for lang in COREF_LANGUAGES:
+        folder = out / "languages" / lang / "coref"
+        nlp = stanza.Pipeline(lang, dir=models, package=None, processors=COREF_PROCESSORS, download_method=None,
+                              resources_filepath=resources, use_gpu=False, logging_level="WARN")
+        for path in sorted(folder.glob("*.txt")):
+            with torch.no_grad():
+                doc = nlp(path.read_bytes().decode("utf-8"))
+            path.with_suffix(".conllu").write_text("{:C}\n".format(doc), encoding="utf-8", newline="\n")
+            with open(path.with_suffix(".chains.json"), "w", encoding="utf-8", newline="\n") as f:
+                json.dump(coref_chains_json(doc), f, indent=1, ensure_ascii=False)
+                f.write("\n")
+            print(f"languages/{lang}/coref/{path.stem}: {len(doc.sentences)} sentences, {len(doc.coref)} chains, "
+                  f"{sum(len(c.mentions) for c in doc.coref)} mentions, {sum(len(s.empty_words) for s in doc.sentences)} empty words")
+
+
 # The English-only coref models (#210), with roberta-large: coref/models/<model>/ (`--coref-models-only`).
 COREF_MODELS = ["gum-nospeakers_roberta-large-lora", "gum-speakers_roberta-large-lora", "ontonotes-singletons_roberta-large-lora"]
 ROBERTA_LARGE = "roberta-large"
@@ -2208,6 +2239,7 @@ def main():
     p.add_argument("--transformer-only", action="store_true", help="only regenerate transformer/ (needs tools/requirements-transformer.txt)")
     p.add_argument("--topk-only", action="store_true", help="only regenerate coref/topk.json (torch.topk's order, no models)")
     p.add_argument("--coref-only", action="store_true", help="only regenerate coref/ (needs tools/requirements-transformer.txt and the coref model)")
+    p.add_argument("--language-coref-only", action="store_true", help="only regenerate languages/<lang>/coref/ (COREF_LANGUAGES: Spanish and French coref)")
     p.add_argument("--coref-models-only", action="store_true", help="only regenerate coref/models/ (COREF_MODELS: the roberta-large coref models)")
     p.add_argument("--coref-models", default=None, help="with --coref-models-only: only these COREF_MODELS (comma-separated)")
     p.add_argument("--options-only", action="store_true", help="only regenerate options/ (OPTION_CASES: Stanza options with a PipelineOptions property)")
@@ -2230,6 +2262,9 @@ def main():
         write_transformer_golden(args.models, out, ROBERTA if LANG == "en" else DBMDZ)
         if LANG == "en":
             write_transformer_golden(args.models, out, XLMR)
+        return
+    if args.language_coref_only:
+        write_language_coref_golden(args.models, Path(args.out or "tests/golden"))
         return
     if args.coref_models_only:
         write_coref_models_golden(args.models, out, args.coref_models and args.coref_models.split(","))

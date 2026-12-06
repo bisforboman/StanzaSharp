@@ -244,7 +244,7 @@ tree or sentiment. `Json.Read` reads it back.
 
 Coreference is optional, as in Stanza: name `coref` (`Processor.Coref`) and the pipeline adds Stanza's
 `udcoref_xlm-roberta-lora` model, which reads XLM-RoBERTa large (English and German `default`, `default_fast` and
-`default_accurate` packages; about 2.4 GB of downloads: `stanzasharp download --processors tokenize,coref`, or
+`default_accurate` packages, Spanish `default`, French `default` and `default_fast`; about 2.4 GB of downloads: `stanzasharp download --processors tokenize,coref`, or
 `ModelDownloader.DownloadAsync` with the same options). It runs over the whole document at once.
 
 ```csharp
