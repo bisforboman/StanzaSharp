@@ -46,8 +46,9 @@ Packages, the public API, downloads, versions and the release process, with the 
   German's `intermediates.safetensors`, up to 3e-5). Not ported (3): the lemma result cache (on by
   default in 1.15.1, per Pipeline): mutable processor state, which the thread-safety rule forbids; a deliberate
   difference (status.md, "Lemma"). Dutch keeps `alpino` as its default and does not follow 1.15.1's switch to
-  `combined` (scope.md). No public API change. The re-uploaded models (en pos/lemma, de lemma) are a separate decision
-  and PR, stacked on this one.
+  `combined` (scope.md). No public API change. `stanzasharp compare` against 1.15.1 on the en, de and sv defaults
+  (`docs/spot-check/default.txt`, `de.txt`, four Swedish news sentences): identical CoNLL-U. The re-uploaded models (en
+  pos/lemma, de lemma) are a separate decision and PR, stacked on this one.
 
 - Vulnerable packages (owner's decision, 2026-11-06, asked with the question prompt, for all of the owner's repositories.
   Q1 "A vulnerable NuGet package (direct or transitive) should fail which builds?", options "Every build (Recommended)",
