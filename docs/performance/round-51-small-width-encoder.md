@@ -108,16 +108,24 @@ threads, on that host: 49.6–50.8 s before, 44.9 s after (about 11 % less), the
   FMA chain, so the same bits). No measurable change at MiniLM's shapes (864 × 384 → 1152: 124–131 GFLOP/s against
   124–134) nor at the processors' small ones (6 × 384 → 1536: 86–93 against 86; 30 × 400 → 1600: 118–123 against
   92–121): the kernel is already at the FMA units' limit, and runs vary by more than the difference.
-- **A vectorized exp in attention** (`Exp<T>` above, the polynomial GELU already uses, within 1e-15 relative of
-  `Math.Exp`): `attention 256 32` 14.9 → 7.0–7.8 ns per pair; the whole encoder, on the faster host, 6.74–7.16 →
-  6.07–6.35 s (1 thread; 1.19× ONNX Runtime), ELECTRA-large 44.9 → 42.3 s (4 threads). It changes the arithmetic: on
-  random arguments 16 % of its results are one double ulp from `Math.Exp`'s. On these texts no output state changed, on
-  MiniLM or ELECTRA-large (the hashes stay `5DB9D5712A129655` and `3E61FA2C729701A4`), but nothing guarantees that for
-  other inputs, so it is the owner's decision (draft PR, question on #281). It would also make attention independent of the C runtime's
-  `exp`, which the encoder now calls through `Math.Exp` and which differs between libm versions.
+
+## The managed exp in attention (#290, owner's decision 2026-12-06)
+
+The owner took it (option 1 of the question on #281). Attention's softmax numerators (`exp(score − max)`) use the
+polynomial exp GELU already uses (`Exp`, within 1e-15 relative of `Math.Exp`) instead of `Math.Exp`, a C-runtime call per
+score; four lane groups at a time on the vector paths, the scalar `Exp` in `AttentionRows` and for the tail, so
+every path gives the same bits, and the sum is still taken from 0 in key order.
+
+- **Speed** (the faster host): `attention 256 32` 14.9 → 7.0–7.8 ns per pair; the whole encoder 6.74–7.16 → 6.07–6.35 s
+  (1 thread; 1.33× → **1.19×** ONNX Runtime), ELECTRA-large 44.9 → 42.3 s (4 threads).
+- **Arithmetic:** on random arguments 16 % of its results are one double ulp from `Math.Exp`'s; below −708 it gives
+  about 1e-308 where `Math.Exp` gives 0 or a subnormal (a score that far below its row's maximum). On these texts no
+  output state changed, on MiniLM or ELECTRA-large (the hashes stay `5DB9D5712A129655` and `3E61FA2C729701A4`), and no
+  golden or managed test changed; other inputs could flip a state by one float ulp.
+- **Portability:** attention no longer depends on the C runtime's `exp`, which differs between libm (glibc, macOS, UCRT)
+  versions.
 
 ## What is left
 
-On one thread the managed encoder is now 1.29–1.33× ONNX Runtime's time. The rest is mostly attention in double
-(round 45 chose double for exactness across paths; ONNX Runtime runs it in float) and `Math.Exp`. A float attention,
-or the vectorized exp above, would change output bits.
+On one thread the managed encoder is now 1.19× ONNX Runtime's time. The rest is mostly attention in double (round 45
+chose double for exactness across paths; ONNX Runtime runs it in float). A float attention would change output bits.
