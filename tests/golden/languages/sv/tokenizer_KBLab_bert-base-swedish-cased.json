@@ -1,4 +1,4 @@
-{"transformer": "KBLab/bert-base-swedish-cased", "transformers": "5.20.1", "tokenizers": "0.23.3", "stanza": "1.15.0", "cases": [
+{"transformer": "KBLab/bert-base-swedish-cased", "transformers": "5.20.1", "tokenizers": "0.23.3", "stanza": "1.15.1", "cases": [
 {"words":["Statsministern","kom","till","Stockholm","i","går","."],"ids":[2,37145,162,76,456,31,523,7,3],"word_ids":[-1,0,1,2,3,4,5,6,-1]},
 {"words":["Hon","talade","med","journalisterna","om","den","nya","lagen","."],"ids":[2,807,5275,66,22419,100,97,664,3661,7,3],"word_ids":[-1,0,1,2,3,4,5,6,7,8,-1]},
 {"words":["Jag","såg","Anna","i","Göteborg","."],"ids":[2,361,1631,2700,31,1485,7,3],"word_ids":[-1,0,1,2,3,4,5,-1]},
