@@ -65,7 +65,10 @@ public class LanguageGoldenTests(ITestOutputHelper output)
         Assert.Equal(File.ReadAllText(Path.Combine(dir, name + ".conllu")), actual);
     }
 
-    /// <summary>Every alternative of these languages is in a package or a <see cref="Choices"/> row, so each has golden data.</summary>
+    /// <summary>
+    /// Every alternative of these languages is in a package or a <see cref="Choices"/> row, or (coref, #282) has
+    /// languages/&lt;lang&gt;/coref/ (TransformerCorefTests), so each has golden data.
+    /// </summary>
     [Fact]
     public void EveryAlternative_IsInAPackageOrAChoice()
     {
@@ -76,10 +79,17 @@ public class LanguageGoldenTests(ITestOutputHelper output)
                 foreach (var name in names)
                 {
                     Assert.True(LanguageGoldenDataAttribute.Packages.Any(p => p.Lang == lang && Pipeline.Packages[lang][p.Package].GetValueOrDefault(processor) == name)
-                        || Choices.Any(c => c.Lang == lang && c.Models.GetValueOrDefault(processor) == name), $"{lang} {processor}={name}: no golden data");
+                        || Choices.Any(c => c.Lang == lang && c.Models.GetValueOrDefault(processor) == name)
+                        || (processor == Processor.Coref && name == Pipeline.CorefModel && CorefGolden(lang)), $"{lang} {processor}={name}: no golden data");
                 }
             }
         }
+    }
+
+    private static bool CorefGolden(string lang)
+    {
+        var dir = Path.Combine(Repo.Golden, "languages", lang, "coref");
+        return Directory.Exists(dir) && Directory.EnumerateFiles(dir, "*.conllu").Any();
     }
 
     /// <summary>

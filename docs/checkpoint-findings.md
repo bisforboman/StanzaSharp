@@ -257,7 +257,10 @@ One multilingual model, trained on `gerrom_udcoref` (CorefUD's Germanic and Roma
   constituency and sentiment), fr `default` and fr `default_fast`, all with coref; the TorchSharp backend's CoNLL-U equals
   the managed one's on every run. About 35 chains per text; no zero mention predicted on these texts (the zero path is
   language-independent and covered by `coref/zeros/`).
-- Offering them (an `Alternatives` and `Transformers` entry each, golden data, a CI group) is the owner's decision (#282).
+- Offered (owner's decision, 2026-12-06, #282): an `Alternatives` and `Transformers` entry each; golden data on three
+  texts per language (`tests/golden/languages/{es,fr}/coref/`: es 16 chains, 97 mentions; fr 46 chains, 126 mentions;
+  no zero mentions), golden shard 4. CI links the coref `.pt` to en's, which showed that `TorchCheckpoint.Load` took a
+  symbolic link's own length as the file's (fixed: it reads the target's).
 
 ## Checkpoint findings (Odia, `or`)
 
