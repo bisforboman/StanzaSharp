@@ -90,7 +90,7 @@
 1	„	"	PUNCT	$(	_	3	punct	_	start_char=269|end_char=270|ner=O
 2	Wohin	wohin	ADV	PWAV	PronType=Int	3	advmod	_	start_char=271|end_char=276|ner=O
 3	gehst	gehen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin	7	ccomp	_	start_char=277|end_char=282|ner=O
-4	du?	du	PRON	PPER	Case=Nom|Number=Sing|PronType=Prs	3	nsubj	_	start_char=283|end_char=286|ner=O
+4	du?	du?	PRON	PPER	Case=Nom|Number=Sing|PronType=Prs	3	nsubj	_	start_char=283|end_char=286|ner=O
 5	“	"	PUNCT	$(	_	3	punct	_	start_char=287|end_char=288|ner=O
 6	,	,	PUNCT	$,	_	3	punct	_	start_char=289|end_char=290|ner=O
 7	fragte	fragen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	_	start_char=291|end_char=297|ner=O
@@ -130,7 +130,7 @@
 7	-	-	PUNCT	$(	_	6	punct	_	start_char=411|end_char=412|ner=O
 8	Mails	Mails	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	11	obj	_	start_char=413|end_char=418|ner=O
 9	an	an	ADP	APPR	_	10	case	_	start_char=419|end_char=421|ner=O
-10	info@beispiel.de	info@beispiel.de	PROPN	NE	Case=Dat|Number=Sing	11	obl	_	start_char=422|end_char=438|ner=S-MISC
+10	info@beispiel.de	info@beispiel.d	PROPN	NE	Case=Dat|Number=Sing	11	obl	_	start_char=422|end_char=438|ner=S-MISC
 11	geschrieben	schreiben	VERB	VVPP	VerbForm=Part	3	acl:relcl	_	start_char=439|end_char=450|ner=O
 12	hatte	haben	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	11	aux	_	start_char=451|end_char=456|ner=O
 13	,	,	PUNCT	$,	_	3	punct	_	start_char=457|end_char=458|ner=O

@@ -38,7 +38,7 @@
 # sent_id = 3
 # sentiment = 0
 1	2.	2.	ADJ	ADJA	Degree=Pos|NumType=Ord	2	dep	_	start_char=103|end_char=105|ner=O
-2	Schälen	Schäle	NOUN	NN	Case=Nom|Gender=Fem|Number=Plur	8	obl	_	start_char=106|end_char=113|ner=O
+2	Schälen	Schale	NOUN	NN	Case=Nom|Gender=Fem|Number=Plur	8	obl	_	start_char=106|end_char=113|ner=O
 3	Sie	sie	PRON	PPER	Case=Nom|Number=Plur|Person=2|Polite=Form|PronType=Prs	2	appos	_	start_char=114|end_char=117|ner=O
 4	vier	vier	NUM	CARD	NumType=Card	6	nummod	_	start_char=118|end_char=122|ner=O
 5	mittelgroße	mittelgroß	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Masc|Number=Plur	6	amod	_	start_char=123|end_char=134|ner=O
@@ -256,7 +256,7 @@
 13	456	456	NUM	CARD	NumType=Card	11	appos	_	start_char=1040|end_char=1043|ner=O
 14	(	(	PUNCT	$(	_	15	punct	_	SpaceAfter=No|start_char=1044|end_char=1045|ner=O
 15	Mo.	Mo.	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	11	appos	_	SpaceAfter=No|start_char=1045|end_char=1048|ner=O
-16	–	–	PUNCT	$(	_	17	punct	_	SpaceAfter=No|start_char=1048|end_char=1049|ner=O
+16	–	"	PUNCT	$(	_	17	punct	_	SpaceAfter=No|start_char=1048|end_char=1049|ner=O
 17	Fr.	Fr.	NOUN	NN	Case=Nom|Number=Sing	15	conj	_	start_char=1049|end_char=1052|ner=O
 18	8–18	8–18	NUM	CARD	NumType=Card	19	nummod	_	start_char=1053|end_char=1057|ner=O
 19	Uhr	Uhr	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	17	appos	_	SpaceAfter=No|start_char=1058|end_char=1061|ner=O
@@ -265,5 +265,5 @@
 22	schreiben	schreiben	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	3	conj	_	start_char=1068|end_char=1077|ner=O
 23	Sie	sie	PRON	PPER	Case=Nom|Number=Plur|Person=2|Polite=Form|PronType=Prs	22	obj	_	start_char=1078|end_char=1081|ner=O
 24	an	an	ADP	APPR	_	25	case	_	start_char=1082|end_char=1084|ner=O
-25	support@beispiel.de	support@beispiel.d	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	22	obl	_	SpaceAfter=No|start_char=1085|end_char=1104|ner=S-MISC
+25	support@beispiel.de	support@beispiel.de	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	22	obl	_	SpaceAfter=No|start_char=1085|end_char=1104|ner=S-MISC
 26	.	.	PUNCT	$.	_	3	punct	_	SpacesAfter=\n|start_char=1104|end_char=1105|ner=O

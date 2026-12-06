@@ -1,6 +1,6 @@
 # text = HARBORVIEW, Ore. —
 # sent_id = 0
-1	HARBORVIEW	Harborvie	PROPN	NNP	Number=Sing	0	root	_	SpaceAfter=No|start_char=0|end_char=10|ner=S-GPE
+1	HARBORVIEW	Harborview	PROPN	NNP	Number=Sing	0	root	_	SpaceAfter=No|start_char=0|end_char=10|ner=S-GPE
 2	,	,	PUNCT	,	_	3	punct	_	start_char=10|end_char=11|ner=O
 3	Ore.	Ore.	PROPN	NNP	Number=Sing	1	nmod:unmarked	_	start_char=12|end_char=16|ner=S-GPE
 4	—	—	PUNCT	:	_	1	punct	_	start_char=17|end_char=18|ner=O
@@ -83,7 +83,7 @@
 7	will	will	AUX	MD	VerbForm=Fin	8	aux	_	start_char=335|end_char=339|ner=O
 8	dredge	dredge	VERB	VB	VerbForm=Inf	0	root	_	start_char=340|end_char=346|ner=O
 9	the	the	DET	DT	Definite=Def|PronType=Art	11	det	_	start_char=347|end_char=350|ner=O
-10	north	north	ADJ	JJ	Degree=Pos	11	amod	_	start_char=351|end_char=356|ner=O
+10	north	north	NOUN	NN	Number=Sing	11	compound	_	start_char=351|end_char=356|ner=O
 11	channel	channel	NOUN	NN	Number=Sing	8	obj	_	start_char=357|end_char=364|ner=O
 12	to	to	ADP	IN	_	14	case	_	start_char=365|end_char=367|ner=O
 13	a	a	DET	DT	Definite=Ind|PronType=Art	14	det	_	start_char=368|end_char=369|ner=O
@@ -94,7 +94,7 @@
 18	(	(	PUNCT	-LRB-	_	21	punct	_	SpaceAfter=No|start_char=384|end_char=385|ner=I-QUANTITY
 19	about	about	ADV	RB	_	20	advmod	_	start_char=385|end_char=390|ner=I-QUANTITY
 20	46	46	NUM	CD	NumForm=Digit|NumType=Card	21	nummod	_	start_char=391|end_char=393|ner=I-QUANTITY
-21	ft.	ft.	NOUN	NNS	Number=Sing	17	appos	_	SpaceAfter=No|start_char=394|end_char=397|ner=E-QUANTITY
+21	ft.	ft.	NOUN	NNS	Number=Plur	17	appos	_	SpaceAfter=No|start_char=394|end_char=397|ner=E-QUANTITY
 22	)	)	PUNCT	-RRB-	_	21	punct	_	start_char=397|end_char=398|ner=O
 23	and	and	CCONJ	CC	_	24	cc	_	start_char=399|end_char=402|ner=O
 24	build	build	VERB	VB	VerbForm=Inf	8	conj	_	start_char=403|end_char=408|ner=O
@@ -113,7 +113,7 @@
 3	expected	expect	VERB	VBN	Tense=Past|VerbForm=Part|Voice=Pass	0	root	_	start_char=452|end_char=460|ner=O
 4	to	to	PART	TO	_	5	mark	_	start_char=461|end_char=463|ner=O
 5	create	create	VERB	VB	VerbForm=Inf	3	xcomp	_	start_char=464|end_char=470|ner=O
-6	roughly	roughly	ADV	RB	Degree=Pos	7	advmod	_	start_char=471|end_char=478|ner=B-CARDINAL
+6	roughly	roughly	ADV	RB	_	7	advmod	_	start_char=471|end_char=478|ner=B-CARDINAL
 7	1,100	1100	NUM	CD	NumForm=Digit|NumType=Card	9	nummod	_	start_char=479|end_char=484|ner=E-CARDINAL
 8	temporary	temporary	ADJ	JJ	Degree=Pos	9	amod	_	start_char=485|end_char=494|ner=O
 9	jobs	job	NOUN	NNS	Number=Plur	5	obj	_	SpaceAfter=No|start_char=495|end_char=499|ner=O
@@ -156,7 +156,7 @@
 9	Dow	Dow	PROPN	NNP	Number=Sing	10	compound	_	start_char=634|end_char=637|ner=O
 10	Jones	Jones	PROPN	NNP	Number=Sing	12	compound	_	start_char=638|end_char=643|ner=O
 11	Industrial	Industrial	ADJ	NNP	Degree=Pos	12	amod	_	start_char=644|end_char=654|ner=O
-12	Average	average	PROPN	NNP	Number=Sing	13	nsubj	_	start_char=655|end_char=662|ner=O
+12	Average	average	NOUN	NN	Number=Sing	13	nsubj	_	start_char=655|end_char=662|ner=O
 13	lost	lose	VERB	VBD	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	4	parataxis	_	start_char=663|end_char=667|ner=O
 14	212.45	212.45	NUM	CD	NumForm=Digit|NumType=Frac	15	nummod	_	start_char=668|end_char=674|ner=S-CARDINAL
 15	points	point	NOUN	NNS	Number=Plur	13	obj	_	SpaceAfter=No|start_char=675|end_char=681|ner=O
@@ -234,7 +234,7 @@
 7	,	,	PUNCT	,	_	11	punct	_	start_char=939|end_char=940|ner=O
 8	while	while	SCONJ	IN	_	11	mark	_	start_char=941|end_char=946|ner=O
 9	the	the	DET	DT	Definite=Def|PronType=Art	10	det	_	start_char=947|end_char=950|ner=O
-10	yen	yen	PROPN	NNP	Number=Sing	11	nsubj	_	start_char=951|end_char=954|ner=O
+10	yen	yen	NOUN	NN	Number=Sing	11	nsubj	_	start_char=951|end_char=954|ner=O
 11	weakened	weaken	VERB	VBD	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	3	advcl	_	start_char=955|end_char=963|ner=O
 12	past	past	ADP	IN	_	13	case	_	start_char=964|end_char=968|ner=O
 13	¥	¥	SYM	$	_	11	obl	_	SpaceAfter=No|start_char=969|end_char=970|ner=B-MONEY
@@ -252,7 +252,7 @@
 # text = Mapleford Holdings Inc. (NYSE: MPF) reported second-quarter earnings of $1.42 per share, beating the consensus estimate of $1.35.
 # sent_id = 13
 1	Mapleford	Mapleford	PROPN	NNP	Number=Sing	2	compound	_	start_char=1024|end_char=1033|ner=B-ORG
-2	Holdings	Holding	PROPN	NNP	Number=Plur	9	nsubj	_	start_char=1034|end_char=1042|ner=I-ORG
+2	Holdings	Holding	PROPN	NNP	Number=Sing	9	nsubj	_	start_char=1034|end_char=1042|ner=I-ORG
 3	Inc.	Inc.	PROPN	NNP	Number=Sing	2	nmod:desc	_	start_char=1043|end_char=1047|ner=E-ORG
 4	(	(	PUNCT	-LRB-	_	7	punct	_	SpaceAfter=No|start_char=1048|end_char=1049|ner=O
 5	NYSE	NYSE	PROPN	NNP	Number=Sing	7	dep	_	SpaceAfter=No|start_char=1049|end_char=1053|ner=S-ORG
@@ -262,7 +262,7 @@
 9	reported	report	VERB	VBD	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	_	start_char=1060|end_char=1068|ner=O
 10	second	second	ADJ	JJ	Degree=Pos|NumForm=Word|NumType=Ord	12	amod	_	SpaceAfter=No|start_char=1069|end_char=1075|ner=B-DATE
 11	-	-	PUNCT	HYPH	_	10	punct	_	SpaceAfter=No|start_char=1075|end_char=1076|ner=I-DATE
-12	quarter	quarter	ADJ	JJ	Degree=Pos|NumForm=Word	13	amod	_	start_char=1076|end_char=1083|ner=E-DATE
+12	quarter	quarter	NOUN	NN	Number=Sing|NumForm=Word|NumType=Frac	13	compound	_	start_char=1076|end_char=1083|ner=E-DATE
 13	earnings	earnings	NOUN	NNS	Number=Plur	9	obj	_	start_char=1084|end_char=1092|ner=O
 14	of	of	ADP	IN	_	15	case	_	start_char=1093|end_char=1095|ner=O
 15	$	$	SYM	$	_	13	nmod	_	SpaceAfter=No|start_char=1096|end_char=1097|ner=O
@@ -286,7 +286,7 @@
 3	9	9	NUM	CD	NumForm=Digit|NumType=Card	4	nummod	_	SpaceAfter=No|start_char=1170|end_char=1171|ner=B-PERCENT
 4	%	%	SYM	NN	Number=Sing	5	nmod:unmarked	_	start_char=1171|end_char=1172|ner=E-PERCENT
 5	year	year	NOUN	NN	Number=Sing	2	obl:unmarked	_	start_char=1173|end_char=1177|ner=O
-6	over	over	ADP	IN	_	7	case	_	start_char=1178|end_char=1182|ner=O
+6	over	over	DET	DT	PronType=Ind	7	det	_	start_char=1178|end_char=1182|ner=O
 7	year	year	NOUN	NN	Number=Sing	5	nmod	_	start_char=1183|end_char=1187|ner=O
 8	to	to	ADP	IN	_	9	case	_	start_char=1188|end_char=1190|ner=O
 9	$	$	SYM	$	_	2	obl	_	SpaceAfter=No|start_char=1191|end_char=1192|ner=B-MONEY
@@ -340,12 +340,12 @@
 6	hold	hold	VERB	VB	VerbForm=Inf	4	xcomp	_	start_char=1342|end_char=1346|ner=O
 7	up	up	ADP	RP	_	6	compound:prt	_	start_char=1347|end_char=1349|ner=O
 8	better	good	ADJ	JJR	Degree=Cmp	6	xcomp	_	start_char=1350|end_char=1356|ner=O
-9	than	than	SCONJ	IN	_	11	mark	_	start_char=1357|end_char=1361|ner=O
-10	anyone	anyone	PRON	NN	Number=Sing|PronType=Ind	11	nsubj:pass	_	start_char=1362|end_char=1368|ner=O
-11	expected	expect	VERB	VBN	Tense=Past|VerbForm=Part|Voice=Pass	8	advcl	_	SpaceAfter=No|start_char=1369|end_char=1377|ner=O
+9	than	than	ADP	IN	_	10	case	_	start_char=1357|end_char=1361|ner=O
+10	anyone	anyone	PRON	NN	Number=Sing|PronType=Ind	8	obl	_	start_char=1362|end_char=1368|ner=O
+11	expected	expect	VERB	VBN	Tense=Past|VerbForm=Part|Voice=Pass	10	acl	_	SpaceAfter=No|start_char=1369|end_char=1377|ner=O
 12	,	,	PUNCT	,	_	4	punct	_	SpaceAfter=No|start_char=1377|end_char=1378|ner=O
 13	"	"	PUNCT	''	_	4	punct	_	start_char=1378|end_char=1379|ner=O
-14	Chief	Chief	ADJ	JJ	Degree=Pos	16	amod	_	start_char=1380|end_char=1385|ner=O
+14	Chief	Chief	ADJ	NNP	Degree=Pos	16	amod	_	start_char=1380|end_char=1385|ner=O
 15	Financial	Financial	ADJ	NNP	Degree=Pos	16	amod	_	start_char=1386|end_char=1395|ner=O
 16	Officer	Officer	PROPN	NNP	Number=Sing	17	nmod:desc	_	start_char=1396|end_char=1403|ner=O
 17	Priya	Priya	PROPN	NNP	Number=Sing	19	nsubj	_	start_char=1404|end_char=1409|ner=B-PERSON
@@ -384,7 +384,7 @@
 3	bank	bank	NOUN	NN	Number=Sing	4	nsubj	_	start_char=1521|end_char=1525|ner=O
 4	kept	keep	VERB	VBD	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	_	start_char=1526|end_char=1530|ner=O
 5	its	its	PRON	PRP$	Case=Gen|Gender=Neut|Number=Sing|Person=3|Poss=Yes|PronType=Prs	7	nmod:poss	_	start_char=1531|end_char=1534|ner=O
-6	benchmark	benchmark	ADJ	JJ	Degree=Pos	7	amod	_	start_char=1535|end_char=1544|ner=O
+6	benchmark	benchmark	NOUN	NN	Number=Sing	7	compound	_	start_char=1535|end_char=1544|ner=O
 7	rate	rate	NOUN	NN	Number=Sing	4	obj	_	start_char=1545|end_char=1549|ner=O
 8	unchanged	unchanged	ADJ	JJ	Degree=Pos	4	xcomp	_	start_char=1550|end_char=1559|ner=O
 9	at	at	ADP	IN	_	11	case	_	start_char=1560|end_char=1562|ner=O
@@ -402,7 +402,7 @@
 
 # text = Policymakers signaled that cuts could come later in the year, but only if price pressures continue to ease.
 # sent_id = 20
-1	Policymakers	Policymaker	NOUN	NNS	Number=Plur	2	nsubj	_	start_char=1608|end_char=1620|ner=O
+1	Policymakers	policymaker	NOUN	NNS	Number=Plur	2	nsubj	_	start_char=1608|end_char=1620|ner=O
 2	signaled	signal	VERB	VBD	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	0	root	_	start_char=1621|end_char=1629|ner=O
 3	that	that	SCONJ	IN	_	6	mark	_	start_char=1630|end_char=1634|ner=O
 4	cuts	cut	NOUN	NNS	Number=Plur	6	nsubj	_	start_char=1635|end_char=1639|ner=O
@@ -476,10 +476,10 @@
 1	Average	average	ADJ	JJ	Degree=Pos	3	amod	_	start_char=1915|end_char=1922|ner=O
 2	hourly	hourly	ADJ	JJ	Degree=Pos	3	amod	_	start_char=1923|end_char=1929|ner=O
 3	earnings	earnings	NOUN	NNS	Number=Plur	4	nsubj	_	start_char=1930|end_char=1938|ner=O
-4	rose	rise	VERB	VBD	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	0	root	_	start_char=1939|end_char=1943|ner=O
+4	rose	rise	VERB	VBD	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	_	start_char=1939|end_char=1943|ner=O
 5	0.3	0.3	NUM	CD	NumForm=Digit|NumType=Frac	6	nummod	_	SpaceAfter=No|start_char=1944|end_char=1947|ner=B-PERCENT
 6	%	%	SYM	NN	Number=Sing	7	compound	_	start_char=1947|end_char=1948|ner=E-PERCENT
-7	m/m	m/m	NOUN	NN	Number=Sing	4	obj	_	start_char=1949|end_char=1952|ner=O
+7	m/m	m/m	NOUN	NNS	Number=Sing	4	obj	_	start_char=1949|end_char=1952|ner=O
 8	and	and	CCONJ	CC	_	12	cc	_	start_char=1953|end_char=1956|ner=O
 9	4.2	4.2	NUM	CD	NumForm=Digit|NumType=Frac	10	nummod	_	SpaceAfter=No|start_char=1957|end_char=1960|ner=B-PERCENT
 10	%	%	SYM	NN	Number=Sing	12	compound	_	start_char=1960|end_char=1961|ner=E-PERCENT
@@ -526,7 +526,7 @@
 
 # text = Shareholder groups have asked the board to explain the payout before the annual meeting on May 22.
 # sent_id = 27
-1	Shareholder	Shareholder	NOUN	NN	Number=Sing	2	compound	_	start_char=2112|end_char=2123|ner=O
+1	Shareholder	shareholder	NOUN	NN	Number=Sing	2	compound	_	start_char=2112|end_char=2123|ner=O
 2	groups	group	NOUN	NNS	Number=Plur	4	nsubj	_	start_char=2124|end_char=2130|ner=O
 3	have	have	AUX	VBP	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	4	aux	_	start_char=2131|end_char=2135|ner=O
 4	asked	ask	VERB	VBN	Tense=Past|VerbForm=Part	0	root	_	start_char=2136|end_char=2141|ner=O
@@ -624,7 +624,7 @@
 2	's	's	PART	POS	_	1	case	_	start_char=2505|end_char=2507
 3	affirmed	affirm	VERB	VBD	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	_	start_char=2508|end_char=2516|ner=O
 4	its	its	PRON	PRP$	Case=Gen|Gender=Neut|Number=Sing|Person=3|Poss=Yes|PronType=Prs	6	nmod:poss	_	start_char=2517|end_char=2520|ner=O
-5	Aa2	Aa2	PROPN	NNP	Number=Sing	6	compound	_	start_char=2521|end_char=2524|ner=S-PRODUCT
+5	Aa2	aa2	NOUN	NN	Number=Sing	6	compound	_	start_char=2521|end_char=2524|ner=S-PRODUCT
 6	rating	rating	NOUN	NN	Number=Sing	3	obj	_	SpaceAfter=No|start_char=2525|end_char=2531|ner=O
 7	.	.	PUNCT	.	_	3	punct	_	start_char=2531|end_char=2532|ner=O
 
@@ -632,7 +632,7 @@
 # sent_id = 33
 1	S&P	S&P	PROPN	NNP	Number=Sing	3	compound	_	start_char=2533|end_char=2536|ner=B-ORG
 2	Global	Global	ADJ	NNP	Degree=Pos	3	amod	_	start_char=2537|end_char=2543|ner=I-ORG
-3	Ratings	Rating	PROPN	NNP	Number=Plur	4	nsubj	_	start_char=2544|end_char=2551|ner=E-ORG
+3	Ratings	Rating	PROPN	NNPS	Number=Plur	4	nsubj	_	start_char=2544|end_char=2551|ner=E-ORG
 4	has	have	VERB	VBZ	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	0	root	_	start_char=2552|end_char=2555|ner=O
 5	the	the	DET	DT	Definite=Def|PronType=Art	6	det	_	start_char=2556|end_char=2559|ner=O
 6	city	city	NOUN	NN	Number=Sing	4	obj	_	start_char=2560|end_char=2564|ner=O
@@ -650,7 +650,7 @@
 1	Residents	resident	NOUN	NNS	Number=Plur	8	nsubj:pass	_	start_char=2596|end_char=2605|ner=O
 2	of	of	ADP	IN	_	6	case	_	start_char=2606|end_char=2608|ner=O
 3	the	the	DET	DT	Definite=Def|PronType=Art	6	det	_	start_char=2609|end_char=2612|ner=O
-4	Lower	Lower	ADJ	NNP	Degree=Cmp	6	amod	_	start_char=2613|end_char=2618|ner=B-LOC
+4	Lower	Lower	ADJ	NNP	Degree=Pos	6	amod	_	start_char=2613|end_char=2618|ner=B-LOC
 5	Fenwick	Fenwick	PROPN	NNP	Number=Sing	6	compound	_	start_char=2619|end_char=2626|ner=E-LOC
 6	neighborhood	neighborhood	NOUN	NN	Number=Sing	1	nmod	_	start_char=2627|end_char=2639|ner=O
 7	were	be	AUX	VBD	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	8	aux:pass	_	start_char=2640|end_char=2644|ner=O
@@ -663,15 +663,15 @@
 14	notice	notice	NOUN	NN	Number=Sing	10	obl	_	start_char=2678|end_char=2684|ner=O
 15	after	after	SCONJ	IN	_	18	mark	_	start_char=2685|end_char=2690|ner=O
 16	a	a	DET	DT	Definite=Ind|PronType=Art	17	det	_	start_char=2691|end_char=2692|ner=O
-17	main	main	ADJ	JJ	Degree=Pos	18	nsubj	_	start_char=2693|end_char=2697|ner=O
+17	main	main	NOUN	NN	Number=Sing	18	nsubj	_	start_char=2693|end_char=2697|ner=O
 18	broke	break	VERB	VBD	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	10	advcl	_	start_char=2698|end_char=2703|ner=O
-19	early	early	ADV	RB	Degree=Pos	20	advmod	_	start_char=2704|end_char=2709|ner=B-DATE
+19	early	early	ADJ	JJ	Degree=Pos	20	amod	_	start_char=2704|end_char=2709|ner=B-DATE
 20	Saturday	Saturday	PROPN	NNP	Number=Sing	18	obl:unmarked	_	SpaceAfter=No|start_char=2710|end_char=2718|ner=E-DATE
 21	.	.	PUNCT	.	_	8	punct	_	start_char=2718|end_char=2719|ner=O
 
 # text = Crews worked through the night.
 # sent_id = 35
-1	Crews	Crew	NOUN	NNS	Number=Plur	2	nsubj	_	start_char=2720|end_char=2725|ner=O
+1	Crews	crew	NOUN	NNS	Number=Plur	2	nsubj	_	start_char=2720|end_char=2725|ner=O
 2	worked	work	VERB	VBD	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	0	root	_	start_char=2726|end_char=2732|ner=O
 3	through	through	ADP	IN	_	5	case	_	start_char=2733|end_char=2740|ner=O
 4	the	the	DET	DT	Definite=Def|PronType=Art	5	det	_	start_char=2741|end_char=2744|ner=O
@@ -780,7 +780,7 @@
 
 # text = Parents who spoke at the meeting were divided.
 # sent_id = 42
-1	Parents	Parent	NOUN	NNS	Number=Plur	8	nsubj:pass	_	start_char=3155|end_char=3162|ner=O
+1	Parents	parent	NOUN	NNS	Number=Plur	8	nsubj:pass	_	start_char=3155|end_char=3162|ner=O
 2	who	who	PRON	WP	Case=Nom|PronType=Rel	3	nsubj	_	start_char=3163|end_char=3166|ner=O
 3	spoke	speak	VERB	VBD	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	1	acl:relcl	_	start_char=3167|end_char=3172|ner=O
 4	at	at	ADP	IN	_	6	case	_	start_char=3173|end_char=3175|ner=O
@@ -792,7 +792,7 @@
 
 # text = Shares of regional banks rallied for a second day.
 # sent_id = 43
-1	Shares	Share	NOUN	NNS	Number=Plur	5	nsubj	_	start_char=3203|end_char=3209|ner=O
+1	Shares	share	NOUN	NNS	Number=Plur	5	nsubj	_	start_char=3203|end_char=3209|ner=O
 2	of	of	ADP	IN	_	4	case	_	start_char=3210|end_char=3212|ner=O
 3	regional	regional	ADJ	JJ	Degree=Pos	4	amod	_	start_char=3213|end_char=3221|ner=O
 4	banks	bank	NOUN	NNS	Number=Plur	1	nmod	_	start_char=3222|end_char=3227|ner=O
@@ -851,7 +851,7 @@
 
 # text = A: Not much in the short run.
 # sent_id = 47
-1	A	a	DET	DT	Definite=Ind|PronType=Art	0	root	_	SpaceAfter=No|start_char=3425|end_char=3426|ner=O
+1	A	A	NOUN	NN	Number=Sing	0	root	_	SpaceAfter=No|start_char=3425|end_char=3426|ner=O
 2	:	:	PUNCT	:	_	4	punct	_	start_char=3426|end_char=3427|ner=O
 3	Not	not	PART	RB	Polarity=Neg	4	advmod	_	start_char=3428|end_char=3431|ner=O
 4	much	much	ADJ	JJ	Degree=Pos	1	appos	_	start_char=3432|end_char=3436|ner=O
@@ -945,7 +945,7 @@
 13	it	it	PRON	PRP	Case=Acc|Gender=Neut|Number=Sing|Person=3|PronType=Prs	12	obj	_	start_char=3791|end_char=3793|ner=O
 14	only	only	ADV	RB	_	18	advmod	_	start_char=3794|end_char=3798|ner=O
 15	the	the	DET	DT	Definite=Def|PronType=Art	18	det	_	start_char=3799|end_char=3802|ner=O
-16	seventh	seventh	ADJ	JJ	Degree=Pos|NumForm=Word|NumType=Ord	18	amod	_	start_char=3803|end_char=3810|ner=S-ORDINAL
+16	seventh	seventh	ADJ	JJ	Degree=Pos|NumForm=Combi|NumType=Ord	18	amod	_	start_char=3803|end_char=3810|ner=S-ORDINAL
 17	U.S.	U.S.	PROPN	NNP	Abbr=Yes|Number=Sing	18	compound	_	start_char=3811|end_char=3815|ner=S-GPE
 18	firm	firm	NOUN	NN	Number=Sing	12	xcomp	_	start_char=3816|end_char=3820|ner=O
 19	to	to	PART	TO	_	20	mark	_	start_char=3821|end_char=3823|ner=O
@@ -986,7 +986,7 @@
 10	declined	decline	VERB	VBD	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	0	root	_	start_char=3951|end_char=3959|ner=O
 11	for	for	ADP	IN	_	15	case	_	start_char=3960|end_char=3963|ner=O
 12	the	the	DET	DT	Definite=Def|PronType=Art	15	det	_	start_char=3964|end_char=3967|ner=B-DATE
-13	eighth	eighth	ADJ	JJ	Degree=Pos|NumForm=Combi|NumType=Ord	15	amod	_	start_char=3968|end_char=3974|ner=I-DATE
+13	eighth	eighth	ADJ	JJ	Degree=Pos|NumForm=Word|NumType=Ord	15	amod	_	start_char=3968|end_char=3974|ner=I-DATE
 14	straight	straight	ADJ	JJ	Degree=Pos	15	amod	_	start_char=3975|end_char=3983|ner=I-DATE
 15	quarter	quarter	NOUN	NN	Number=Sing|NumForm=Word|NumType=Frac	10	obl	_	SpaceAfter=No|start_char=3984|end_char=3991|ner=E-DATE
 16	.	.	PUNCT	.	_	10	punct	_	start_char=3991|end_char=3992|ner=O
@@ -1038,7 +1038,7 @@
 
 # text = Jury selection begins Monday at the federal courthouse in Lancaster.
 # sent_id = 58
-1	Jury	Jury	PROPN	NNP	Number=Sing	2	compound	_	start_char=4165|end_char=4169|ner=O
+1	Jury	jury	NOUN	NN	Number=Sing	2	compound	_	start_char=4165|end_char=4169|ner=O
 2	selection	selection	NOUN	NN	Number=Sing	3	nsubj	_	start_char=4170|end_char=4179|ner=O
 3	begins	begin	VERB	VBZ	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	0	root	_	start_char=4180|end_char=4186|ner=O
 4	Monday	Monday	PROPN	NNP	Number=Sing	3	obl:unmarked	_	start_char=4187|end_char=4193|ner=S-DATE
@@ -1061,7 +1061,7 @@
 7	not	not	PART	RB	Polarity=Neg	8	advmod	_	start_char=4265|end_char=4268|ner=O
 8	guilty	guilty	ADJ	JJ	Degree=Pos	6	xcomp	_	start_char=4269|end_char=4275|ner=O
 9	to	to	ADP	IN	_	12	case	_	start_char=4276|end_char=4278|ner=O
-10	all	all	DET	PDT	PronType=Tot	12	det:predet	_	start_char=4279|end_char=4282|ner=O
+10	all	all	DET	DT	PronType=Tot	12	det	_	start_char=4279|end_char=4282|ner=O
 11	14	14	NUM	CD	NumForm=Digit|NumType=Card	12	nummod	_	start_char=4283|end_char=4285|ner=S-CARDINAL
 12	counts	count	NOUN	NNS	Number=Plur	8	obl	_	SpaceAfter=No|start_char=4286|end_char=4292|ner=O
 13	,	,	PUNCT	,	_	2	punct	_	start_char=4292|end_char=4293|ner=O
@@ -1071,7 +1071,7 @@
 17	20	20	NUM	CD	NumForm=Digit|NumType=Card	18	nummod	_	start_char=4306|end_char=4308|ner=I-DATE
 18	years	year	NOUN	NNS	Number=Plur	14	obj	_	start_char=4309|end_char=4314|ner=E-DATE
 19	in	in	ADP	IN	_	20	case	_	start_char=4315|end_char=4317|ner=O
-20	prison	prison	NOUN	NN	Number=Sing	18	nmod	_	start_char=4318|end_char=4324|ner=O
+20	prison	prison	NOUN	NN	Number=Sing	14	obl	_	start_char=4318|end_char=4324|ner=O
 21	if	if	SCONJ	IN	_	22	mark	_	start_char=4325|end_char=4327|ner=O
 22	convicted	convict	VERB	VBN	Tense=Past|VerbForm=Part|Voice=Pass	14	advcl	_	SpaceAfter=No|start_char=4328|end_char=4337|ner=O
 23	.	.	PUNCT	.	_	14	punct	_	SpacesAfter=\n\n|start_char=4337|end_char=4338|ner=O
@@ -1085,7 +1085,7 @@
 5	Friday	Friday	PROPN	NNP	Number=Sing	2	obl:unmarked	_	start_char=4359|end_char=4365|ner=S-DATE
 6	at	at	ADP	IN	_	7	case	_	start_char=4366|end_char=4368|ner=O
 7	10	10	NUM	CD	NumForm=Digit|NumType=Card	2	obl	_	start_char=4369|end_char=4371|ner=B-TIME
-8	a.m.	a.m.	NOUN	NN	Number=Sing	7	nmod:unmarked	_	start_char=4372|end_char=4376|ner=E-TIME
+8	a.m.	a.m.	NOUN	NN	Abbr=Yes|Number=Sing	7	nmod:unmarked	_	start_char=4372|end_char=4376|ner=E-TIME
 9	local	local	ADJ	JJ	Degree=Pos	10	amod	_	start_char=4377|end_char=4382|ner=O
 10	time	time	NOUN	NN	Number=Sing	7	nmod:unmarked	_	SpaceAfter=No|start_char=4383|end_char=4387|ner=O
 11	.	.	PUNCT	.	_	2	punct	_	start_char=4387|end_char=4388|ner=O
@@ -1107,7 +1107,7 @@
 
 # text = Organizers expect a sellout.
 # sent_id = 62
-1	Organizers	Organizer	NOUN	NNS	Number=Plur	2	nsubj	_	start_char=4431|end_char=4441|ner=O
+1	Organizers	organizer	NOUN	NNS	Number=Plur	2	nsubj	_	start_char=4431|end_char=4441|ner=O
 2	expect	expect	VERB	VBP	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	0	root	_	start_char=4442|end_char=4448|ner=O
 3	a	a	DET	DT	Definite=Ind|PronType=Art	4	det	_	start_char=4449|end_char=4450|ner=O
 4	sellout	sellout	NOUN	NN	Number=Sing	2	obj	_	SpaceAfter=No|start_char=4451|end_char=4458|ner=O

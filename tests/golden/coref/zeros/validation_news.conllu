@@ -83,7 +83,7 @@
 7	will	_	AUX	MD	VerbForm=Fin	6	_	_	start_char=335|end_char=339
 8	dredge	_	VERB	VB	VerbForm=Inf	7	_	_	start_char=340|end_char=346
 9	the	_	DET	DT	Definite=Def|PronType=Art	8	_	_	start_char=347|end_char=350|coref_chains=start-repr-id13
-10	north	_	ADJ	JJ	Degree=Pos	9	_	_	start_char=351|end_char=356|coref_chains=middle-repr-id13
+10	north	_	NOUN	NN	Number=Sing	9	_	_	start_char=351|end_char=356|coref_chains=middle-repr-id13
 11	channel	_	NOUN	NN	Number=Sing	10	_	_	start_char=357|end_char=364|coref_chains=end-repr-id13
 12	to	_	ADP	IN	_	11	_	_	start_char=365|end_char=367
 13	a	_	DET	DT	Definite=Ind|PronType=Art	12	_	_	start_char=368|end_char=369|coref_chains=start-repr-id14
@@ -94,7 +94,7 @@
 18	(	_	PUNCT	-LRB-	_	17	_	_	SpaceAfter=No|start_char=384|end_char=385
 19	about	_	ADV	RB	_	18	_	_	start_char=385|end_char=390
 20	46	_	NUM	CD	NumForm=Digit|NumType=Card	19	_	_	start_char=391|end_char=393
-21	ft.	_	NOUN	NNS	Number=Sing	20	_	_	SpaceAfter=No|start_char=394|end_char=397
+21	ft.	_	NOUN	NNS	Number=Plur	20	_	_	SpaceAfter=No|start_char=394|end_char=397
 22	)	_	PUNCT	-RRB-	_	21	_	_	start_char=397|end_char=398
 23	and	_	CCONJ	CC	_	22	_	_	start_char=399|end_char=402
 24	build	_	VERB	VB	VerbForm=Inf	23	_	_	start_char=403|end_char=408
@@ -113,7 +113,7 @@
 3	expected	_	VERB	VBN	Tense=Past|VerbForm=Part|Voice=Pass	2	_	_	start_char=452|end_char=460
 4	to	_	PART	TO	_	3	_	_	start_char=461|end_char=463
 5	create	_	VERB	VB	VerbForm=Inf	4	_	_	start_char=464|end_char=470
-6	roughly	_	ADV	RB	Degree=Pos	5	_	_	start_char=471|end_char=478|coref_chains=start-repr-id19
+6	roughly	_	ADV	RB	_	5	_	_	start_char=471|end_char=478|coref_chains=start-repr-id19
 7	1,100	_	NUM	CD	NumForm=Digit|NumType=Card	6	_	_	start_char=479|end_char=484|coref_chains=middle-repr-id19
 8	temporary	_	ADJ	JJ	Degree=Pos	7	_	_	start_char=485|end_char=494|coref_chains=middle-repr-id19
 9	jobs	_	NOUN	NNS	Number=Plur	8	_	_	SpaceAfter=No|start_char=495|end_char=499|coref_chains=end-repr-id19
@@ -156,7 +156,7 @@
 9	Dow	_	PROPN	NNP	Number=Sing	8	_	_	start_char=634|end_char=637|coref_chains=middle-repr-id25
 10	Jones	_	PROPN	NNP	Number=Sing	9	_	_	start_char=638|end_char=643|coref_chains=middle-repr-id25
 11	Industrial	_	ADJ	NNP	Degree=Pos	10	_	_	start_char=644|end_char=654|coref_chains=middle-repr-id25
-12	Average	_	PROPN	NNP	Number=Sing	11	_	_	start_char=655|end_char=662|coref_chains=end-repr-id25
+12	Average	_	NOUN	NN	Number=Sing	11	_	_	start_char=655|end_char=662|coref_chains=end-repr-id25
 13	lost	_	VERB	VBD	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	12	_	_	start_char=663|end_char=667
 14	212.45	_	NUM	CD	NumForm=Digit|NumType=Frac	13	_	_	start_char=668|end_char=674|coref_chains=start-repr-id26
 15	points	_	NOUN	NNS	Number=Plur	14	_	_	SpaceAfter=No|start_char=675|end_char=681|coref_chains=end-repr-id26
@@ -234,7 +234,7 @@
 7	,	_	PUNCT	,	_	6	_	_	start_char=939|end_char=940
 8	while	_	SCONJ	IN	_	7	_	_	start_char=941|end_char=946
 9	the	_	DET	DT	Definite=Def|PronType=Art	8	_	_	start_char=947|end_char=950|coref_chains=start-repr-id40
-10	yen	_	PROPN	NNP	Number=Sing	9	_	_	start_char=951|end_char=954|coref_chains=end-repr-id40
+10	yen	_	NOUN	NN	Number=Sing	9	_	_	start_char=951|end_char=954|coref_chains=end-repr-id40
 11	weakened	_	VERB	VBD	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	10	_	_	start_char=955|end_char=963
 12	past	_	ADP	IN	_	11	_	_	start_char=964|end_char=968
 13	¥	_	SYM	$	_	12	_	_	SpaceAfter=No|start_char=969|end_char=970|coref_chains=start-repr-id41
@@ -253,7 +253,7 @@
 # sent_id = 13
 1	Mapleford	_	PROPN	NNP	Number=Sing	0	_	_	start_char=1024|end_char=1033|coref_chains=unit-repr-id45
 1.1	_	_	_	_	_	_	_	_	coref_chains=unit-id46
-2	Holdings	_	PROPN	NNP	Number=Plur	1	_	_	start_char=1034|end_char=1042
+2	Holdings	_	PROPN	NNP	Number=Sing	1	_	_	start_char=1034|end_char=1042
 3	Inc.	_	PROPN	NNP	Number=Sing	2	_	_	start_char=1043|end_char=1047
 4	(	_	PUNCT	-LRB-	_	3	_	_	SpaceAfter=No|start_char=1048|end_char=1049
 5	NYSE	_	PROPN	NNP	Number=Sing	4	_	_	SpaceAfter=No|start_char=1049|end_char=1053|coref_chains=unit-repr-id47
@@ -263,7 +263,7 @@
 9	reported	_	VERB	VBD	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	8	_	_	start_char=1060|end_char=1068
 10	second	_	ADJ	JJ	Degree=Pos|NumForm=Word|NumType=Ord	9	_	_	SpaceAfter=No|start_char=1069|end_char=1075|coref_chains=start-repr-id48
 11	-	_	PUNCT	HYPH	_	10	_	_	SpaceAfter=No|start_char=1075|end_char=1076|coref_chains=middle-repr-id48
-12	quarter	_	ADJ	JJ	Degree=Pos|NumForm=Word	11	_	_	start_char=1076|end_char=1083|coref_chains=middle-repr-id48
+12	quarter	_	NOUN	NN	Number=Sing|NumForm=Word|NumType=Frac	11	_	_	start_char=1076|end_char=1083|coref_chains=middle-repr-id48
 13	earnings	_	NOUN	NNS	Number=Plur	12	_	_	start_char=1084|end_char=1092|coref_chains=middle-repr-id48
 14	of	_	ADP	IN	_	13	_	_	start_char=1093|end_char=1095|coref_chains=middle-repr-id48
 15	$	_	SYM	$	_	14	_	_	SpaceAfter=No|start_char=1096|end_char=1097|coref_chains=middle-repr-id48,start-repr-id49
@@ -287,7 +287,7 @@
 3	9	_	NUM	CD	NumForm=Digit|NumType=Card	2	_	_	SpaceAfter=No|start_char=1170|end_char=1171
 4	%	_	SYM	NN	Number=Sing	3	_	_	start_char=1171|end_char=1172
 5	year	_	NOUN	NN	Number=Sing	4	_	_	start_char=1173|end_char=1177
-6	over	_	ADP	IN	_	5	_	_	start_char=1178|end_char=1182
+6	over	_	DET	DT	PronType=Ind	5	_	_	start_char=1178|end_char=1182
 7	year	_	NOUN	NN	Number=Sing	6	_	_	start_char=1183|end_char=1187
 8	to	_	ADP	IN	_	7	_	_	start_char=1188|end_char=1190
 9	$	_	SYM	$	_	8	_	_	SpaceAfter=No|start_char=1191|end_char=1192|coref_chains=start-repr-id53
@@ -341,12 +341,12 @@
 6	hold	_	VERB	VB	VerbForm=Inf	5	_	_	start_char=1342|end_char=1346
 7	up	_	ADP	RP	_	6	_	_	start_char=1347|end_char=1349
 8	better	_	ADJ	JJR	Degree=Cmp	7	_	_	start_char=1350|end_char=1356
-9	than	_	SCONJ	IN	_	8	_	_	start_char=1357|end_char=1361
+9	than	_	ADP	IN	_	8	_	_	start_char=1357|end_char=1361
 10	anyone	_	PRON	NN	Number=Sing|PronType=Ind	9	_	_	start_char=1362|end_char=1368|coref_chains=unit-repr-id60
 11	expected	_	VERB	VBN	Tense=Past|VerbForm=Part|Voice=Pass	10	_	_	SpaceAfter=No|start_char=1369|end_char=1377
 12	,	_	PUNCT	,	_	11	_	_	SpaceAfter=No|start_char=1377|end_char=1378
 13	"	_	PUNCT	''	_	12	_	_	start_char=1378|end_char=1379
-14	Chief	_	ADJ	JJ	Degree=Pos	13	_	_	start_char=1380|end_char=1385
+14	Chief	_	ADJ	NNP	Degree=Pos	13	_	_	start_char=1380|end_char=1385
 15	Financial	_	ADJ	NNP	Degree=Pos	14	_	_	start_char=1386|end_char=1395
 16	Officer	_	PROPN	NNP	Number=Sing	15	_	_	start_char=1396|end_char=1403
 17	Priya	_	PROPN	NNP	Number=Sing	16	_	_	start_char=1404|end_char=1409
@@ -385,7 +385,7 @@
 3	bank	_	NOUN	NN	Number=Sing	2	_	_	start_char=1521|end_char=1525|coref_chains=end-repr-id63
 4	kept	_	VERB	VBD	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	3	_	_	start_char=1526|end_char=1530
 5	its	_	PRON	PRP$	Case=Gen|Gender=Neut|Number=Sing|Person=3|Poss=Yes|PronType=Prs	4	_	_	start_char=1531|end_char=1534|coref_chains=unit-id63,start-repr-id64
-6	benchmark	_	ADJ	JJ	Degree=Pos	5	_	_	start_char=1535|end_char=1544|coref_chains=middle-repr-id64
+6	benchmark	_	NOUN	NN	Number=Sing	5	_	_	start_char=1535|end_char=1544|coref_chains=middle-repr-id64
 7	rate	_	NOUN	NN	Number=Sing	6	_	_	start_char=1545|end_char=1549|coref_chains=end-repr-id64
 8	unchanged	_	ADJ	JJ	Degree=Pos	7	_	_	start_char=1550|end_char=1559
 9	at	_	ADP	IN	_	8	_	_	start_char=1560|end_char=1562
@@ -477,10 +477,10 @@
 1	Average	_	ADJ	JJ	Degree=Pos	0	_	_	start_char=1915|end_char=1922|coref_chains=start-repr-id78
 2	hourly	_	ADJ	JJ	Degree=Pos	1	_	_	start_char=1923|end_char=1929|coref_chains=middle-repr-id78
 3	earnings	_	NOUN	NNS	Number=Plur	2	_	_	start_char=1930|end_char=1938|coref_chains=end-repr-id78
-4	rose	_	VERB	VBD	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	3	_	_	start_char=1939|end_char=1943
+4	rose	_	VERB	VBD	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	3	_	_	start_char=1939|end_char=1943
 5	0.3	_	NUM	CD	NumForm=Digit|NumType=Frac	4	_	_	SpaceAfter=No|start_char=1944|end_char=1947
 6	%	_	SYM	NN	Number=Sing	5	_	_	start_char=1947|end_char=1948
-7	m/m	_	NOUN	NN	Number=Sing	6	_	_	start_char=1949|end_char=1952
+7	m/m	_	NOUN	NNS	Number=Sing	6	_	_	start_char=1949|end_char=1952
 8	and	_	CCONJ	CC	_	7	_	_	start_char=1953|end_char=1956
 9	4.2	_	NUM	CD	NumForm=Digit|NumType=Frac	8	_	_	SpaceAfter=No|start_char=1957|end_char=1960
 10	%	_	SYM	NN	Number=Sing	9	_	_	start_char=1960|end_char=1961
@@ -625,7 +625,7 @@
 2	's	_	PART	POS	_	1	_	_	start_char=2505|end_char=2507|coref_chains=end-repr-id99
 3	affirmed	_	VERB	VBD	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	2	_	_	start_char=2508|end_char=2516
 4	its	_	PRON	PRP$	Case=Gen|Gender=Neut|Number=Sing|Person=3|Poss=Yes|PronType=Prs	3	_	_	start_char=2517|end_char=2520|coref_chains=unit-id98,start-repr-id100
-5	Aa2	_	PROPN	NNP	Number=Sing	4	_	_	start_char=2521|end_char=2524|coref_chains=middle-repr-id100
+5	Aa2	_	NOUN	NN	Number=Sing	4	_	_	start_char=2521|end_char=2524|coref_chains=middle-repr-id100
 6	rating	_	NOUN	NN	Number=Sing	5	_	_	SpaceAfter=No|start_char=2525|end_char=2531|coref_chains=end-repr-id100
 7	.	_	PUNCT	.	_	6	_	_	start_char=2531|end_char=2532
 
@@ -633,7 +633,7 @@
 # sent_id = 33
 1	S&P	_	PROPN	NNP	Number=Sing	0	_	_	start_char=2533|end_char=2536|coref_chains=start-repr-id101
 2	Global	_	ADJ	NNP	Degree=Pos	1	_	_	start_char=2537|end_char=2543|coref_chains=middle-repr-id101
-3	Ratings	_	PROPN	NNP	Number=Plur	2	_	_	start_char=2544|end_char=2551|coref_chains=end-repr-id101
+3	Ratings	_	PROPN	NNPS	Number=Plur	2	_	_	start_char=2544|end_char=2551|coref_chains=end-repr-id101
 4	has	_	VERB	VBZ	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	3	_	_	start_char=2552|end_char=2555
 5	the	_	DET	DT	Definite=Def|PronType=Art	4	_	_	start_char=2556|end_char=2559|coref_chains=start-id98
 6	city	_	NOUN	NN	Number=Sing	5	_	_	start_char=2560|end_char=2564|coref_chains=end-id98
@@ -651,7 +651,7 @@
 1	Residents	_	NOUN	NNS	Number=Plur	0	_	_	start_char=2596|end_char=2605|coref_chains=start-repr-id104
 2	of	_	ADP	IN	_	1	_	_	start_char=2606|end_char=2608|coref_chains=middle-repr-id104
 3	the	_	DET	DT	Definite=Def|PronType=Art	2	_	_	start_char=2609|end_char=2612|coref_chains=middle-repr-id104,start-repr-id105
-4	Lower	_	ADJ	NNP	Degree=Cmp	3	_	_	start_char=2613|end_char=2618|coref_chains=middle-repr-id104,middle-repr-id105
+4	Lower	_	ADJ	NNP	Degree=Pos	3	_	_	start_char=2613|end_char=2618|coref_chains=middle-repr-id104,middle-repr-id105
 5	Fenwick	_	PROPN	NNP	Number=Sing	4	_	_	start_char=2619|end_char=2626|coref_chains=middle-repr-id104,middle-repr-id105
 6	neighborhood	_	NOUN	NN	Number=Sing	5	_	_	start_char=2627|end_char=2639|coref_chains=end-repr-id104,end-repr-id105
 7	were	_	AUX	VBD	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	6	_	_	start_char=2640|end_char=2644
@@ -664,9 +664,9 @@
 14	notice	_	NOUN	NN	Number=Sing	13	_	_	start_char=2678|end_char=2684
 15	after	_	SCONJ	IN	_	14	_	_	start_char=2685|end_char=2690
 16	a	_	DET	DT	Definite=Ind|PronType=Art	15	_	_	start_char=2691|end_char=2692|coref_chains=start-repr-id107
-17	main	_	ADJ	JJ	Degree=Pos	16	_	_	start_char=2693|end_char=2697|coref_chains=end-repr-id107
+17	main	_	NOUN	NN	Number=Sing	16	_	_	start_char=2693|end_char=2697|coref_chains=end-repr-id107
 18	broke	_	VERB	VBD	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	17	_	_	start_char=2698|end_char=2703
-19	early	_	ADV	RB	Degree=Pos	18	_	_	start_char=2704|end_char=2709
+19	early	_	ADJ	JJ	Degree=Pos	18	_	_	start_char=2704|end_char=2709
 20	Saturday	_	PROPN	NNP	Number=Sing	19	_	_	SpaceAfter=No|start_char=2710|end_char=2718|coref_chains=unit-repr-id108
 21	.	_	PUNCT	.	_	20	_	_	start_char=2718|end_char=2719
 
@@ -852,7 +852,7 @@
 
 # text = A: Not much in the short run.
 # sent_id = 47
-1	A	_	DET	DT	Definite=Ind|PronType=Art	0	_	_	SpaceAfter=No|start_char=3425|end_char=3426|coref_chains=unit-repr-id133
+1	A	_	NOUN	NN	Number=Sing	0	_	_	SpaceAfter=No|start_char=3425|end_char=3426|coref_chains=unit-repr-id133
 2	:	_	PUNCT	:	_	1	_	_	start_char=3426|end_char=3427
 3	Not	_	PART	RB	Polarity=Neg	2	_	_	start_char=3428|end_char=3431
 4	much	_	ADJ	JJ	Degree=Pos	3	_	_	start_char=3432|end_char=3436
@@ -946,7 +946,7 @@
 13	it	_	PRON	PRP	Case=Acc|Gender=Neut|Number=Sing|Person=3|PronType=Prs	12	_	_	start_char=3791|end_char=3793|coref_chains=unit-id144
 14	only	_	ADV	RB	_	13	_	_	start_char=3794|end_char=3798|coref_chains=start-repr-id144
 15	the	_	DET	DT	Definite=Def|PronType=Art	14	_	_	start_char=3799|end_char=3802|coref_chains=middle-repr-id144
-16	seventh	_	ADJ	JJ	Degree=Pos|NumForm=Word|NumType=Ord	15	_	_	start_char=3803|end_char=3810|coref_chains=middle-repr-id144
+16	seventh	_	ADJ	JJ	Degree=Pos|NumForm=Combi|NumType=Ord	15	_	_	start_char=3803|end_char=3810|coref_chains=middle-repr-id144
 17	U.S.	_	PROPN	NNP	Abbr=Yes|Number=Sing	16	_	_	start_char=3811|end_char=3815|coref_chains=middle-repr-id144
 18	firm	_	NOUN	NN	Number=Sing	17	_	_	start_char=3816|end_char=3820|coref_chains=middle-repr-id144
 19	to	_	PART	TO	_	18	_	_	start_char=3821|end_char=3823|coref_chains=middle-repr-id144
@@ -987,7 +987,7 @@
 10	declined	_	VERB	VBD	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	9	_	_	start_char=3951|end_char=3959
 11	for	_	ADP	IN	_	10	_	_	start_char=3960|end_char=3963
 12	the	_	DET	DT	Definite=Def|PronType=Art	11	_	_	start_char=3964|end_char=3967|coref_chains=start-repr-id147
-13	eighth	_	ADJ	JJ	Degree=Pos|NumForm=Combi|NumType=Ord	12	_	_	start_char=3968|end_char=3974|coref_chains=middle-repr-id147
+13	eighth	_	ADJ	JJ	Degree=Pos|NumForm=Word|NumType=Ord	12	_	_	start_char=3968|end_char=3974|coref_chains=middle-repr-id147
 14	straight	_	ADJ	JJ	Degree=Pos	13	_	_	start_char=3975|end_char=3983|coref_chains=middle-repr-id147
 15	quarter	_	NOUN	NN	Number=Sing|NumForm=Word|NumType=Frac	14	_	_	SpaceAfter=No|start_char=3984|end_char=3991|coref_chains=end-repr-id147
 16	.	_	PUNCT	.	_	15	_	_	start_char=3991|end_char=3992
@@ -1039,7 +1039,7 @@
 
 # text = Jury selection begins Monday at the federal courthouse in Lancaster.
 # sent_id = 58
-1	Jury	_	PROPN	NNP	Number=Sing	0	_	_	start_char=4165|end_char=4169|coref_chains=start-repr-id151
+1	Jury	_	NOUN	NN	Number=Sing	0	_	_	start_char=4165|end_char=4169|coref_chains=start-repr-id151
 2	selection	_	NOUN	NN	Number=Sing	1	_	_	start_char=4170|end_char=4179|coref_chains=end-repr-id151
 3	begins	_	VERB	VBZ	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	2	_	_	start_char=4180|end_char=4186
 4	Monday	_	PROPN	NNP	Number=Sing	3	_	_	start_char=4187|end_char=4193|coref_chains=unit-repr-id152
@@ -1062,7 +1062,7 @@
 7	not	_	PART	RB	Polarity=Neg	6	_	_	start_char=4265|end_char=4268|coref_chains=middle-repr-id155
 8	guilty	_	ADJ	JJ	Degree=Pos	7	_	_	start_char=4269|end_char=4275|coref_chains=middle-repr-id155
 9	to	_	ADP	IN	_	8	_	_	start_char=4276|end_char=4278|coref_chains=middle-repr-id155
-10	all	_	DET	PDT	PronType=Tot	9	_	_	start_char=4279|end_char=4282|coref_chains=middle-repr-id155
+10	all	_	DET	DT	PronType=Tot	9	_	_	start_char=4279|end_char=4282|coref_chains=middle-repr-id155
 11	14	_	NUM	CD	NumForm=Digit|NumType=Card	10	_	_	start_char=4283|end_char=4285|coref_chains=middle-repr-id155
 12	counts	_	NOUN	NNS	Number=Plur	11	_	_	SpaceAfter=No|start_char=4286|end_char=4292|coref_chains=end-repr-id155
 13	,	_	PUNCT	,	_	12	_	_	start_char=4292|end_char=4293
@@ -1086,7 +1086,7 @@
 5	Friday	_	PROPN	NNP	Number=Sing	4	_	_	start_char=4359|end_char=4365|coref_chains=unit-repr-id158
 6	at	_	ADP	IN	_	5	_	_	start_char=4366|end_char=4368
 7	10	_	NUM	CD	NumForm=Digit|NumType=Card	6	_	_	start_char=4369|end_char=4371
-8	a.m.	_	NOUN	NN	Number=Sing	7	_	_	start_char=4372|end_char=4376
+8	a.m.	_	NOUN	NN	Abbr=Yes|Number=Sing	7	_	_	start_char=4372|end_char=4376
 9	local	_	ADJ	JJ	Degree=Pos	8	_	_	start_char=4377|end_char=4382
 10	time	_	NOUN	NN	Number=Sing	9	_	_	SpaceAfter=No|start_char=4383|end_char=4387
 11	.	_	PUNCT	.	_	10	_	_	start_char=4387|end_char=4388

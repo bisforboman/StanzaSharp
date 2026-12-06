@@ -2,9 +2,9 @@
 # sent_id = 0
 1	omg	omg	INTJ	UH	_	3	discourse	_	start_char=0|end_char=3|ner=O
 2	just	just	ADV	RB	_	3	advmod	_	start_char=4|end_char=8|ner=O
-3	landed	land	VERB	VBD	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	_	start_char=9|end_char=15|ner=O
+3	landed	land	VERB	VBD	Mood=Ind|Number=Sing|Person=1|Tense=Past|VerbForm=Fin	0	root	_	start_char=9|end_char=15|ner=O
 4	in	in	ADP	IN	_	5	case	_	start_char=16|end_char=18|ner=O
-5	lisbon	lisbon	PROPN	NNP	Number=Sing	3	obl	_	start_char=19|end_char=25|ner=O
+5	lisbon	Lisbon	PROPN	NNP	Number=Sing	3	obl	_	start_char=19|end_char=25|ner=O
 6	and	and	CCONJ	CC	_	11	cc	_	start_char=26|end_char=29|ner=O
 7	the	the	DET	DT	Definite=Def|PronType=Art	8	det	_	start_char=30|end_char=33|ner=O
 8	weather	weather	NOUN	NN	Number=Sing	11	nsubj	_	start_char=34|end_char=41|ner=O
@@ -57,7 +57,7 @@
 2	tired	tired	ADJ	JJ	Degree=Pos	3	amod	_	start_char=210|end_char=215|ner=O
 3	rn.	rn.	NOUN	NN	Number=Sing	0	root	_	start_char=216|end_char=219|ner=O
 4	need	need	VERB	VB	Mood=Imp|VerbForm=Fin	3	parataxis	_	start_char=220|end_char=224|ner=O
-5	coffeeeee	coffeeeee	NOUN	NN	Number=Sing	4	obj	_	SpacesAfter=\n\n|start_char=225|end_char=234|ner=O
+5	coffeeeee	Coffeeeee	PROPN	NNP	Number=Sing	4	obj	_	SpacesAfter=\n\n|start_char=225|end_char=234|ner=O
 
 # text = ok so hear me out: pineapple on pizza is actually good.
 # sent_id = 5
@@ -98,8 +98,8 @@
 # text = lmaooo did u see what he posted last nite
 # sent_id = 8
 1	lmaooo	lmaooo	NOUN	NN	Number=Sing	4	nsubj	_	start_char=375|end_char=381|ner=O
-2	did	do	AUX	VBD	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	4	aux	_	start_char=382|end_char=385|ner=O
-3	u	u	PRON	PRP	Case=Nom|Person=2|PronType=Prs	4	nsubj	_	start_char=386|end_char=387|ner=O
+2	did	do	AUX	VBD	Mood=Ind|Number=Sing|Person=2|Tense=Past|VerbForm=Fin	4	aux	_	start_char=382|end_char=385|ner=O
+3	u	u	PRON	PRP	Case=Nom|Number=Sing|Person=2|PronType=Prs	4	nsubj	_	start_char=386|end_char=387|ner=O
 4	see	see	VERB	VB	VerbForm=Inf	0	root	_	start_char=388|end_char=391|ner=O
 5	what	what	PRON	WP	PronType=Rel	4	obj	_	start_char=392|end_char=396|ner=O
 6	he	he	PRON	PRP	Case=Nom|Gender=Masc|Number=Sing|Person=3|PronType=Prs	7	nsubj	_	start_char=397|end_char=399|ner=O
@@ -121,19 +121,19 @@
 # sent_id = 10
 1	idk	idk	INTJ	UH	_	4	discourse	_	start_char=442|end_char=445|ner=O
 2	man	man	NOUN	NN	Number=Sing	4	vocative	_	SpaceAfter=No|start_char=446|end_char=449|ner=O
-3	...	...	PUNCT	,	_	4	punct	_	start_char=449|end_char=452|ner=O
+3	...	...	PUNCT	,	_	2	punct	_	start_char=449|end_char=452|ner=O
 4	seems	seem	VERB	VBZ	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	0	root	_	start_char=453|end_char=458|ner=O
 5	kinda	kinda	ADV	RB	_	6	advmod	_	start_char=459|end_char=464|ner=O
 6	sketchy	sketchy	ADJ	JJ	Degree=Pos	4	xcomp	_	start_char=465|end_char=472|ner=O
 7	to	to	ADP	IN	_	8	case	_	start_char=473|end_char=475|ner=O
 8	me	I	PRON	PRP	Case=Acc|Number=Sing|Person=1|PronType=Prs	4	obl	_	start_char=476|end_char=478|ner=O
-9	tbh	tbh	ADV	RB	_	4	advmod	_	SpacesAfter=\n\n|start_char=479|end_char=482|ner=O
+9	tbh	tbh	INTJ	UH	_	4	discourse	_	SpacesAfter=\n\n|start_char=479|end_char=482|ner=O
 
 # text = Happy bday @marcus_t!!!
 # sent_id = 11
 1	Happy	happy	ADJ	JJ	Degree=Pos	2	amod	_	start_char=484|end_char=489|ner=O
 2	bday	bday	NOUN	NN	Number=Sing	0	root	_	start_char=490|end_char=494|ner=O
-3	@marcus_t	Mmarcus_t	PROPN	NNP	Number=Sing	2	vocative	_	SpaceAfter=No|start_char=495|end_char=504|ner=O
+3	@marcus_t	@marcus_t	PROPN	NNP	Number=Sing	2	vocative	_	SpaceAfter=No|start_char=495|end_char=504|ner=O
 4	!!!	!!!	PUNCT	.	_	2	punct	_	start_char=504|end_char=507|ner=O
 
 # text = hope it's a great one :) :) :)
@@ -156,7 +156,7 @@
 3	this	this	DET	DT	Number=Sing|PronType=Dem	4	det	_	start_char=546|end_char=550|ner=O
 4	song	song	NOUN	NN	Number=Sing	2	obj	_	start_char=551|end_char=555|ner=O
 5	so	so	ADV	RB	_	6	advmod	_	start_char=556|end_char=558|ner=O
-6	much	much	ADV	RB	Degree=Pos	2	advmod	_	start_char=559|end_char=563|ner=O
+6	much	much	ADJ	JJ	Degree=Pos	2	advmod	_	start_char=559|end_char=563|ner=O
 7	<	<	PUNCT	-LRB-	_	8	punct	_	SpaceAfter=No|start_char=564|end_char=565|ner=O
 8	3	3	NUM	CD	NumForm=Digit|NumType=Card	2	parataxis	_	start_char=565|end_char=566|ner=S-CARDINAL
 9	<3	<3	SYM	NFP	_	8	discourse	_	SpacesAfter=\n\n|start_char=567|end_char=569|ner=O
@@ -185,7 +185,7 @@
 2	blog	blog	NOUN	NN	Number=Sing	3	compound	_	start_char=644|end_char=648|ner=O
 3	post	post	NOUN	NN	Number=Sing	5	nsubj	_	start_char=649|end_char=653|ner=O
 4	is	be	AUX	VBZ	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	5	cop	_	start_char=654|end_char=656|ner=O
-5	up	up	ADV	RB	_	0	root	_	SpaceAfter=No|start_char=657|end_char=659|ner=O
+5	up	up	ADJ	JJ	Degree=Pos	0	root	_	SpaceAfter=No|start_char=657|end_char=659|ner=O
 6	!!	!!	PUNCT	.	_	5	punct	_	start_char=659|end_char=661|ner=O
 
 # text = link in bio
@@ -197,14 +197,14 @@
 # text = RT @newsdesk: Power outage reported across downtown; crews on scene.
 # sent_id = 18
 1	RT	RT	PROPN	NNP	Number=Sing	0	root	_	start_char=675|end_char=677|ner=O
-2	@newsdesk	Lnewsdesk	PROPN	NNP	Number=Sing	1	flat	_	SpaceAfter=No|start_char=678|end_char=687|ner=O
+2	@newsdesk	@newsdesk	PROPN	NNP	Number=Sing	1	flat	_	SpaceAfter=No|start_char=678|end_char=687|ner=O
 3	:	:	PUNCT	:	_	5	punct	_	start_char=687|end_char=688|ner=O
 4	Power	power	NOUN	NN	Number=Sing	5	compound	_	start_char=689|end_char=694|ner=O
 5	outage	outage	NOUN	NN	Number=Sing	1	parataxis	_	start_char=695|end_char=701|ner=O
 6	reported	report	VERB	VBN	Tense=Past|VerbForm=Part|Voice=Pass	5	acl	_	start_char=702|end_char=710|ner=O
 7	across	across	ADP	IN	_	8	case	_	start_char=711|end_char=717|ner=O
 8	downtown	downtown	NOUN	NN	Number=Sing	6	obl	_	SpaceAfter=No|start_char=718|end_char=726|ner=O
-9	;	;	PUNCT	:	_	10	punct	_	start_char=726|end_char=727|ner=O
+9	;	;	PUNCT	,	_	10	punct	_	start_char=726|end_char=727|ner=O
 10	crews	crew	NOUN	NNS	Number=Plur	5	appos	_	start_char=728|end_char=733|ner=O
 11	on	on	ADP	IN	_	12	case	_	start_char=734|end_char=736|ner=O
 12	scene	scene	NOUN	NN	Number=Sing	10	nmod	_	SpaceAfter=No|start_char=737|end_char=742|ner=O
@@ -213,7 +213,7 @@
 # text = can u pick up milk on the way home thx
 # sent_id = 19
 1	can	can	AUX	MD	VerbForm=Fin	3	aux	_	start_char=745|end_char=748|ner=O
-2	u	u	PRON	PRP	Case=Nom|Person=2|PronType=Prs	3	nsubj	_	start_char=749|end_char=750|ner=O
+2	u	u	PRON	PRP	Case=Nom|Number=Sing|Person=2|PronType=Prs	3	nsubj	_	start_char=749|end_char=750|ner=O
 3	pick	pick	VERB	VB	VerbForm=Inf	0	root	_	start_char=751|end_char=755|ner=O
 4	up	up	ADP	RP	_	3	compound:prt	_	start_char=756|end_char=758|ner=O
 5	milk	milk	NOUN	NN	Number=Sing	3	obj	_	start_char=759|end_char=763|ner=O
@@ -253,7 +253,7 @@
 
 # text = Use what you have.
 # sent_id = 24
-1	Use	use	VERB	VB	Mood=Imp|Number=Sing|VerbForm=Fin	0	root	_	start_char=859|end_char=862|ner=O
+1	Use	use	VERB	VB	Mood=Imp|Number=Sing|Person=2|VerbForm=Fin	0	root	_	start_char=859|end_char=862|ner=O
 2	what	what	PRON	WP	PronType=Rel	1	obj	_	start_char=863|end_char=867|ner=O
 3	you	you	PRON	PRP	Case=Nom|Person=2|PronType=Prs	4	nsubj	_	start_char=868|end_char=871|ner=O
 4	have	have	VERB	VBP	Mood=Ind|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin	2	acl:relcl	_	SpaceAfter=No|start_char=872|end_char=876|ner=O
@@ -291,26 +291,26 @@
 # text = GO TEAM GO
 # sent_id = 29
 1	GO	go	VERB	VB	Mood=Imp|VerbForm=Fin	0	root	_	start_char=942|end_char=944|ner=O
-2	TEAM	TEAM	NOUN	NN	Number=Sing	3	compound	_	start_char=945|end_char=949|ner=O
-3	GO	GO	NOUN	NN	Number=Sing	1	obj	_	SpacesAfter=\n\n|start_char=950|end_char=952|ner=O
+2	TEAM	team	NOUN	NN	Number=Sing	1	obj	_	start_char=945|end_char=949|ner=O
+3	GO	go	VERB	VB	Mood=Imp|VerbForm=Fin	1	parataxis	_	SpacesAfter=\n\n|start_char=950|end_char=952|ner=O
 
 # text = that moment when u realize ur phone was in ur hand the whole time ;-)
 # sent_id = 30
 1	that	that	DET	DT	Number=Sing|PronType=Dem	2	det	_	start_char=954|end_char=958|ner=O
 2	moment	moment	NOUN	NN	Number=Sing	0	root	_	start_char=959|end_char=965|ner=O
 3	when	when	ADV	WRB	PronType=Int	5	advmod	_	start_char=966|end_char=970|ner=O
-4	u	u	PRON	PRP	Case=Nom|Person=2|PronType=Prs	5	nsubj	_	start_char=971|end_char=972|ner=O
+4	u	u	PRON	PRP	Case=Nom|Number=Sing|Person=2|PronType=Prs	5	nsubj	_	start_char=971|end_char=972|ner=O
 5	realize	realize	VERB	VBP	Mood=Ind|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin	2	acl	_	start_char=973|end_char=980|ner=O
 6	ur	your	PRON	PRP$	Case=Gen|Person=2|Poss=Yes|PronType=Prs	7	nmod:poss	_	start_char=981|end_char=983|ner=O
 7	phone	phone	NOUN	NN	Number=Sing	11	nsubj	_	start_char=984|end_char=989|ner=O
 8	was	be	AUX	VBD	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	11	cop	_	start_char=990|end_char=993|ner=O
 9	in	in	ADP	IN	_	11	case	_	start_char=994|end_char=996|ner=O
-10	ur	your	PRON	PRP$	Case=Gen|Person=2|Poss=Yes|PronType=Prs	11	nmod:poss	_	start_char=997|end_char=999|ner=O
+10	ur	your	PRON	PRP$	Case=Gen|Number=Sing|Person=2|Poss=Yes|PronType=Prs	11	nmod:poss	_	start_char=997|end_char=999|ner=O
 11	hand	hand	NOUN	NN	Number=Sing	5	ccomp	_	start_char=1000|end_char=1004|ner=O
 12	the	the	DET	DT	Definite=Def|PronType=Art	14	det	_	start_char=1005|end_char=1008|ner=O
 13	whole	whole	ADJ	JJ	Degree=Pos	14	amod	_	start_char=1009|end_char=1014|ner=O
 14	time	time	NOUN	NN	Number=Sing	11	obl:unmarked	_	start_char=1015|end_char=1019|ner=O
-15	;-)	;-)	PUNCT	.	_	2	punct	_	SpacesAfter=\n\n|start_char=1020|end_char=1023|ner=O
+15	;-)	;-)	SYM	NFP	_	2	discourse	_	SpacesAfter=\n\n|start_char=1020|end_char=1023|ner=O
 
 # text = ugh my flight got cancelled AGAIN.
 # sent_id = 31
@@ -335,7 +335,7 @@
 2	said	say	VERB	VBD	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	_	start_char=1088|end_char=1092|ner=O
 3	"	"	PUNCT	``	_	4	punct	_	SpaceAfter=No|start_char=1093|end_char=1094|ner=O
 4	see	see	VERB	VB	Mood=Imp|VerbForm=Fin	2	ccomp	_	start_char=1094|end_char=1097|ner=O
-5	u	u	NOUN	NN	Number=Sing	4	obj	_	start_char=1098|end_char=1099|ner=O
+5	u	u	PRON	PRP	Case=Acc|Number=Sing|Person=2|PronType=Prs	4	obj	_	start_char=1098|end_char=1099|ner=O
 6	at	at	ADP	IN	_	7	case	_	start_char=1100|end_char=1102|ner=O
 7	8	8	NUM	CD	NumForm=Digit|NumType=Card	4	obl	_	SpaceAfter=No|start_char=1103|end_char=1104|ner=S-CARDINAL
 8	"	"	PUNCT	''	_	4	punct	_	start_char=1104|end_char=1105|ner=O
@@ -352,12 +352,12 @@
 2	tweet	tweet	NOUN	NN	Number=Sing	5	nsubj	_	start_char=1138|end_char=1143|ner=O
 3	is	be	AUX	VBZ	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	5	cop	_	start_char=1144|end_char=1146|ner=O
 4	about	about	ADP	IN	_	5	case	_	start_char=1147|end_char=1152|ner=O
-5	u	u	PRON	PRP	Case=Acc|Person=2|PronType=Prs	0	root	_	start_char=1153|end_char=1154|ner=O
+5	u	u	PRON	PRP	Case=Acc|Number=Sing|Person=2|PronType=Prs	0	root	_	start_char=1153|end_char=1154|ner=O
 6	and	and	CCONJ	CC	_	8	cc	_	start_char=1155|end_char=1158|ner=O
-7	u	u	PRON	PRP	Case=Nom|Person=2|PronType=Prs	8	nsubj	_	start_char=1159|end_char=1160|ner=O
+7	u	u	PRON	PRP	Case=Nom|Number=Sing|Person=2|PronType=Prs	8	nsubj	_	start_char=1159|end_char=1160|ner=O
 8	know	know	VERB	VBP	Mood=Ind|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin	5	conj	_	start_char=1161|end_char=1165|ner=O
-9	who	who	PRON	WP	Case=Nom|PronType=Int	8	ccomp	_	start_char=1166|end_char=1169|ner=O
-10	u	u	PRON	PRP	Case=Nom|Person=2|PronType=Prs	9	nsubj	_	start_char=1170|end_char=1171|ner=O
+9	who	who	PRON	WP	Case=Acc|PronType=Int	8	ccomp	_	start_char=1166|end_char=1169|ner=O
+10	u	u	PRON	PRP	Case=Nom|Number=Sing|Person=2|PronType=Prs	9	nsubj	_	start_char=1170|end_char=1171|ner=O
 11	r	be	AUX	VBP	Mood=Ind|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin	9	cop	_	SpacesAfter=\n\n|start_char=1172|end_char=1173|ner=O
 
 # text = who's coming to the bbq sat??
@@ -369,20 +369,20 @@
 4	to	to	ADP	IN	_	6	case	_	start_char=1188|end_char=1190|ner=O
 5	the	the	DET	DT	Definite=Def|PronType=Art	6	det	_	start_char=1191|end_char=1194|ner=O
 6	bbq	bbq	NOUN	NN	Number=Sing	3	obl	_	start_char=1195|end_char=1198|ner=O
-7	sat	sit	VERB	VBD	Mood=Ind|Tense=Past|VerbForm=Fin	0	root	_	SpaceAfter=No|start_char=1199|end_char=1202|ner=O
+7	sat	sit	VERB	VBD	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	_	SpaceAfter=No|start_char=1199|end_char=1202|ner=O
 8	??	??	PUNCT	.	_	7	punct	_	start_char=1202|end_char=1204|ner=O
 
 # text = bring chips n dip
 # sent_id = 36
 1	bring	bring	VERB	VB	Mood=Imp|VerbForm=Fin	0	root	_	start_char=1205|end_char=1210|ner=O
 2	chips	chip	NOUN	NNS	Number=Plur	1	obj	_	start_char=1211|end_char=1216|ner=O
-3	n	and	CCONJ	CC	_	4	cc	_	start_char=1217|end_char=1218|ner=O
-4	dip	dip	NOUN	NN	Number=Sing	2	conj	_	SpacesAfter=\n\n|start_char=1219|end_char=1222|ner=O
+3	n	and	ADP	IN	_	4	case	_	start_char=1217|end_char=1218|ner=O
+4	dip	dip	NOUN	NN	Number=Sing	1	obl	_	SpacesAfter=\n\n|start_char=1219|end_char=1222|ner=O
 
 # text = 10/10 would recommend.
 # sent_id = 37
-1	10/	10/	NUM	CD	NumForm=Digit|NumType=Card	4	nsubj	_	SpaceAfter=No|start_char=1224|end_char=1227|ner=B-DATE
-2	10	10	NUM	CD	NumForm=Digit|NumType=Card	1	flat	_	start_char=1227|end_char=1229|ner=E-DATE
+1	10/	10/	NUM	LS	NumForm=Digit|NumType=Card	4	discourse	_	SpaceAfter=No|start_char=1224|end_char=1227|ner=B-DATE
+2	10	10	NUM	LS	NumForm=Digit|NumType=Card	4	discourse	_	start_char=1227|end_char=1229|ner=E-DATE
 3	would	would	AUX	MD	VerbForm=Fin	4	aux	_	start_char=1230|end_char=1235|ner=O
 4	recommend	recommend	VERB	VB	VerbForm=Inf	0	root	_	SpaceAfter=No|start_char=1236|end_char=1245|ner=O
 5	.	.	PUNCT	.	_	4	punct	_	start_char=1245|end_char=1246|ner=O
@@ -442,7 +442,7 @@
 2	dog	dog	NOUN	NN	Number=Sing	3	compound	_	start_char=1406|end_char=1409|ner=O
 3	Biscuit	biscuit	NOUN	NN	Number=Sing	4	nsubj	_	start_char=1410|end_char=1417|ner=O
 4	went	go	VERB	VBD	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	_	start_char=1418|end_char=1422|ner=O
-5	missing	miss	VERB	VBG	VerbForm=Ger	4	xcomp	_	start_char=1423|end_char=1430|ner=O
+5	missing	missing	ADJ	JJ	Degree=Pos	4	xcomp	_	start_char=1423|end_char=1430|ner=O
 6	near	near	ADP	IN	_	7	case	_	start_char=1431|end_char=1435|ner=O
 7	5th	5th	ADJ	NNP	Degree=Pos|NumForm=Combi|NumType=Ord	4	obl	_	start_char=1436|end_char=1439|ner=B-FAC
 8	&	&	CCONJ	CC	_	9	cc	_	start_char=1440|end_char=1441|ner=I-FAC
@@ -461,7 +461,7 @@
 
 # text = call 555-0199
 # sent_id = 44
-1	call	call	VERB	VB	Mood=Imp|VerbForm=Inf	0	root	_	start_char=1477|end_char=1481|ner=O
+1	call	call	VERB	VB	Mood=Imp|VerbForm=Fin	0	root	_	start_char=1477|end_char=1481|ner=O
 2	555-0199	555-0199	NUM	CD	NumForm=Digit|NumType=Card	1	list	_	SpacesAfter=\n\n|start_char=1482|end_char=1490|ner=S-CARDINAL
 
 # text = can't stop laughing XD XD
@@ -476,7 +476,7 @@
 
 # text = Who else remembers dial-up internet??
 # sent_id = 46
-1	Who	who	PRON	WP	Case=Nom|PronType=Int	3	nsubj	_	start_char=1519|end_char=1522|ner=O
+1	Who	who	PRON	WP	PronType=Int	3	nsubj	_	start_char=1519|end_char=1522|ner=O
 2	else	else	ADV	RB	_	1	advmod	_	start_char=1523|end_char=1527|ner=O
 3	remembers	remember	VERB	VBZ	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	0	root	_	start_char=1528|end_char=1537|ner=O
 4	dial	dial	NOUN	NN	Number=Sing	7	compound	_	SpaceAfter=No|start_char=1538|end_char=1542|ner=O
@@ -529,14 +529,14 @@
 
 # text = BREAKING: local man finally finds matching socks.
 # sent_id = 52
-1	BREAKING	break	VERB	VBG	VerbForm=Part	0	root	_	SpaceAfter=No|start_char=1674|end_char=1682|ner=O
+1	BREAKING	breaking	NOUN	NN	Number=Sing	0	root	_	SpaceAfter=No|start_char=1674|end_char=1682|ner=O
 2	:	:	PUNCT	:	_	6	punct	_	start_char=1682|end_char=1683|ner=O
 3	local	local	ADJ	JJ	Degree=Pos	4	amod	_	start_char=1684|end_char=1689|ner=O
 4	man	man	NOUN	NN	Number=Sing	6	nsubj	_	start_char=1690|end_char=1693|ner=O
 5	finally	finally	ADV	RB	_	6	advmod	_	start_char=1694|end_char=1701|ner=O
-6	finds	find	VERB	VBZ	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	1	parataxis	_	start_char=1702|end_char=1707|ner=O
-7	matching	match	VERB	VBG	VerbForm=Ger	8	amod	_	start_char=1708|end_char=1716|ner=O
-8	socks	sock	NOUN	NNS	Number=Plur	6	obj	_	SpaceAfter=No|start_char=1717|end_char=1722|ner=O
+6	finds	find	VERB	VBZ	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	1	appos	_	start_char=1702|end_char=1707|ner=O
+7	matching	match	VERB	VBG	VerbForm=Ger	6	xcomp	_	start_char=1708|end_char=1716|ner=O
+8	socks	sock	NOUN	NNS	Number=Plur	7	obj	_	SpaceAfter=No|start_char=1717|end_char=1722|ner=O
 9	.	.	PUNCT	.	_	1	punct	_	start_char=1722|end_char=1723|ner=O
 
 # text = more at 11
@@ -609,7 +609,7 @@
 
 # text = ikr??
 # sent_id = 62
-1	ikr	ikr	INTJ	UH	_	0	root	_	SpaceAfter=No|start_char=1917|end_char=1920|ner=O
+1	ikr	ikr	NOUN	NN	Number=Sing	0	root	_	SpaceAfter=No|start_char=1917|end_char=1920|ner=O
 2	??	??	PUNCT	.	_	1	punct	_	start_char=1920|end_char=1922|ner=O
 
 # text = same here
@@ -619,14 +619,14 @@
 
 # text = dm me for details
 # sent_id = 64
-1	dm	dm	VERB	VB	Mood=Imp|VerbForm=Fin	0	root	_	start_char=1934|end_char=1936|ner=O
+1	dm	di	VERB	VB	Mood=Imp|VerbForm=Fin	0	root	_	start_char=1934|end_char=1936|ner=O
 2	me	I	PRON	PRP	Case=Acc|Number=Sing|Person=1|PronType=Prs	1	obj	_	start_char=1937|end_char=1939|ner=O
 3	for	for	ADP	IN	_	4	case	_	start_char=1940|end_char=1943|ner=O
 4	details	detail	NOUN	NNS	Number=Plur	1	obl	_	SpacesAfter=\n\n|start_char=1944|end_char=1951|ner=O
 
 # text = Yo!!
 # sent_id = 65
-1	Yo	your	PRON	PRP$	Case=Nom|Person=2|PronType=Prs	0	root	_	SpaceAfter=No|start_char=1953|end_char=1955|ner=O
+1	Yo	your	PRON	PRP	Case=Acc|Person=2|PronType=Prs	0	root	_	SpaceAfter=No|start_char=1953|end_char=1955|ner=O
 2	!!	!!	PUNCT	.	_	1	punct	_	start_char=1955|end_char=1957|ner=O
 
 # text = wassup
@@ -640,7 +640,7 @@
 
 # text = TBH I dont even know why I bother anymore
 # sent_id = 68
-1	TBH	tbh	ADV	RB	_	6	advmod	_	start_char=1981|end_char=1984|ner=O
+1	TBH	tbh	INTJ	UH	_	6	discourse	_	start_char=1981|end_char=1984|ner=O
 2	I	I	PRON	PRP	Case=Nom|Number=Sing|Person=1|PronType=Prs	6	nsubj	_	start_char=1985|end_char=1986|ner=O
 3-4	dont	_	_	_	_	_	_	_	start_char=1987|end_char=1991|ner=O
 3	do	do	AUX	VBP	Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin	6	aux	_	start_char=1987|end_char=1989
@@ -682,7 +682,7 @@
 
 # text = Ppl who don't use turn signals >:(
 # sent_id = 71
-1	Ppl	Ppl	PROPN	NNP	Number=Sing	0	root	_	start_char=2134|end_char=2137|ner=O
+1	Ppl	people	NOUN	NNS	Number=Plur	0	root	_	start_char=2134|end_char=2137|ner=O
 2	who	who	PRON	WP	Case=Nom|PronType=Rel	5	nsubj	_	start_char=2138|end_char=2141|ner=O
 3-4	don't	_	_	_	_	_	_	_	start_char=2142|end_char=2147|ner=O
 3	do	do	AUX	VBP	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	5	aux	_	start_char=2142|end_char=2144
@@ -694,7 +694,7 @@
 
 # text = cooking dinner 4 the fam tonite, wish me luck
 # sent_id = 72
-1	cooking	cook	VERB	VBG	VerbForm=Part	0	root	_	start_char=2170|end_char=2177|ner=O
+1	cooking	cook	VERB	VBG	Tense=Pres|VerbForm=Part	0	root	_	start_char=2170|end_char=2177|ner=O
 2	dinner	dinner	NOUN	NN	Number=Sing	1	obj	_	start_char=2178|end_char=2184|ner=O
 3	4	4	NUM	CD	NumForm=Digit|NumType=Card	2	nummod	_	start_char=2185|end_char=2186|ner=S-CARDINAL
 4	the	the	DET	DT	Definite=Def|PronType=Art	6	det	_	start_char=2187|end_char=2190|ner=O
@@ -707,7 +707,7 @@
 
 # text = @sam @alex @priya meeting moved to 3pm fyi
 # sent_id = 73
-1	@sam	Msam	PROPN	NNP	Number=Sing	4	compound	_	start_char=2217|end_char=2221|ner=O
+1	@sam	@sam	PROPN	NNP	Number=Sing	4	compound	_	start_char=2217|end_char=2221|ner=O
 2	@alex	@alex	PROPN	NNP	Number=Sing	1	flat	_	start_char=2222|end_char=2227|ner=O
 3	@priya	@priya	PROPN	NNP	Number=Sing	4	compound	_	start_char=2228|end_char=2234|ner=O
 4	meeting	meeting	NOUN	NN	Number=Sing	5	nsubj	_	start_char=2235|end_char=2242|ner=O

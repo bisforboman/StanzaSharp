@@ -62,11 +62,11 @@
 17	"	"	PUNCT	''	_	3	punct	_	start_char=183|end_char=184|ner=O
 18	said	say	VERB	VBD	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	_	start_char=185|end_char=189|ner=O
 19	Rosa	Rosa	PROPN	NNP	Number=Sing	18	nsubj	_	SpaceAfter=No|start_char=190|end_char=194|ner=S-PERSON
-20	.	.	PUNCT	.	_	18	punct	_	start_char=194|end_char=195|ner=O
-21	"	"	PUNCT	``	_	24	punct	_	SpaceAfter=No|start_char=196|end_char=197|ner=O
+20	.	.	PUNCT	.	_	3	punct	_	start_char=194|end_char=195|ner=O
+21	"	"	PUNCT	''	_	3	punct	_	SpaceAfter=No|start_char=196|end_char=197|ner=O
 22	Can	can	AUX	MD	VerbForm=Fin	24	aux	_	start_char=197|end_char=200|ner=O
 23	you	you	PRON	PRP	Case=Nom|Person=2|PronType=Prs	24	nsubj	_	start_char=201|end_char=204|ner=O
-24	believe	believe	VERB	VB	VerbForm=Inf	18	ccomp	_	start_char=205|end_char=212|ner=O
+24	believe	believe	VERB	VB	VerbForm=Inf	18	parataxis	_	start_char=205|end_char=212|ner=O
 25	that	that	PRON	DT	Number=Sing|PronType=Dem	24	obj	_	SpaceAfter=No|start_char=213|end_char=217|ner=O
 26	?	?	PUNCT	.	_	24	punct	_	SpaceAfter=No|start_char=217|end_char=218|ner=O
 27	"	"	PUNCT	''	_	24	punct	_	SpacesAfter=\n\n|start_char=218|end_char=219|ner=O
@@ -128,15 +128,15 @@
 31	the	the	DET	DT	Definite=Def|PronType=Art	32	det	_	start_char=367|end_char=370|ner=O
 32	screens	screen	NOUN	NNS	Number=Plur	27	obl	_	SpaceAfter=No|start_char=371|end_char=378|ner=O
 33	.	.	PUNCT	.	_	27	punct	_	start_char=378|end_char=379|ner=O
-34	“	"	PUNCT	``	_	36	punct	_	SpaceAfter=No|start_char=380|end_char=381|ner=O
+34	“	"	PUNCT	''	_	27	punct	_	SpaceAfter=No|start_char=380|end_char=381|ner=O
 35	We	we	PRON	PRP	Case=Nom|Number=Plur|Person=1|PronType=Prs	36	nsubj	_	start_char=381|end_char=383|ner=O
 36	had	have	VERB	VBD	Mood=Ind|Number=Plur|Person=1|Tense=Past|VerbForm=Fin	27	parataxis	_	start_char=384|end_char=387|ner=O
 37	books	book	NOUN	NNS	Number=Plur	36	obj	_	SpaceAfter=No|start_char=388|end_char=393|ner=O
-38	.	.	PUNCT	.	_	36	punct	_	start_char=393|end_char=394|ner=O
+38	.	.	PUNCT	.	_	40	punct	_	start_char=393|end_char=394|ner=O
 39	Real	real	ADJ	JJ	Degree=Pos	40	amod	_	start_char=395|end_char=399|ner=O
 40	ones	one	NOUN	NNS	Number=Plur	36	parataxis	_	SpaceAfter=No|start_char=400|end_char=404|ner=O
-41	.	.	PUNCT	.	_	36	punct	_	SpaceAfter=No|start_char=404|end_char=405|ner=O
-42	”	"	PUNCT	''	_	36	punct	_	SpacesAfter=\n\n|start_char=405|end_char=406|ner=O
+41	.	.	PUNCT	.	_	40	punct	_	SpaceAfter=No|start_char=404|end_char=405|ner=O
+42	”	"	PUNCT	''	_	40	punct	_	SpacesAfter=\n\n|start_char=405|end_char=406|ner=O
 
 # text = “Mom says, ‘If your brother tells you “it’s fine,” it isn’t,’” Lily explained.
 # sent_id = 4
@@ -144,20 +144,20 @@
 1	“	"	PUNCT	``	_	3	punct	_	SpaceAfter=No|start_char=408|end_char=409|ner=O
 2	Mom	mom	NOUN	NN	Number=Sing	3	nsubj	_	start_char=409|end_char=412|ner=O
 3	says	say	VERB	VBZ	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	24	ccomp	_	SpaceAfter=No|start_char=413|end_char=417|ner=O
-4	,	,	PUNCT	,	_	3	punct	_	start_char=417|end_char=418|ner=O
-5	‘	'	PUNCT	``	_	14	punct	_	SpaceAfter=No|start_char=419|end_char=420|ner=O
+4	,	,	PUNCT	,	_	18	punct	_	start_char=417|end_char=418|ner=O
+5	‘	'	PUNCT	``	_	18	punct	_	SpaceAfter=No|start_char=419|end_char=420|ner=O
 6	If	if	SCONJ	IN	_	9	mark	_	start_char=420|end_char=422|ner=O
 7	your	your	PRON	PRP$	Case=Gen|Person=2|Poss=Yes|PronType=Prs	8	nmod:poss	_	start_char=423|end_char=427|ner=O
 8	brother	brother	NOUN	NN	Number=Sing	9	nsubj	_	start_char=428|end_char=435|ner=O
-9	tells	tell	VERB	VBZ	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	14	advcl	_	start_char=436|end_char=441|ner=O
+9	tells	tell	VERB	VBZ	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	18	advcl	_	start_char=436|end_char=441|ner=O
 10	you	you	PRON	PRP	Case=Acc|Person=2|PronType=Prs	9	iobj	_	start_char=442|end_char=445|ner=O
-11	“	"	PUNCT	''	_	9	punct	_	SpaceAfter=No|start_char=446|end_char=447|ner=O
+11	“	"	PUNCT	``	_	14	punct	_	SpaceAfter=No|start_char=446|end_char=447|ner=O
 12-13	it’s	_	_	_	_	_	_	_	start_char=447|end_char=451|ner=O
 12	it	it	PRON	PRP	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	14	nsubj	_	start_char=447|end_char=449
 13	’s	be	AUX	VBZ	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	14	cop	_	start_char=449|end_char=451
-14	fine	fine	ADJ	JJ	Degree=Pos	3	ccomp	_	SpaceAfter=No|start_char=452|end_char=456|ner=O
-15	,	,	PUNCT	,	_	3	punct	_	SpaceAfter=No|start_char=456|end_char=457|ner=O
-16	”	"	PUNCT	''	_	3	punct	_	start_char=457|end_char=458|ner=O
+14	fine	fine	ADJ	JJ	Degree=Pos	9	ccomp	_	SpaceAfter=No|start_char=452|end_char=456|ner=O
+15	,	,	PUNCT	,	_	14	punct	_	SpaceAfter=No|start_char=456|end_char=457|ner=O
+16	”	"	PUNCT	''	_	14	punct	_	start_char=457|end_char=458|ner=O
 17	it	it	PRON	PRP	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	18	nsubj	_	start_char=459|end_char=461|ner=O
 18-19	isn’t	_	_	_	_	_	_	_	SpaceAfter=No|start_char=462|end_char=467|ner=O
 18	is	be	AUX	VBZ	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	24	ccomp	_	start_char=462|end_char=464
@@ -178,7 +178,7 @@
 4	“	"	PUNCT	``	_	6	punct	_	SpaceAfter=No|start_char=502|end_char=503|ner=O
 5	You	you	PRON	PRP	Case=Nom|Person=2|PronType=Prs	6	nsubj	_	start_char=503|end_char=506|ner=O
 6	know	know	VERB	VBP	Mood=Ind|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin	15	parataxis	_	start_char=507|end_char=511|ner=O
-7	what	what	PRON	WP	Case=Acc|PronType=Rel	6	obj	_	start_char=512|end_char=516|ner=O
+7	what	what	PRON	WP	PronType=Rel	6	obj	_	start_char=512|end_char=516|ner=O
 8	my	my	PRON	PRP$	Case=Gen|Number=Sing|Person=1|Poss=Yes|PronType=Prs	9	nmod:poss	_	start_char=517|end_char=519|ner=O
 9	grandfather	grandfather	NOUN	NN	Number=Sing	10	nsubj	_	start_char=520|end_char=531|ner=O
 10	used	use	VERB	VBD	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	7	acl:relcl	_	start_char=532|end_char=536|ner=O
@@ -189,7 +189,7 @@
 15	Measure	measure	VERB	VB	Mood=Imp|VerbForm=Fin	2	ccomp	_	start_char=546|end_char=553|ner=O
 16	twice	twice	ADV	RB	NumForm=Word|NumType=Mult	15	advmod	_	SpaceAfter=No|start_char=554|end_char=559|ner=O
 17	,	,	PUNCT	,	_	18	punct	_	start_char=559|end_char=560|ner=O
-18	cut	cut	VERB	VB	VerbForm=Fin	15	parataxis	_	start_char=561|end_char=564|ner=O
+18	cut	cut	VERB	VB	Mood=Imp|VerbForm=Fin	15	parataxis	_	start_char=561|end_char=564|ner=O
 19	once	once	ADV	RB	NumForm=Word|NumType=Mult	18	advmod	_	SpaceAfter=No|start_char=565|end_char=569|ner=O
 20	.	.	PUNCT	.	_	6	punct	_	SpaceAfter=No|start_char=569|end_char=570|ner=O
 21	’	'	PUNCT	''	_	6	punct	_	start_char=570|end_char=571|ner=O
@@ -206,24 +206,24 @@
 # sent_id = 6
 # sentiment = 1
 1	“	"	PUNCT	``	_	2	punct	_	SpaceAfter=No|start_char=607|end_char=608|ner=O
-2	Wait	wait	VERB	VB	Mood=Imp|VerbForm=Fin	0	root	_	SpaceAfter=No|start_char=608|end_char=612|ner=O
+2	Wait	wait	VERB	VB	Mood=Imp|VerbForm=Fin	9	ccomp	_	SpaceAfter=No|start_char=608|end_char=612|ner=O
 3	—	—	PUNCT	:	_	2	punct	_	SpaceAfter=No|start_char=612|end_char=613|ner=O
-4	what	what	PRON	WP	PronType=Int	2	parataxis	_	SpaceAfter=No|start_char=613|end_char=617|ner=O
+4	what	what	PRON	WP	Case=Acc|PronType=Int	2	parataxis	_	SpaceAfter=No|start_char=613|end_char=617|ner=O
 5	?	?	PUNCT	.	_	2	punct	_	SpaceAfter=No|start_char=617|end_char=618|ner=O
 6	”	"	PUNCT	''	_	2	punct	_	start_char=618|end_char=619|ner=O
-7	“	"	PUNCT	``	_	9	punct	_	SpaceAfter=No|start_char=620|end_char=621|ner=O
+7	“	"	PUNCT	''	_	2	punct	_	SpaceAfter=No|start_char=620|end_char=621|ner=O
 8	You	you	PRON	PRP	Case=Nom|Person=2|PronType=Prs	9	nsubj	_	start_char=621|end_char=624|ner=O
-9	heard	hear	VERB	VBD	Mood=Ind|Number=Sing|Person=2|Tense=Past|VerbForm=Fin	2	parataxis	_	start_char=625|end_char=630|ner=O
+9	heard	hear	VERB	VBD	Mood=Ind|Number=Sing|Person=2|Tense=Past|VerbForm=Fin	0	root	_	start_char=625|end_char=630|ner=O
 10	me	I	PRON	PRP	Case=Acc|Number=Sing|Person=1|PronType=Prs	9	obj	_	SpaceAfter=No|start_char=631|end_char=633|ner=O
 11	.	.	PUNCT	.	_	9	punct	_	SpaceAfter=No|start_char=633|end_char=634|ner=O
-12	”	"	PUNCT	''	_	9	punct	_	start_char=634|end_char=635|ner=O
+12	”	"	PUNCT	''	_	2	punct	_	start_char=634|end_char=635|ner=O
 13	“	"	PUNCT	''	_	2	punct	_	SpaceAfter=No|start_char=636|end_char=637|ner=O
 14	But	but	CCONJ	CC	_	19	cc	_	SpaceAfter=No|start_char=637|end_char=640|ner=O
 15	—	—	PUNCT	:	_	14	punct	_	SpaceAfter=No|start_char=640|end_char=641|ner=O
-16	”	"	PUNCT	``	_	19	punct	_	start_char=641|end_char=642|ner=O
+16	”	"	PUNCT	''	_	2	punct	_	start_char=641|end_char=642|ner=O
 17	“	"	PUNCT	``	_	19	punct	_	SpaceAfter=No|start_char=643|end_char=644|ner=O
 18	No	no	DET	DT	PronType=Neg	19	det	_	start_char=644|end_char=646|ner=O
-19	buts	but	NOUN	NNS	Number=Plur	2	parataxis	_	SpaceAfter=No|start_char=647|end_char=651|ner=O
+19	buts	but	NOUN	NNS	Number=Plur	9	parataxis	_	SpaceAfter=No|start_char=647|end_char=651|ner=O
 20	.	.	PUNCT	.	_	19	punct	_	SpaceAfter=No|start_char=651|end_char=652|ner=O
 21	”	"	PUNCT	''	_	19	punct	_	SpacesAfter=\n\n|start_char=652|end_char=653|ner=O
 
@@ -276,8 +276,8 @@
 4	“	"	PUNCT	``	_	6	punct	_	SpaceAfter=No|start_char=758|end_char=759|ner=O
 5	NO	no	DET	DT	PronType=Neg	6	det	_	start_char=759|end_char=761|ner=O
 6	ENTRY	entry	NOUN	NN	Number=Sing	3	obj	_	start_char=762|end_char=767|ner=O
-7	—	—	PUNCT	:	_	6	punct	_	start_char=768|end_char=769|ner=O
-8	AUTHORIZED	author	VERB	VBN	Tense=Past|VerbForm=Part|Voice=Pass	9	amod	_	start_char=770|end_char=780|ner=O
+7	—	—	PUNCT	:	_	9	punct	_	start_char=768|end_char=769|ner=O
+8	AUTHORIZED	authorized	ADJ	JJ	Degree=Pos	9	amod	_	start_char=770|end_char=780|ner=O
 9	PERSONNEL	personnel	NOUN	NNS	Number=Plur	6	appos	_	start_char=781|end_char=790|ner=O
 10	ONLY	only	ADV	RB	_	9	advmod	_	SpaceAfter=No|start_char=791|end_char=795|ner=O
 11	.	.	PUNCT	.	_	6	punct	_	SpaceAfter=No|start_char=795|end_char=796|ner=O
@@ -295,7 +295,7 @@
 3	something	something	PRON	NN	Number=Sing|PronType=Ind	2	obj	_	start_char=830|end_char=839|ner=O
 4	like	like	ADP	IN	_	6	case	_	start_char=840|end_char=844|ner=O
 5	“	"	PUNCT	``	_	6	punct	_	SpaceAfter=No|start_char=845|end_char=846|ner=O
-6	whatever	whatever	PRON	WP	Case=Acc|PronType=Rel	3	nmod	_	SpaceAfter=No|start_char=846|end_char=854|ner=O
+6	whatever	whatever	PRON	WP	PronType=Int	3	nmod	_	SpaceAfter=No|start_char=846|end_char=854|ner=O
 7	…	…	PUNCT	,	_	6	punct	_	SpaceAfter=No|start_char=854|end_char=855|ner=O
 8	”	"	PUNCT	''	_	6	punct	_	start_char=855|end_char=856|ner=O
 9	and	and	CCONJ	CC	_	10	cc	_	start_char=857|end_char=860|ner=O
@@ -314,7 +314,7 @@
 5	do	do	AUX	VBP	Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin	7	aux	_	start_char=880|end_char=882
 6	n’t	not	PART	RB	Polarity=Neg	7	advmod	_	start_char=882|end_char=885
 7	know	know	VERB	VB	VerbForm=Inf	14	ccomp	_	start_char=886|end_char=890|ner=O
-8	what	what	PRON	WP	Case=Acc|PronType=Int	7	obj	_	start_char=891|end_char=895|ner=O
+8	what	what	PRON	WP	PronType=Int	7	obj	_	start_char=891|end_char=895|ner=O
 9	to	to	PART	TO	_	10	mark	_	start_char=896|end_char=898|ner=O
 10	say	say	VERB	VB	VerbForm=Inf	7	xcomp	_	SpaceAfter=No|start_char=899|end_char=902|ner=O
 11	,	,	PUNCT	,	_	7	punct	_	SpaceAfter=No|start_char=902|end_char=903|ner=O
@@ -331,7 +331,7 @@
 2	It	it	PRON	PRP	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	5	nsubj	_	start_char=922|end_char=924
 3	’s	be	AUX	VBZ	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	5	aux	_	start_char=924|end_char=926
 4	‘	'	PUNCT	``	_	5	punct	_	SpaceAfter=No|start_char=927|end_char=928|ner=O
-5	affect	affect	VERB	VB	VerbForm=Inf	16	ccomp	_	SpaceAfter=No|start_char=928|end_char=934|ner=O
+5	affect	affect	VERB	VB	Mood=Imp|VerbForm=Fin	16	ccomp	_	SpaceAfter=No|start_char=928|end_char=934|ner=O
 6	,	,	PUNCT	,	_	5	punct	_	SpaceAfter=No|start_char=934|end_char=935|ner=O
 7	’	'	PUNCT	''	_	5	punct	_	start_char=935|end_char=936|ner=O
 8	not	not	PART	RB	Polarity=Neg	10	advmod	_	start_char=937|end_char=940|ner=O
@@ -364,7 +364,7 @@
 11-12	Keeper's	_	_	_	_	_	_	_	start_char=1027|end_char=1035|ner=I-WORK_OF_ART
 11	Keeper	keeper	PROPN	NNP	Number=Sing	13	nmod:poss	_	start_char=1027|end_char=1033
 12	's	's	PART	POS	_	11	case	_	start_char=1033|end_char=1035
-13	Daughter	Daughter	NOUN	NN	Number=Sing	7	obj	_	SpaceAfter=No|start_char=1036|end_char=1044|ner=I-WORK_OF_ART
+13	Daughter	Daughter	PROPN	NNP	Number=Sing	7	obj	_	SpaceAfter=No|start_char=1036|end_char=1044|ner=I-WORK_OF_ART
 14	'	'	PUNCT	''	_	13	punct	_	SpaceAfter=No|start_char=1044|end_char=1045|ner=E-WORK_OF_ART
 15	?	?	PUNCT	.	_	7	punct	_	SpaceAfter=No|start_char=1045|end_char=1046|ner=O
 16	"	"	PUNCT	''	_	7	punct	_	start_char=1046|end_char=1047|ner=O
@@ -413,24 +413,24 @@
 # text = bark once, then twice, then not at all. The evening settles on the wall.
 # sent_id = 15
 # sentiment = 1
-1	bark	bark	NOUN	NN	Number=Sing	14	nsubj	_	start_char=1198|end_char=1202|ner=O
+1	bark	bark	VERB	VB	Mood=Imp|VerbForm=Fin	0	root	_	start_char=1198|end_char=1202|ner=O
 2	once	once	ADV	RB	NumForm=Word|NumType=Mult	1	advmod	_	SpaceAfter=No|start_char=1203|end_char=1207|ner=O
-3	,	,	PUNCT	,	_	2	punct	_	start_char=1207|end_char=1208|ner=O
+3	,	,	PUNCT	,	_	5	punct	_	start_char=1207|end_char=1208|ner=O
 4	then	then	ADV	RB	PronType=Dem	5	advmod	_	start_char=1209|end_char=1213|ner=O
-5	twice	twice	ADV	RB	NumForm=Word|NumType=Mult	2	advmod	_	SpaceAfter=No|start_char=1214|end_char=1219|ner=O
-6	,	,	PUNCT	,	_	5	punct	_	start_char=1219|end_char=1220|ner=O
+5	twice	twice	ADV	RB	NumForm=Word|NumType=Mult	1	advmod	_	SpaceAfter=No|start_char=1214|end_char=1219|ner=O
+6	,	,	PUNCT	,	_	10	punct	_	start_char=1219|end_char=1220|ner=O
 7	then	then	ADV	RB	PronType=Dem	10	advmod	_	start_char=1221|end_char=1225|ner=O
 8	not	not	PART	RB	Polarity=Neg	10	advmod	_	start_char=1226|end_char=1229|ner=O
 9	at	at	ADP	IN	_	10	case	_	start_char=1230|end_char=1232|ner=O
-10	all	all	DET	DT	PronType=Tot	14	obl	_	SpaceAfter=No|start_char=1233|end_char=1236|ner=O
+10	all	all	DET	DT	PronType=Tot	1	obl	_	SpaceAfter=No|start_char=1233|end_char=1236|ner=O
 11	.	.	PUNCT	.	_	14	punct	_	SpacesAfter=\n|start_char=1236|end_char=1237|ner=O
 12	The	the	DET	DT	Definite=Def|PronType=Art	13	det	_	start_char=1238|end_char=1241|ner=O
 13	evening	evening	NOUN	NN	Number=Sing	14	nsubj	_	start_char=1242|end_char=1249|ner=O
-14	settles	settle	VERB	VBZ	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	0	root	_	start_char=1250|end_char=1257|ner=O
+14	settles	settle	VERB	VBZ	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	1	parataxis	_	start_char=1250|end_char=1257|ner=O
 15	on	on	ADP	IN	_	17	case	_	start_char=1258|end_char=1260|ner=O
 16	the	the	DET	DT	Definite=Def|PronType=Art	17	det	_	start_char=1261|end_char=1264|ner=O
 17	wall	wall	NOUN	NN	Number=Sing	14	obl	_	SpaceAfter=No|start_char=1265|end_char=1269|ner=O
-18	.	.	PUNCT	.	_	14	punct	_	SpacesAfter=\n\n|start_char=1269|end_char=1270|ner=O
+18	.	.	PUNCT	.	_	1	punct	_	SpacesAfter=\n\n|start_char=1269|end_char=1270|ner=O
 
 # text = I wandered where the river bends beneath a sky that never ends and counted stones and counted bones of summers I had called my friends
 # sent_id = 16
@@ -448,7 +448,7 @@
 11	never	never	ADV	RB	PronType=Neg	12	advmod	_	start_char=1324|end_char=1329|ner=O
 12	ends	end	VERB	VBZ	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	9	acl:relcl	_	SpacesAfter=\n|start_char=1330|end_char=1334|ner=O
 13	and	and	CCONJ	CC	_	14	cc	_	start_char=1335|end_char=1338|ner=O
-14	counted	count	VERB	VBD	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	12	conj	_	start_char=1339|end_char=1346|ner=O
+14	counted	count	VERB	VBD	Mood=Ind|Number=Sing|Person=1|Tense=Past|VerbForm=Fin	12	conj	_	start_char=1339|end_char=1346|ner=O
 15	stones	stone	NOUN	NNS	Number=Plur	14	obj	_	SpacesAfter=\n|start_char=1347|end_char=1353|ner=O
 16	and	and	CCONJ	CC	_	17	cc	_	start_char=1354|end_char=1357|ner=O
 17	counted	count	VERB	VBD	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	12	conj	_	start_char=1358|end_char=1365|ner=O
@@ -465,7 +465,7 @@
 # sent_id = 17
 # sentiment = 1
 1	so	so	ADV	RB	_	2	advmod	_	start_char=1408|end_char=1410|ner=O
-2	much	much	ADV	RB	_	3	advmod	_	start_char=1411|end_char=1415|ner=O
+2	much	much	ADJ	JJ	Degree=Pos	3	nsubj	_	start_char=1411|end_char=1415|ner=O
 3	depends	depend	VERB	VBZ	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	0	root	_	SpacesAfter=\n|start_char=1416|end_char=1423|ner=O
 4	upon	upon	ADP	IN	_	7	case	_	SpacesAfter=\n|start_char=1424|end_char=1428|ner=O
 5	a	a	DET	DT	Definite=Ind|PronType=Art	7	det	_	start_char=1429|end_char=1430|ner=O
@@ -498,7 +498,7 @@
 13	,	,	PUNCT	,	_	15	punct	_	SpacesAfter=\n|start_char=1533|end_char=1534|ner=O
 14	and	and	CCONJ	CC	_	15	cc	_	start_char=1535|end_char=1538|ner=O
 15	so	so	ADV	RB	_	16	advmod	_	start_char=1539|end_char=1541|ner=O
-16	are	be	AUX	VBP	Mood=Ind|Number=Plur|Person=2|Tense=Pres|VerbForm=Fin	3	conj	_	start_char=1542|end_char=1545|ner=O
+16	are	be	AUX	VBP	Mood=Ind|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin	3	conj	_	start_char=1542|end_char=1545|ner=O
 17	you	you	PRON	PRP	Case=Nom|Person=2|PronType=Prs	16	nsubj	_	SpaceAfter=No|start_char=1546|end_char=1549|ner=O
 18	.	.	PUNCT	.	_	3	punct	_	SpacesAfter=\n\n|start_char=1549|end_char=1550|ner=O
 
@@ -521,9 +521,9 @@
 14	door	door	NOUN	NN	Number=Sing	15	nsubj	_	start_char=1609|end_char=1613|ner=O
 15	creaked	creak	VERB	VBD	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	3	parataxis	_	start_char=1614|end_char=1621|ner=O
 16	open	open	ADJ	JJ	Degree=Pos	15	xcomp	_	SpaceAfter=No|start_char=1622|end_char=1626|ner=O
-17	…	…	PUNCT	:	_	20	punct	_	start_char=1626|end_char=1627|ner=O
+17	…	…	PUNCT	,	_	20	punct	_	start_char=1626|end_char=1627|ner=O
 18	and	and	CCONJ	CC	_	20	cc	_	start_char=1628|end_char=1631|ner=O
-19	in	in	ADV	RB	_	20	advmod	_	start_char=1632|end_char=1634|ner=O
+19	in	in	ADP	IN	_	20	advmod	_	start_char=1632|end_char=1634|ner=O
 20	walked	walk	VERB	VBD	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	15	conj	_	start_char=1635|end_char=1641|ner=O
 21	the	the	DET	DT	Definite=Def|PronType=Art	22	det	_	start_char=1642|end_char=1645|ner=O
 22	cat	cat	NOUN	NN	Number=Sing	20	obj	_	SpaceAfter=No|start_char=1646|end_char=1649|ner=O
@@ -551,7 +551,7 @@
 1	“	"	PUNCT	``	_	18	punct	_	SpaceAfter=No|start_char=1691|end_char=1692|ner=O
 2	Is	be	AUX	VBZ	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	4	cop	_	start_char=1692|end_char=1694|ner=O
 3	that	that	PRON	DT	Number=Sing|PronType=Dem	4	nsubj	_	start_char=1695|end_char=1699|ner=O
-4	you	you	PRON	PRP	Case=Acc|Person=2|PronType=Prs	18	nsubj	_	SpaceAfter=No|start_char=1700|end_char=1703|ner=O
+4	you	you	PRON	PRP	Case=Nom|Person=2|PronType=Prs	18	nsubj	_	SpaceAfter=No|start_char=1700|end_char=1703|ner=O
 5	,	,	PUNCT	,	_	6	punct	_	start_char=1703|end_char=1704|ner=O
 6	Grandpa	Grandpa	PROPN	NNP	Number=Sing	4	appos	_	SpaceAfter=No|start_char=1705|end_char=1712|ner=S-PERSON
 7	?	?	PUNCT	.	_	6	punct	_	SpaceAfter=No|start_char=1712|end_char=1713|ner=O
@@ -637,7 +637,7 @@
 10	?	?	PUNCT	.	_	9	punct	_	SpaceAfter=No|start_char=1964|end_char=1965|ner=O
 11	?	?	PUNCT	.	_	9	punct	_	SpaceAfter=No|start_char=1965|end_char=1966|ner=O
 12	”	"	PUNCT	''	_	9	punct	_	start_char=1966|end_char=1967|ner=O
-13	Silence	silence	NOUN	NN	Number=Sing	6	obj	_	SpaceAfter=No|start_char=1968|end_char=1975|ner=O
+13	Silence	Silence	PROPN	NNP	Number=Sing	6	obj	_	SpaceAfter=No|start_char=1968|end_char=1975|ner=O
 14	.	.	PUNCT	.	_	6	punct	_	SpacesAfter=\n\n|start_char=1975|end_char=1976|ner=O
 
 # text = I said "no." She said "yes." We compromised on "maybe."

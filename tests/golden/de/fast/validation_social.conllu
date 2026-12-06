@@ -10,7 +10,7 @@
 # text = 🎉 Wer kommt heute Abend mit ins Kino? #Freitag #Kino
 # sent_id = 1
 # sentiment = 1
-1	🎉	🎉	PUNCT	$(	_	2	punct	_	start_char=22|end_char=23|ner=O
+1	🎉	"	PUNCT	$(	_	3	punct	_	start_char=22|end_char=23|ner=O
 2	Wer	wer	PRON	PWS	Case=Nom|Number=Sing|PronType=Int,Rel	3	nsubj	_	start_char=24|end_char=27|ner=O
 3	kommt	kommen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	0	root	_	start_char=28|end_char=33|ner=O
 4	heute	heute	ADV	ADV	_	3	advmod	_	start_char=34|end_char=39|ner=O
@@ -21,7 +21,7 @@
 8	das	der	DET	ART	Case=Acc|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	9	det	_	_
 9	Kino	Kino	NOUN	NN	Case=Acc|Gender=Neut|Number=Sing	3	obl	_	SpaceAfter=No|start_char=54|end_char=58|ner=O
 10	?	?	PUNCT	$.	_	3	punct	_	start_char=58|end_char=59|ner=O
-11	#	#	PUNCT	$(	_	3	punct	_	SpaceAfter=No|start_char=60|end_char=61|ner=O
+11	#	#	PUNCT	$(	_	12	punct	_	SpaceAfter=No|start_char=60|end_char=61|ner=O
 12	Freitag	Freitag	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	3	obl	_	start_char=61|end_char=68|ner=O
 13	#	#	PROPN	NE	_	12	appos	_	SpaceAfter=No|start_char=69|end_char=70|ner=O
 14	Kino	Kino	NOUN	NN	Case=Nom|Gender=Neut|Number=Sing	12	appos	_	SpacesAfter=\n\n|start_char=70|end_char=74|ner=O
@@ -123,7 +123,7 @@
 9	!	!	PUNCT	$.	_	4	punct	_	SpaceAfter=No|start_char=405|end_char=406|ner=O
 10	!	!	PUNCT	$.	_	4	punct	_	start_char=406|end_char=407|ner=O
 11	💪🏃‍♀	💪🏃‍♀	PUNCT	$.	_	4	punct	_	SpaceAfter=No|start_char=408|end_char=412|ner=O
-12	️	️	PUNCT	$.	_	4	punct	_	SpacesAfter=\n\n|start_char=412|end_char=413|ner=O
+12	️	"	PUNCT	$.	_	4	punct	_	SpacesAfter=\n\n|start_char=412|end_char=413|ner=O
 
 # text = wer hat lust auf grillen am sonntag?
 # sent_id = 8
@@ -201,8 +201,8 @@
 9-10	am	_	_	_	_	_	_	_	start_char=647|end_char=649|ner=O
 9	an	an	ADP	APPR	_	11	case	_	_
 10	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	11	det	_	_
-11	Montag	Montag	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	8	nmod	_	start_char=650|end_char=656|ner=O
-12	–	–	PUNCT	$(	_	5	punct	_	start_char=657|end_char=658|ner=O
+11	Montag	Montag	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	5	nmod	_	start_char=650|end_char=656|ner=O
+12	–	"	PUNCT	$(	_	5	punct	_	start_char=657|end_char=658|ner=O
 13	alle	alle	DET	PIAT	Case=Nom|Gender=Fem|Number=Plur|PronType=Tot	14	det	_	start_char=659|end_char=663|ner=O
 14	Infos	Info	NOUN	NN	Case=Nom|Gender=Masc|Number=Plur	5	conj	_	start_char=664|end_char=669|ner=O
 15	hier	hier	ADV	ADV	_	14	advmod	_	SpaceAfter=No|start_char=670|end_char=674|ner=O
@@ -225,10 +225,10 @@
 # text = Großartiger Start in den Tag. 😂
 # sent_id = 14
 # sentiment = 2
-1	Großartiger	Großartiger	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	2	amod	_	start_char=747|end_char=758|ner=O
+1	Großartiger	großartig	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	2	amod	_	start_char=747|end_char=758|ner=O
 2	Start	Start	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	0	root	_	start_char=759|end_char=764|ner=O
 3	in	in	ADP	APPR	_	5	case	_	start_char=765|end_char=767|ner=O
 4	den	der	DET	ART	Case=Acc|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	5	det	_	start_char=768|end_char=771|ner=O
 5	Tag	Tag	NOUN	NN	Case=Acc|Gender=Masc|Number=Sing	2	nmod	_	SpaceAfter=No|start_char=772|end_char=775|ner=O
 6	.	.	PUNCT	$.	_	2	punct	_	start_char=775|end_char=776|ner=O
-7	😂	😂	PUNCT	$(	_	2	punct	_	SpacesAfter=\n|start_char=777|end_char=778|ner=O
+7	😂	"	PUNCT	$(	_	2	punct	_	SpacesAfter=\n|start_char=777|end_char=778|ner=O

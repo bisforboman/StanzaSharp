@@ -140,7 +140,7 @@
 13	,	,	PUNCT	$,	_	3	punct	_	start_char=440|end_char=441|ner=O
 14	besuchte	besuchen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	_	start_char=442|end_char=450|ner=O
 15	gestern	gestern	ADV	ADV	_	14	advmod	_	start_char=451|end_char=458|ner=O
-16	https://www.beispiel.de/ueber-uns.	Ölbille	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	14	obj	_	SpacesAfter=\n\n|start_char=459|end_char=493|ner=S-MISC
+16	https://www.beispiel.de/ueber-uns.	https://www.beispiel.de/ueber-uns.	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	14	obj	_	SpacesAfter=\n\n|start_char=459|end_char=493|ner=S-MISC
 
 # text = Marias Schwester wäre nicht zum Treffen gegangen, wenn sie gewusst hätte, dass es am Freitag um 15 Uhr abgesagt worden war;
 # sent_id = 9

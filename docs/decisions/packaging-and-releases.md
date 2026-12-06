@@ -51,6 +51,20 @@ Packages, the public API, downloads, versions and the release process, with the 
   (`docs/spot-check/default.txt`, `de.txt`, four Swedish news sentences): identical CoNLL-U. The re-uploaded models (en
   pos/lemma, de lemma) are a separate decision and PR, stacked on this one.
 
+- Re-uploaded en/de models (owner's decision, 2026-12-06, on #279's re-check; its own PR, after Stanza 1.15.1's): adopt
+  Stanford's re-uploads of English pos (`combined_charlm`, `combined_nocharlm`, `combined_electra-large`) and lemma
+  (`combined_charlm`, `combined_nocharlm`; new contextual classifiers, `VOCAB_PREFIX` words and a `<UNK>` UPOS) and of
+  German lemma (`combined_charlm`, `combined_nocharlm`), as with #215: `ModelDownloader.Revisions` en `03960e98`
+  (2026-11-13, the `v1.15.0` tag) and de `e7acb8e5` (2026-11-02), their entries from that day's resources_1.15.0.json
+  (`tools/stanza_resources.py add en de`: only those models' MD5s moved) and SHA-256s (`sha256 en de`). Every other
+  language stays pinned. The CI model caches rotate by themselves (their keys hash the files' SHA-256s). Every en and
+  de golden set was regenerated with `make_golden.py`; no code change: StanzaSharp runs them byte for byte. On the
+  golden texts about 2.2% of English default's UPOS, 1.4% of lemmas and 1.7% of heads changed (default_fast about 3%);
+  German 1.3% of lemmas (1.9% fast) and a few heads (its parser reads lemmas), no UPOS. NER and sentiment unchanged;
+  coref finds the same mentions (four chains choose another representative, through PROPN ties). The contextual
+  classifiers: one of 35 decisions changed (`'s` be → have). `stanzasharp compare` against 1.15.1 with the new models:
+  identical CoNLL-U on en default and default_fast, de and sv default.
+
 - Vulnerable packages (owner's decision, 2026-11-06, asked with the question prompt, for all of the owner's repositories.
   Q1 "A vulnerable NuGet package (direct or transitive) should fail which builds?", options "Every build (Recommended)",
   "CI and release only", "Release only"; answer "Every build". Q2 "Add the weekly check that opens an issue when main
@@ -357,7 +371,7 @@ Packages, the public API, downloads, versions and the release process, with the 
     the derived tables against it, `StanzaResources_CoverEverySupportedLanguage` the languages and commits;
     `FilesFor_AreEnoughToLoadThePipeline`, `FileTableCoversEveryModelThePipelineLoads` and `LanguageTests` the file sets. CI downloads the packages per `tools/ci-models.sh` group (see "Model cache keys").
   - It fetches the `.pt` files from `huggingface.co/stanfordnlp/stanza-<lang>/resolve/<commit>/models/`
-    (`ModelDownloader.Revisions`: en `d323be19`, de `a8ecd6c8`, multilingual `e9360ddf`) and checks each against its
+    (`ModelDownloader.Revisions`: en `03960e98`, de `e7acb8e5`, multilingual `e9360ddf`) and checks each against its
     SHA-256 at that commit (`ModelDownloader.Files`; see "Model checksums"). A
     commit, not the `v1.15.0` tag: on 2026-10-20 Stanford re-uploaded English's conll03 NER models (now on conll17,
     stanza#1698) and German's NER models (germeval2014 removed, germeval2014_charlm added, the dbmdz NER removed) and moved
@@ -367,7 +381,9 @@ Packages, the public API, downloads, versions and the release process, with the 
     (`combined_nocharlm`, `combined_charlm`) models and moved the tag to `d323be19`; owner's decision 2026-10-30: adopt
     (en's entry from that day's resources_1.15.0.json, every English golden set reading pos or lemma regenerated; no code
     change: StanzaSharp ran them byte for byte as they were). About 2% of default's UPOS, 1.6% of lemmas and 1.9% of heads
-    changed on the golden texts (default_fast about 3%); sentiment, NER, coref chains unchanged.
+    changed on the golden texts (default_fast about 3%); sentiment, NER, coref chains unchanged. Stanford re-uploaded
+    them again (en pos and lemma by 2026-11-13, `03960e98`; de lemma on 2026-11-02, `e7acb8e5`); owner's decision
+    2026-12-06 (#279): adopt, as above (see "Re-uploaded en/de models").
   - It keeps files that already match. `Pipeline.Load` never downloads.
   - Model checksums (#256; owner's decisions 2026-11-06: pin SHA-256s, and check only them): downloads,
     `PipelineOptions.VerifyChecksums` and `LanguageIdentifierOptions.VerifyChecksums` check each `.pt` file against its

@@ -8,7 +8,7 @@
 
 # text = 🎉 Wer kommt heute Abend mit ins Kino? #Freitag #Kino
 # sent_id = 1
-1	🎉	🎉	PUNCT	$(	_	2	punct	_	start_char=22|end_char=23
+1	🎉	"	PUNCT	$(	_	2	punct	_	start_char=22|end_char=23
 2	Wer	wer	PRON	PWS	Case=Nom|Number=Sing|PronType=Int,Rel	3	nsubj	_	start_char=24|end_char=27
 3	kommt	kommen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	0	root	_	start_char=28|end_char=33
 4	heute	heute	ADV	ADV	_	5	advmod	_	start_char=34|end_char=39
@@ -70,9 +70,9 @@
 10	ich	ich	PRON	PPER	Case=Nom|Number=Sing|Person=1|PronType=Prs	11	nsubj	_	start_char=246|end_char=249
 11	liebe	lieben	VERB	VVFIN	Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin	5	parataxis	_	start_char=250|end_char=255
 12	es	es	PRON	PPER	Case=Acc|Gender=Neut|Number=Sing|Person=3|PronType=Prs	11	obj	_	start_char=256|end_char=258
-13	🙄	🙄	PUNCT	$(	_	15	punct	_	start_char=259|end_char=260
+13	🙄	"	PUNCT	$(	_	15	punct	_	start_char=259|end_char=260
 14	#	#	SYM	XY	_	15	compound	_	SpaceAfter=No|start_char=261|end_char=262
-15	Bahnchaos	Bahnchao	NOUN	NN	Case=Nom|Gender=Neut|Number=Sing	11	appos	_	SpacesAfter=\n\n|start_char=262|end_char=271
+15	Bahnchaos	Bahnchaos	NOUN	NN	Case=Nom|Gender=Neut|Number=Sing	11	appos	_	SpacesAfter=\n\n|start_char=262|end_char=271
 
 # text = Kann mir jemand ein gutes Café in Köln empfehlen?
 # sent_id = 5
@@ -115,7 +115,7 @@
 9	!	!	PUNCT	$.	_	4	punct	_	SpaceAfter=No|start_char=405|end_char=406
 10	!	!	PUNCT	$.	_	4	punct	_	start_char=406|end_char=407
 11	💪🏃‍♀	💪🏃‍♀	X	NE	Case=Nom|Number=Sing	4	punct	_	SpaceAfter=No|start_char=408|end_char=412
-12	️	️	PUNCT	$(	_	4	punct	_	SpacesAfter=\n\n|start_char=412|end_char=413
+12	️	"	PUNCT	$(	_	4	punct	_	SpacesAfter=\n\n|start_char=412|end_char=413
 
 # text = wer hat lust auf grillen am sonntag?
 # sent_id = 8
@@ -123,7 +123,7 @@
 2	hat	haben	VERB	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	0	root	_	start_char=419|end_char=422
 3	lust	lusen	ADJ	ADJD	Degree=Pos	2	obj	_	start_char=423|end_char=427
 4	auf	auf	ADP	APPR	_	5	case	_	start_char=428|end_char=431
-5	grillen	grill	NOUN	NN	Case=Acc|Number=Plur	3	nmod	_	start_char=432|end_char=439
+5	grillen	grillen	NOUN	NN	Case=Acc|Number=Plur	3	nmod	_	start_char=432|end_char=439
 6-7	am	_	_	_	_	_	_	_	start_char=440|end_char=442
 6	an	an	ADP	APPR	_	8	case	_	_
 7	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	8	det	_	_
@@ -189,9 +189,9 @@
 9	an	an	ADP	APPR	_	11	case	_	_
 10	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	11	det	_	_
 11	Montag	Montag	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	5	nmod	_	start_char=650|end_char=656
-12	–	–	PUNCT	$(	_	14	punct	_	start_char=657|end_char=658
+12	–	"	PUNCT	$(	_	14	punct	_	start_char=657|end_char=658
 13	alle	alle	DET	PIAT	Case=Nom|Gender=Fem|Number=Plur|PronType=Tot	14	det	_	start_char=659|end_char=663
-14	Infos	Info	NOUN	NN	Case=Nom|Gender=Fem|Number=Plur	5	conj	_	start_char=664|end_char=669
+14	Infos	Info	NOUN	NN	Case=Nom|Gender=Fem|Number=Plur	5	appos	_	start_char=664|end_char=669
 15	hier	hier	ADV	ADV	_	14	advmod	_	SpaceAfter=No|start_char=670|end_char=674
 16	:	:	PUNCT	$.	_	17	punct	_	start_char=674|end_char=675
 17	https://t.co/abc123	https://t.co/abc123	PROPN	NE	Case=Nom|Number=Sing	14	appos	_	SpacesAfter=\n\n|start_char=676|end_char=695
@@ -210,10 +210,10 @@
 
 # text = Großartiger Start in den Tag. 😂
 # sent_id = 14
-1	Großartiger	Großartiger	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	2	amod	_	start_char=747|end_char=758
+1	Großartiger	großartig	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	2	amod	_	start_char=747|end_char=758
 2	Start	Start	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	0	root	_	start_char=759|end_char=764
 3	in	in	ADP	APPR	_	5	case	_	start_char=765|end_char=767
 4	den	der	DET	ART	Case=Acc|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	5	det	_	start_char=768|end_char=771
 5	Tag	Tag	NOUN	NN	Case=Acc|Gender=Masc|Number=Sing	2	nmod	_	SpaceAfter=No|start_char=772|end_char=775
 6	.	.	PUNCT	$.	_	2	punct	_	start_char=775|end_char=776
-7	😂	😂	PUNCT	$(	_	2	punct	_	SpacesAfter=\n|start_char=777|end_char=778
+7	😂	"	PUNCT	$(	_	2	punct	_	SpacesAfter=\n|start_char=777|end_char=778

@@ -28,9 +28,9 @@
 5	it	it	PRON	PRP	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	7	nsubj	_	start_char=82|end_char=84
 6	's	be	AUX	VBZ	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	7	aux	_	start_char=84|end_char=86
 7	going	go	VERB	VBG	Tense=Pres|VerbForm=Part	4	ccomp	_	start_char=87|end_char=92|ner=O
-8	to	to	ADP	IN	_	9	case	_	start_char=93|end_char=95|ner=O
-9	rain	rain	NOUN	NN	Number=Sing	7	obl	_	start_char=96|end_char=100|ner=O
-10	today	today	NOUN	NN	Number=Sing	7	obl:unmarked	_	SpaceAfter=No|start_char=101|end_char=106|ner=S-DATE
+8	to	to	PART	TO	_	9	mark	_	start_char=93|end_char=95|ner=O
+9	rain	rain	VERB	VB	VerbForm=Inf	7	xcomp	_	start_char=96|end_char=100|ner=O
+10	today	today	NOUN	NN	Number=Sing	9	obl:unmarked	_	SpaceAfter=No|start_char=101|end_char=106|ner=S-DATE
 11	,	,	PUNCT	,	_	15	punct	_	start_char=106|end_char=107|ner=O
 12	but	but	CCONJ	CC	_	15	cc	_	start_char=108|end_char=111|ner=O
 13-14	we'll	_	_	_	_	_	_	_	start_char=112|end_char=117|ner=O
@@ -56,7 +56,7 @@
 31	Jan.	January	PROPN	NNP	Abbr=Yes|Number=Sing	26	obl	_	start_char=182|end_char=186|ner=B-DATE
 32	1999	1999	NUM	CD	NumForm=Digit|NumType=Card	31	nmod:unmarked	_	start_char=187|end_char=191|ner=E-DATE
 33	and	and	CCONJ	CC	_	34	cc	_	start_char=192|end_char=195|ner=O
-34	paid	pay	VERB	VBD	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	26	conj	_	start_char=196|end_char=200|ner=O
+34	paid	pay	VERB	VBD	Mood=Ind|Number=Sing|Person=1|Tense=Past|VerbForm=Fin	26	conj	_	start_char=196|end_char=200|ner=O
 35	$	$	SYM	$	_	34	obj	_	SpaceAfter=No|start_char=201|end_char=202|ner=O
 36	4.50	4.50	NUM	CD	NumForm=Digit|NumType=Frac	35	nummod	_	start_char=202|end_char=206|ner=S-MONEY
 37	for	for	ADP	IN	_	39	case	_	start_char=207|end_char=210|ner=O

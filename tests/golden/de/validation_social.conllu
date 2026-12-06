@@ -12,7 +12,7 @@
 # sent_id = 1
 # constituency = (ROOT (VROOT (PUNCT 🎉) (S (PRON Wer) (VERB kommt) (ADV heute) (NOUN Abend) (PP (ADP mit) (ADP in) (DET das) (NOUN Kino))) (PUNCT ?) (PUNCT #) (NOUN Freitag) (PUNCT #) (PROPN Kino)))
 # sentiment = 1
-1	🎉	🎉	PUNCT	$(	_	2	punct	_	start_char=22|end_char=23|ner=O
+1	🎉	"	PUNCT	$(	_	2	punct	_	start_char=22|end_char=23|ner=O
 2	Wer	wer	PRON	PWS	Case=Nom|Number=Sing|PronType=Int,Rel	3	nsubj	_	start_char=24|end_char=27|ner=O
 3	kommt	kommen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	0	root	_	start_char=28|end_char=33|ner=O
 4	heute	heute	ADV	ADV	_	3	advmod	_	start_char=34|end_char=39|ner=O
@@ -80,9 +80,9 @@
 10	ich	ich	PRON	PPER	Case=Nom|Number=Sing|Person=1|PronType=Prs	11	nsubj	_	start_char=246|end_char=249|ner=O
 11	liebe	lieben	VERB	VVFIN	Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin	5	parataxis	_	start_char=250|end_char=255|ner=O
 12	es	es	PRON	PPER	Case=Acc|Gender=Neut|Number=Sing|Person=3|PronType=Prs	11	expl	_	start_char=256|end_char=258|ner=O
-13	🙄	🙄	PUNCT	$(	_	11	punct	_	start_char=259|end_char=260|ner=O
+13	🙄	"	PUNCT	$(	_	11	punct	_	start_char=259|end_char=260|ner=O
 14	#	#	PUNCT	$(	_	15	punct	_	SpaceAfter=No|start_char=261|end_char=262|ner=O
-15	Bahnchaos	Bahnchao	NOUN	NN	Case=Nom|Gender=Neut|Number=Sing	11	ccomp	_	SpacesAfter=\n\n|start_char=262|end_char=271|ner=O
+15	Bahnchaos	Bahnchaos	NOUN	NN	Case=Nom|Gender=Neut|Number=Sing	11	ccomp	_	SpacesAfter=\n\n|start_char=262|end_char=271|ner=O
 
 # text = Kann mir jemand ein gutes Café in Köln empfehlen?
 # sent_id = 5
@@ -131,7 +131,7 @@
 9	!	!	PUNCT	$.	_	4	punct	_	SpaceAfter=No|start_char=405|end_char=406|ner=O
 10	!	!	PUNCT	$.	_	4	punct	_	start_char=406|end_char=407|ner=O
 11	💪🏃‍♀	💪🏃‍♀	PUNCT	$(	_	4	punct	_	SpaceAfter=No|start_char=408|end_char=412|ner=O
-12	️	️	PUNCT	$(	_	4	punct	_	SpacesAfter=\n\n|start_char=412|end_char=413|ner=O
+12	️	"	PUNCT	$(	_	4	punct	_	SpacesAfter=\n\n|start_char=412|end_char=413|ner=O
 
 # text = wer hat lust auf grillen am sonntag?
 # sent_id = 8
@@ -141,7 +141,7 @@
 2	hat	haben	VERB	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	0	root	_	start_char=419|end_char=422|ner=O
 3	lust	lusen	ADV	ADV	_	2	advmod	_	start_char=423|end_char=427|ner=O
 4	auf	auf	ADP	APPR	_	5	case	_	start_char=428|end_char=431|ner=O
-5	grillen	grill	NOUN	NN	Number=Sing	2	obl	_	start_char=432|end_char=439|ner=O
+5	grillen	grillen	NOUN	NN	Number=Sing	2	obl	_	start_char=432|end_char=439|ner=O
 6-7	am	_	_	_	_	_	_	_	start_char=440|end_char=442|ner=O
 6	an	an	ADP	APPR	_	8	case	_	_
 7	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	8	det	_	_
@@ -203,7 +203,7 @@
 # constituency = (ROOT (VROOT (PN (PROPN RT) (PROPN @nachrichten)) (PUNCT :) (CNP (NP (PROPN Bundesweiter) (NOUN Warnstreik) (PP (ADP in) (DET dem) (NOUN Nahverkehr)) (PP (ADP an) (DET dem) (NOUN Montag)))) (PUNCT –) (NP (DET alle) (NOUN Infos) (ADV hier)) (PUNCT :) (PROPN https://t.co/abc123)))
 # sentiment = 1
 1	RT	RT	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	0	root	_	start_char=592|end_char=594|ner=O
-2	@nachrichten	@nachrichten	PROPN	NN	Case=Nom|Gender=Masc|Number=Sing	1	flat	_	SpaceAfter=No|start_char=595|end_char=607|ner=O
+2	@nachrichten	@nachricht	PROPN	NN	Case=Nom|Gender=Masc|Number=Sing	1	flat	_	SpaceAfter=No|start_char=595|end_char=607|ner=O
 3	:	:	PUNCT	$.	_	5	punct	_	start_char=607|end_char=608|ner=O
 4	Bundesweiter	Bundesweiter	PROPN	ADJA	Case=Nom|Gender=Masc|Number=Sing	5	amod	_	start_char=609|end_char=621|ner=O
 5	Warnstreik	Warnstreik	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	1	appos	_	start_char=622|end_char=632|ner=O
@@ -215,7 +215,7 @@
 9	an	an	ADP	APPR	_	11	case	_	_
 10	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	11	det	_	_
 11	Montag	Montag	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	5	nmod	_	start_char=650|end_char=656|ner=O
-12	–	–	PUNCT	$(	_	14	punct	_	start_char=657|end_char=658|ner=O
+12	–	"	PUNCT	$(	_	14	punct	_	start_char=657|end_char=658|ner=O
 13	alle	alle	DET	PIAT	Case=Nom|Gender=Fem|Number=Plur|PronType=Tot	14	det	_	start_char=659|end_char=663|ner=O
 14	Infos	Info	NOUN	NN	Case=Nom|Gender=Neut|Number=Plur	5	nmod	_	start_char=664|end_char=669|ner=O
 15	hier	hier	ADV	ADV	_	14	advmod	_	SpaceAfter=No|start_char=670|end_char=674|ner=O
@@ -240,10 +240,10 @@
 # sent_id = 14
 # constituency = (ROOT (VROOT (NP (ADJ Großartiger) (NOUN Start) (PP (ADP in) (DET den) (NOUN Tag))) (PUNCT .) (PUNCT 😂)))
 # sentiment = 2
-1	Großartiger	Großartiger	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	2	amod	_	start_char=747|end_char=758|ner=O
+1	Großartiger	großartig	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	2	amod	_	start_char=747|end_char=758|ner=O
 2	Start	Start	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	0	root	_	start_char=759|end_char=764|ner=O
 3	in	in	ADP	APPR	_	5	case	_	start_char=765|end_char=767|ner=O
 4	den	der	DET	ART	Case=Acc|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	5	det	_	start_char=768|end_char=771|ner=O
 5	Tag	Tag	NOUN	NN	Case=Acc|Gender=Masc|Number=Sing	2	nmod	_	SpaceAfter=No|start_char=772|end_char=775|ner=O
 6	.	.	PUNCT	$.	_	2	punct	_	start_char=775|end_char=776|ner=O
-7	😂	😂	PUNCT	$(	_	2	punct	_	SpacesAfter=\n|start_char=777|end_char=778|ner=O
+7	😂	"	PUNCT	$(	_	2	punct	_	SpacesAfter=\n|start_char=777|end_char=778|ner=O

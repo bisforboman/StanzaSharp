@@ -536,7 +536,7 @@
  {
   "word": "Mails",
   "upos": "NOUN",
-  "seq2seq": "Mail",
+  "seq2seq": "Mails",
   "edit": 1
  },
  {
@@ -584,8 +584,8 @@
  {
   "word": "https://www.beispiel.de/ueber-uns.",
   "upos": "X",
-  "seq2seq": "alpild",
-  "edit": 0
+  "seq2seq": "https://wwweeispieb.duebeubeuns.uns.",
+  "edit": 1
  },
  {
   "word": "Marias",
@@ -656,7 +656,7 @@
  {
   "word": "gewusst",
   "upos": "VERB",
-  "seq2seq": "wissen",
+  "seq2seq": "wüssen",
   "edit": 0
  },
  {
@@ -776,8 +776,8 @@
  {
   "word": "Wow...",
   "upos": "PUNCT",
-  "seq2seq": "mom...",
-  "edit": 2
+  "seq2seq": "Wow...",
+  "edit": 1
  },
  {
   "word": "das",
@@ -860,7 +860,7 @@
  {
   "word": "STRASSEN",
   "upos": "NOUN",
-  "seq2seq": "Sinau",
+  "seq2seq": "STRASSen",
   "edit": 1
  },
  {
@@ -890,8 +890,8 @@
  {
   "word": "Müllers",
   "upos": "PROPN",
-  "seq2seq": "Müllers",
-  "edit": 1
+  "seq2seq": "Müller",
+  "edit": 0
  },
  {
   "word": "Zürichs",
@@ -902,14 +902,14 @@
  {
   "word": "naïven",
   "upos": "ADJ",
-  "seq2seq": "naïven",
-  "edit": 1
+  "seq2seq": "naïv",
+  "edit": 0
  },
  {
   "word": "東京",
   "upos": "PROPN",
-  "seq2seq": "w'",
-  "edit": 0
+  "seq2seq": "東京",
+  "edit": 1
  },
  {
   "word": "𝒳e",
@@ -932,7 +932,7 @@
  {
   "word": "Rindfleischetikettierungsüberwachungsaufgabenübertragungsgesetzes",
   "upos": "NOUN",
-  "seq2seq": "Rindfleischetikettierungsüberwachgabenübertragungs",
+  "seq2seq": "Rindfleischetikettierungsüchtrachgachtrachgach",
   "edit": 0
  },
  {
@@ -944,8 +944,8 @@
  {
   "word": "<UNK>",
   "upos": "X",
-  "seq2seq": "<ung",
-  "edit": 0
+  "seq2seq": "<UNK>",
+  "edit": 1
  },
  {
   "word": "Schmetterlingen",
@@ -956,8 +956,8 @@
  {
   "word": "ÄRZTE",
   "upos": "NOUN",
-  "seq2seq": "Ärr",
-  "edit": 0
+  "seq2seq": "Ättt",
+  "edit": 1
  },
  {
   "word": "ﬁnanzierte",
@@ -974,7 +974,7 @@
  {
   "word": "GROẞE",
   "upos": "ADJ",
-  "seq2seq": "droẞ",
-  "edit": 0
+  "seq2seq": "GROẞE",
+  "edit": 1
  }
 ]

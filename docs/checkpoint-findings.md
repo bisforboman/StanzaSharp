@@ -43,7 +43,8 @@ What the English checkpoints actually use (Stanza 1.15.0). Port only these paths
     one numbers them from 0 (`enumerate(known_words)`, so the first word shares the padding row with unknowns). A
     repeated word's last index wins. A UPOS tag the classifier never saw (`convert_tags`, 1.15.1) gets `<UNK>`'s id, or
     in an older classifier, which has none, the padding id 0; 1.15.0 raised a `KeyError` and StanzaSharp threw. The
-    pinned classifiers know all 17 UD tags, so only pretagged non-UD tags reach this. The lemma model's resources.json
+    pinned classifiers (en `03960e98`, adopted 2026-12-06, #279) are the new kind: `VOCAB_PREFIX` words and a `<UNK>`
+    UPOS; they know all 17 UD tags, so only pretagged non-UD tags reach `<UNK>`. The lemma model's resources.json
     dependencies add conll17, so `BackendModels.Lemma` takes a pretrain. Net seam `ILemmaClassifierNet`
     (`LemmaClassifierNet`: `Rnn.RunPackedAt`; `ManagedLemmaClassifierNet`: `ManagedLstm.ForwardPacked`, `Gemm`; no new
     kernel). Not ported (unused): attention (`num_heads` > 0), no-charlm, the transformer variant.

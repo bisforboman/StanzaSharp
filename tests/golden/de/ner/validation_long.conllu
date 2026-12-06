@@ -197,7 +197,7 @@
 187	Dielen	Diele	NOUN	NN	Case=Dat|Gender=Fem|Number=Plur	181	obl	_	SpaceAfter=No|start_char=997|end_char=1003|ner=O
 188	,	,	PUNCT	$,	_	191	punct	_	start_char=1003|end_char=1004|ner=O
 189	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	191	det	_	start_char=1005|end_char=1008|ner=O
-190	verwilderten	verwildern	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Masc|Number=Sing	191	amod	_	start_char=1009|end_char=1021|ner=O
+190	verwilderten	verwildert	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Masc|Number=Sing	191	amod	_	start_char=1009|end_char=1021|ner=O
 191	Garten	Garten	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	187	conj	_	start_char=1022|end_char=1028|ner=O
 192	voller	voll	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Fem|Number=Plur	193	amod	_	start_char=1029|end_char=1035|ner=O
 193	Brombeeren	Brombeere	NOUN	NN	Case=Gen|Gender=Fem|Number=Plur	191	nmod	_	start_char=1036|end_char=1046|ner=O

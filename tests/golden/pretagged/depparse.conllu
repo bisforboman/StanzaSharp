@@ -32,9 +32,9 @@
 5	it	it	PRON	PRP	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	7	nsubj	_	start_char=82|end_char=84
 6	's	be	AUX	VBZ	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	7	aux	_	start_char=84|end_char=86
 7	going	go	VERB	VBG	Tense=Pres|VerbForm=Part	4	ccomp	_	start_char=87|end_char=92|ner=O
-8	to	to	ADP	IN	_	9	case	_	start_char=93|end_char=95|ner=O
-9	rain	rain	NOUN	NN	Number=Sing	7	obl	_	start_char=96|end_char=100|ner=O
-10	today	today	NOUN	NN	Number=Sing	7	obl:unmarked	_	SpaceAfter=No|start_char=101|end_char=106|ner=S-DATE
+8	to	to	PART	TO	_	9	mark	_	start_char=93|end_char=95|ner=O
+9	rain	rain	VERB	VB	VerbForm=Inf	7	xcomp	_	start_char=96|end_char=100|ner=O
+10	today	today	NOUN	NN	Number=Sing	9	obl:unmarked	_	SpaceAfter=No|start_char=101|end_char=106|ner=S-DATE
 11	,	,	PUNCT	,	_	15	punct	_	start_char=106|end_char=107|ner=O
 12	but	but	CCONJ	CC	_	15	cc	_	start_char=108|end_char=111|ner=O
 13-14	we'll	_	_	_	_	_	_	_	start_char=112|end_char=117|ner=O
