@@ -1,0 +1,186 @@
+# text = « Où est la clé de la voiture ?
+# sent_id = 0
+1	«	_	PUNCT	_	_	0	_	_	start_char=0|end_char=1
+2	Où	_	ADV	_	PronType=Int	1	_	_	start_char=2|end_char=4
+3	est	_	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	2	_	_	start_char=5|end_char=8
+4	la	_	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	3	_	_	start_char=9|end_char=11|coref_chains=start-repr-id0
+5	clé	_	NOUN	_	Gender=Fem|Number=Sing	4	_	_	start_char=12|end_char=15|coref_chains=middle-repr-id0
+6	de	_	ADP	_	_	5	_	_	start_char=16|end_char=18|coref_chains=middle-repr-id0
+7	la	_	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	6	_	_	start_char=19|end_char=21|coref_chains=middle-repr-id0,start-repr-id1
+8	voiture	_	NOUN	_	Gender=Fem|Number=Sing	7	_	_	start_char=22|end_char=29|coref_chains=end-repr-id0,end-repr-id1
+9	?	_	PUNCT	_	_	8	_	_	start_char=30|end_char=31
+
+# text = » a demandé Charles à sa femme.
+# sent_id = 1
+1	»	_	PUNCT	_	_	0	_	_	start_char=32|end_char=33
+2	a	_	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	1	_	_	start_char=34|end_char=35
+3	demandé	_	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	2	_	_	start_char=36|end_char=43
+4	Charles	_	PROPN	_	_	3	_	_	start_char=44|end_char=51|coref_chains=unit-repr-id2
+5	à	_	ADP	_	_	4	_	_	start_char=52|end_char=53
+6	sa	_	DET	_	Gender=Fem|Number=Sing|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	5	_	_	start_char=54|end_char=56|coref_chains=unit-id2,start-repr-id3
+7	femme	_	NOUN	_	Gender=Fem|Number=Sing	6	_	_	SpaceAfter=No|start_char=57|end_char=62|coref_chains=end-repr-id3
+8	.	_	PUNCT	_	_	7	_	_	SpacesAfter=\n|start_char=62|end_char=63
+
+# text = « Je l'ai, a répondu Lucie.
+# sent_id = 2
+1	«	_	PUNCT	_	_	0	_	_	start_char=64|end_char=65
+2	Je	_	PRON	_	Case=Nom|Emph=No|Number=Sing|Person=1|PronType=Prs	1	_	_	start_char=66|end_char=68|coref_chains=unit-id3
+3	l'	_	PRON	_	Case=Acc|Emph=No|Number=Sing|Person=3|PronType=Prs	2	_	_	SpaceAfter=No|start_char=69|end_char=71|coref_chains=unit-id0
+4	ai	_	AUX	_	Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin	3	_	_	SpaceAfter=No|start_char=71|end_char=73
+5	,	_	PUNCT	_	_	4	_	_	start_char=73|end_char=74
+6	a	_	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	5	_	_	start_char=75|end_char=76
+7	répondu	_	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	6	_	_	start_char=77|end_char=84
+8	Lucie	_	PROPN	_	_	7	_	_	SpaceAfter=No|start_char=85|end_char=90|coref_chains=unit-id3
+9	.	_	PUNCT	_	_	8	_	_	start_char=90|end_char=91
+
+# text = Je te l'ai donnée hier, mais tu l'as laissée sur la table.
+# sent_id = 3
+1	Je	_	PRON	_	Case=Nom|Emph=No|Number=Sing|Person=1|PronType=Prs	0	_	_	start_char=92|end_char=94|coref_chains=unit-id3
+2	te	_	PRON	_	Case=Dat|Emph=No|Number=Sing|Person=2|PronType=Prs	1	_	_	start_char=95|end_char=97|coref_chains=unit-id3
+3	l'	_	PRON	_	Case=Acc|Emph=No|Number=Sing|Person=3|PronType=Prs	2	_	_	SpaceAfter=No|start_char=98|end_char=100|coref_chains=unit-id0
+4	ai	_	AUX	_	Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin	3	_	_	start_char=100|end_char=102
+5	donnée	_	VERB	_	Gender=Fem|Number=Sing|VerbForm=Part|Voice=Act	4	_	_	start_char=103|end_char=109
+6	hier	_	ADV	_	_	5	_	_	SpaceAfter=No|start_char=110|end_char=114
+7	,	_	PUNCT	_	_	6	_	_	start_char=114|end_char=115
+8	mais	_	CCONJ	_	_	7	_	_	start_char=116|end_char=120
+9	tu	_	PRON	_	Case=Nom|Emph=No|Number=Sing|Person=2|PronType=Prs	8	_	_	start_char=121|end_char=123|coref_chains=unit-id3
+10	l'	_	PRON	_	Case=Acc|Emph=No|Number=Sing|Person=3|PronType=Prs	9	_	_	SpaceAfter=No|start_char=124|end_char=126|coref_chains=unit-id0
+11	as	_	AUX	_	Mood=Ind|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin	10	_	_	start_char=126|end_char=128
+12	laissée	_	VERB	_	Gender=Fem|Number=Sing|VerbForm=Part|Voice=Act	11	_	_	start_char=129|end_char=136
+13	sur	_	ADP	_	_	12	_	_	start_char=137|end_char=140
+14	la	_	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	13	_	_	start_char=141|end_char=143|coref_chains=start-repr-id4
+15	table	_	NOUN	_	Gender=Fem|Number=Sing	14	_	_	SpaceAfter=No|start_char=144|end_char=149|coref_chains=end-repr-id4
+16	.	_	PUNCT	_	_	15	_	_	start_char=149|end_char=150
+
+# text = » Charles l'a cherchée dans toute la cuisine.
+# sent_id = 4
+1	»	_	PUNCT	_	_	0	_	_	SpacesAfter=\n|start_char=151|end_char=152
+2	Charles	_	PROPN	_	_	1	_	_	start_char=153|end_char=160|coref_chains=unit-id2
+3	l'	_	PRON	_	Case=Acc|Emph=No|Number=Sing|Person=3|PronType=Prs	2	_	_	SpaceAfter=No|start_char=161|end_char=163|coref_chains=unit-id0
+4	a	_	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	3	_	_	start_char=163|end_char=164
+5	cherchée	_	VERB	_	Gender=Fem|Number=Sing|VerbForm=Part|Voice=Act	4	_	_	start_char=165|end_char=173
+6	dans	_	ADP	_	_	5	_	_	start_char=174|end_char=178
+7	toute	_	ADJ	_	Gender=Fem|Number=Sing	6	_	_	start_char=179|end_char=184|coref_chains=start-repr-id5
+8	la	_	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	7	_	_	start_char=185|end_char=187|coref_chains=middle-repr-id5
+9	cuisine	_	NOUN	_	Gender=Fem|Number=Sing	8	_	_	SpaceAfter=No|start_char=188|end_char=195|coref_chains=end-repr-id5
+10	.	_	PUNCT	_	_	9	_	_	start_char=195|end_char=196
+
+# text = Finalement, il l'a trouvée dans la poche de sa veste.
+# sent_id = 5
+1	Finalement	_	ADV	_	_	0	_	_	SpaceAfter=No|start_char=197|end_char=207
+2	,	_	PUNCT	_	_	1	_	_	start_char=207|end_char=208
+3	il	_	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	2	_	_	start_char=209|end_char=211|coref_chains=unit-id2
+4	l'	_	PRON	_	Case=Acc|Emph=No|Number=Sing|Person=3|PronType=Prs	3	_	_	SpaceAfter=No|start_char=212|end_char=214|coref_chains=unit-id0
+5	a	_	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	4	_	_	start_char=214|end_char=215
+6	trouvée	_	VERB	_	Gender=Fem|Number=Sing|VerbForm=Part|Voice=Act	5	_	_	start_char=216|end_char=223
+7	dans	_	ADP	_	_	6	_	_	start_char=224|end_char=228
+8	la	_	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	7	_	_	start_char=229|end_char=231|coref_chains=start-repr-id6
+9	poche	_	NOUN	_	Gender=Fem|Number=Sing	8	_	_	start_char=232|end_char=237|coref_chains=middle-repr-id6
+10	de	_	ADP	_	_	9	_	_	start_char=238|end_char=240|coref_chains=middle-repr-id6
+11	sa	_	DET	_	Gender=Fem|Number=Sing|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	10	_	_	start_char=241|end_char=243|coref_chains=unit-id2,middle-repr-id6,start-repr-id7
+12	veste	_	NOUN	_	Gender=Fem|Number=Sing	11	_	_	SpaceAfter=No|start_char=244|end_char=249|coref_chains=end-repr-id6,end-repr-id7
+13	.	_	PUNCT	_	_	12	_	_	start_char=249|end_char=250
+
+# text = Il l'a montrée à Lucie, et elle s'est moquée de lui.
+# sent_id = 6
+1	Il	_	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	0	_	_	start_char=251|end_char=253|coref_chains=unit-id2
+2	l'	_	PRON	_	Case=Acc|Emph=No|Number=Sing|Person=3|PronType=Prs	1	_	_	SpaceAfter=No|start_char=254|end_char=256|coref_chains=unit-id0
+3	a	_	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	2	_	_	start_char=256|end_char=257
+4	montrée	_	VERB	_	Gender=Fem|Number=Sing|VerbForm=Part|Voice=Act	3	_	_	start_char=258|end_char=265
+5	à	_	ADP	_	_	4	_	_	start_char=266|end_char=267
+6	Lucie	_	PROPN	_	_	5	_	_	SpaceAfter=No|start_char=268|end_char=273|coref_chains=unit-id3
+7	,	_	PUNCT	_	_	6	_	_	start_char=273|end_char=274
+8	et	_	CCONJ	_	_	7	_	_	start_char=275|end_char=277
+9	elle	_	PRON	_	Case=Nom|Emph=No|Gender=Fem|Number=Sing|Person=3|PronType=Prs	8	_	_	start_char=278|end_char=282|coref_chains=unit-id3
+10	s'	_	PRON	_	Person=3|PronType=Prs|Reflex=Yes	9	_	_	SpaceAfter=No|start_char=283|end_char=285
+11	est	_	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	10	_	_	start_char=285|end_char=288
+12	moquée	_	VERB	_	Gender=Fem|Number=Sing|VerbForm=Part|Voice=Act	11	_	_	start_char=289|end_char=295
+13	de	_	ADP	_	_	12	_	_	start_char=296|end_char=298
+14	lui	_	PRON	_	Emph=Yes|Gender=Masc|Number=Sing|Person=3|PronType=Prs	13	_	_	SpaceAfter=No|start_char=299|end_char=302|coref_chains=unit-id2
+15	.	_	PUNCT	_	_	14	_	_	SpacesAfter=\n|start_char=302|end_char=303
+
+# text = « Il t'arrive toujours la même chose, lui a-t-elle dit.
+# sent_id = 7
+1	«	_	PUNCT	_	_	0	_	_	start_char=304|end_char=305
+2	Il	_	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	1	_	_	start_char=306|end_char=308|coref_chains=unit-repr-id8
+3	t'	_	PRON	_	Case=Dat|Emph=No|Number=Sing|Person=2|PronType=Prs	2	_	_	SpaceAfter=No|start_char=309|end_char=311|coref_chains=unit-id2
+4	arrive	_	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	3	_	_	start_char=311|end_char=317
+5	toujours	_	ADV	_	_	4	_	_	start_char=318|end_char=326
+6	la	_	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	5	_	_	start_char=327|end_char=329|coref_chains=start-repr-id9
+7	même	_	ADJ	_	Gender=Fem|Number=Sing	6	_	_	start_char=330|end_char=334|coref_chains=middle-repr-id9
+8	chose	_	NOUN	_	Gender=Fem|Number=Sing	7	_	_	SpaceAfter=No|start_char=335|end_char=340|coref_chains=end-repr-id9
+9	,	_	PUNCT	_	_	8	_	_	start_char=340|end_char=341
+10	lui	_	PRON	_	Case=Dat|Emph=No|Number=Sing|Person=3|PronType=Prs	9	_	_	start_char=342|end_char=345|coref_chains=unit-id2
+11	a	_	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	10	_	_	SpaceAfter=No|start_char=346|end_char=347
+12	-t-elle	_	PRON	_	Emph=No|Gender=Fem|Number=Sing|Person=3|PronType=Prs	11	_	_	start_char=347|end_char=354
+13	dit	_	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	12	_	_	SpaceAfter=No|start_char=355|end_char=358
+14	.	_	PUNCT	_	_	13	_	_	start_char=358|end_char=359
+
+# text = Tu perds tes affaires et ensuite tu me fais des reproches.
+# sent_id = 8
+1	Tu	_	PRON	_	Case=Nom|Emph=No|Number=Sing|Person=2|PronType=Prs	0	_	_	start_char=360|end_char=362|coref_chains=unit-id2
+2	perds	_	VERB	_	Mood=Ind|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin	1	_	_	start_char=363|end_char=368
+3	tes	_	DET	_	Number=Plur|Number[psor]=Sing|Person[psor]=2|Poss=Yes|PronType=Prs	2	_	_	start_char=369|end_char=372|coref_chains=unit-id2,start-repr-id10
+4	affaires	_	NOUN	_	Gender=Fem|Number=Plur	3	_	_	start_char=373|end_char=381|coref_chains=end-repr-id10
+5	et	_	CCONJ	_	_	4	_	_	start_char=382|end_char=384
+6	ensuite	_	ADV	_	_	5	_	_	start_char=385|end_char=392
+7	tu	_	PRON	_	Case=Nom|Emph=No|Number=Sing|Person=2|PronType=Prs	6	_	_	start_char=393|end_char=395|coref_chains=unit-id2
+8	me	_	PRON	_	Case=Dat|Emph=No|Number=Sing|Person=1|PronType=Prs	7	_	_	start_char=396|end_char=398|coref_chains=unit-id3
+9	fais	_	VERB	_	Mood=Ind|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin	8	_	_	start_char=399|end_char=403
+10	des	_	DET	_	Definite=Ind|Number=Plur|PronType=Art	9	_	_	start_char=404|end_char=407
+11	reproches	_	NOUN	_	Gender=Masc|Number=Plur	10	_	_	SpaceAfter=No|start_char=408|end_char=417
+12	.	_	PUNCT	_	_	11	_	_	start_char=417|end_char=418
+
+# text = » Il n'a pas répondu.
+# sent_id = 9
+1	»	_	PUNCT	_	_	0	_	_	SpacesAfter=\n|start_char=419|end_char=420
+2	Il	_	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	1	_	_	start_char=421|end_char=423|coref_chains=unit-id2
+3	n'	_	ADV	_	Polarity=Neg	2	_	_	SpaceAfter=No|start_char=424|end_char=426
+4	a	_	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	3	_	_	start_char=426|end_char=427
+5	pas	_	ADV	_	Polarity=Neg	4	_	_	start_char=428|end_char=431
+6	répondu	_	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	5	_	_	SpaceAfter=No|start_char=432|end_char=439
+7	.	_	PUNCT	_	_	6	_	_	start_char=439|end_char=440
+
+# text = Il a pris les clés, a embrassé sa femme et est parti au travail.
+# sent_id = 10
+1	Il	_	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	0	_	_	start_char=441|end_char=443|coref_chains=unit-id2
+2	a	_	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	1	_	_	start_char=444|end_char=445
+3	pris	_	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	2	_	_	start_char=446|end_char=450
+4	les	_	DET	_	Definite=Def|Number=Plur|PronType=Art	3	_	_	start_char=451|end_char=454|coref_chains=start-id0
+5	clés	_	NOUN	_	Gender=Fem|Number=Plur	4	_	_	SpaceAfter=No|start_char=455|end_char=459|coref_chains=end-id0
+6	,	_	PUNCT	_	_	5	_	_	start_char=459|end_char=460
+7	a	_	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	6	_	_	start_char=461|end_char=462
+8	embrassé	_	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	7	_	_	start_char=463|end_char=471
+9	sa	_	DET	_	Gender=Fem|Number=Sing|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	8	_	_	start_char=472|end_char=474|coref_chains=unit-id2,start-id3
+10	femme	_	NOUN	_	Gender=Fem|Number=Sing	9	_	_	start_char=475|end_char=480|coref_chains=end-id3
+11	et	_	CCONJ	_	_	10	_	_	start_char=481|end_char=483
+12	est	_	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	11	_	_	start_char=484|end_char=487
+13	parti	_	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	12	_	_	start_char=488|end_char=493
+14-15	au	_	_	_	_	_	_	_	start_char=494|end_char=496
+14	à	_	ADP	_	_	13	_	_	_
+15	le	_	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	14	_	_	coref_chains=start-repr-id11
+16	travail	_	NOUN	_	Gender=Masc|Number=Sing	15	_	_	SpaceAfter=No|start_char=497|end_char=504|coref_chains=end-repr-id11
+17	.	_	PUNCT	_	_	16	_	_	start_char=504|end_char=505
+
+# text = L'entreprise de M. Dubois l'attendait à neuf heures, et son patron ne tolérait pas les retards.
+# sent_id = 11
+1	L'	_	DET	_	Definite=Def|Number=Sing|PronType=Art	0	_	_	SpaceAfter=No|start_char=506|end_char=508|coref_chains=start-repr-id12
+2	entreprise	_	NOUN	_	Gender=Fem|Number=Sing	1	_	_	start_char=508|end_char=518|coref_chains=middle-repr-id12
+3	de	_	ADP	_	_	2	_	_	start_char=519|end_char=521|coref_chains=middle-repr-id12
+4	M.	_	NOUN	_	Gender=Masc|Number=Sing	3	_	_	start_char=522|end_char=524|coref_chains=middle-repr-id12,start-repr-id13
+5	Dubois	_	PROPN	_	_	4	_	_	start_char=525|end_char=531|coref_chains=end-repr-id12,end-repr-id13
+6	l'	_	PRON	_	Case=Acc|Emph=No|Number=Sing|Person=3|PronType=Prs	5	_	_	SpaceAfter=No|start_char=532|end_char=534|coref_chains=unit-id2
+7	attendait	_	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	6	_	_	start_char=534|end_char=543
+8	à	_	ADP	_	_	7	_	_	start_char=544|end_char=545
+9	neuf	_	NUM	_	Number=Plur	8	_	_	start_char=546|end_char=550|coref_chains=start-repr-id14
+10	heures	_	NOUN	_	Gender=Fem|Number=Plur	9	_	_	SpaceAfter=No|start_char=551|end_char=557|coref_chains=end-repr-id14
+11	,	_	PUNCT	_	_	10	_	_	start_char=557|end_char=558
+12	et	_	CCONJ	_	_	11	_	_	start_char=559|end_char=561
+13	son	_	DET	_	Gender=Masc|Number=Sing|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	12	_	_	start_char=562|end_char=565|coref_chains=unit-id2,start-id13
+14	patron	_	NOUN	_	Gender=Masc|Number=Sing	13	_	_	start_char=566|end_char=572|coref_chains=end-id13
+15	ne	_	ADV	_	Polarity=Neg	14	_	_	start_char=573|end_char=575
+16	tolérait	_	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	15	_	_	start_char=576|end_char=584
+17	pas	_	ADV	_	Polarity=Neg	16	_	_	start_char=585|end_char=588
+18	les	_	DET	_	Definite=Def|Number=Plur|PronType=Art	17	_	_	start_char=589|end_char=592|coref_chains=start-repr-id15
+19	retards	_	NOUN	_	Gender=Masc|Number=Plur	18	_	_	SpaceAfter=No|start_char=593|end_char=600|coref_chains=end-repr-id15
+20	.	_	PUNCT	_	_	19	_	_	SpacesAfter=\n|start_char=600|end_char=601

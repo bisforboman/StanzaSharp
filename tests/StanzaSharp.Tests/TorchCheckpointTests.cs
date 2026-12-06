@@ -41,6 +41,35 @@ public class TorchCheckpointTests(ITestOutputHelper output)
         }
     }
 
+    // A symbolic link reads as its target (#282: CI links es and fr's coref model to en's), the zip and the legacy format alike;
+    // the zip reader's bounds once took the link's own length.
+    [Theory]
+    [InlineData("tiny_legacy")]
+    [InlineData("tiny_zip")]
+    public void LoadsASymbolicLinkLikeItsTarget(string name)
+    {
+        var basePath = Path.Combine(Repo.Golden, "pt", name);
+        var dir = Directory.CreateTempSubdirectory("stanzasharp-link-").FullName;
+        try
+        {
+            var link = Path.Combine(dir, "linked.pt");
+            try
+            {
+                File.CreateSymbolicLink(link, Path.GetFullPath(basePath + ".pt"));
+            }
+            catch (Exception e) when (OperatingSystem.IsWindows() && e is IOException or UnauthorizedAccessException)
+            {
+                return; // creating a link needs Developer Mode or an elevated process there
+            }
+
+            AssertSameAsConverted(Checkpoint.Load(link), Checkpoint.Load(basePath));
+        }
+        finally
+        {
+            Directory.Delete(dir, recursive: true);
+        }
+    }
+
     [PtModelTheory]
     [MemberData(nameof(StanzaCheckpoints))]
     public void LoadsStanzaCheckpointLikeTheConverter(string name)

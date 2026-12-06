@@ -80,9 +80,9 @@ jobs:
           if [ -s files.txt ] && ! grep -qE '^src/StanzaSharp\.Cuda/|^src/StanzaSharp\.Nn/|^src/StanzaSharp/(BackendModels|PipelineBackend)\.cs$|^Directory\.Build\.props$|^\.github/workflows/' files.txt; then echo torch=smoke; else echo torch=full; fi >> "$GITHUB_OUTPUT"
           # Golden shard 4 (the Transformer* classes, about 30 min with the transformer's download) runs on a pull request
           # only when it touches what they read: the torch=full files above, the downloader and CI's model lists, the
-          # transformer golden data and the Transformer* tests. A processor-only change skips it; the nightly run
+          # transformer and Spanish/French coref golden data and the Transformer* tests. A processor-only change skips it; the nightly run
           # (nightly.yml) and every push to main still run it (owner's decision, 2026-10-18). The last write wins.
-          if [ -s files.txt ] && ! grep -qE '^src/StanzaSharp\.Cuda/|^src/StanzaSharp\.Nn/|^src/StanzaSharp/(BackendModels|PipelineBackend|ModelDownloader)\.cs$|^Directory\.Build\.props$|^\.github/workflows/|^tools/ci-models\.sh$|^tests/golden/(.*/)?transformer/|^tests/StanzaSharp\.Tests/Transformer[^/]*\.cs$' files.txt; then echo 'shards=[1, 2, 3]' >> "$GITHUB_OUTPUT"; fi
+          if [ -s files.txt ] && ! grep -qE '^src/StanzaSharp\.Cuda/|^src/StanzaSharp\.Nn/|^src/StanzaSharp/(BackendModels|PipelineBackend|ModelDownloader)\.cs$|^Directory\.Build\.props$|^\.github/workflows/|^tools/ci-models\.sh$|^tests/golden/(.*/)?transformer/|^tests/golden/languages/[^/]+/coref/|^tests/StanzaSharp\.Tests/Transformer[^/]*\.cs$' files.txt; then echo 'shards=[1, 2, 3]' >> "$GITHUB_OUTPUT"; fi
 
   # Build and the tests that need no model files (the model tests skip).
   build-test:
