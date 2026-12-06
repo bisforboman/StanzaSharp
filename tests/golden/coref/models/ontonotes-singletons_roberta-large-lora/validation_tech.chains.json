@@ -13,7 +13,7 @@
     2
    ]
   ],
-  "representative_text": "pip install -r requirements.txt `",
+  "representative_text": "pip install -r requirements.txt`",
   "representative_index": 0
  },
  {
@@ -133,7 +133,7 @@
     11
    ]
   ],
-  "representative_text": "%APPDATA % \\App\\settings.yaml",
+  "representative_text": "%APPDATA%\\App\\settings.yaml",
   "representative_index": 0
  },
  {
@@ -186,7 +186,7 @@
     2
    ]
   ],
-  "representative_text": "foo. bar ( baz , 42 )",
+  "representative_text": "foo.bar(baz, 42)",
   "representative_index": 0
  },
  {
@@ -222,7 +222,7 @@
     15
    ]
   ],
-  "representative_text": "a list [ int ]",
+  "representative_text": "a list[int]",
   "representative_index": 0
  },
  {
@@ -359,7 +359,7 @@
     10
    ]
   ],
-  "representative_text": "sudo systemctl restart nginx . service",
+  "representative_text": "sudo systemctl restart nginx.service",
   "representative_index": 0
  },
  {
@@ -371,7 +371,7 @@
     10
    ]
   ],
-  "representative_text": "sudo systemctl restart nginx . service",
+  "representative_text": "sudo systemctl restart nginx.service",
   "representative_index": 0
  },
  {
@@ -532,7 +532,7 @@
     24
    ]
   ],
-  "representative_text": "a JSON array like [ { \" id \" : 17 , \" name \" : \" Ana \" } ]",
+  "representative_text": "a JSON array like [{\"id\": 17, \"name\": \"Ana\"}]",
   "representative_index": 0
  },
  {
@@ -556,7 +556,7 @@
     22
    ]
   ],
-  "representative_text": "\" name \" : \" Ana \"",
+  "representative_text": "\"name\": \"Ana\"",
   "representative_index": 0
  },
  {
@@ -703,7 +703,7 @@
     10
    ]
   ],
-  "representative_text": "2023 - 10 - 02",
+  "representative_text": "2023-10-02",
   "representative_index": 0
  },
  {
@@ -715,7 +715,7 @@
     5
    ]
   ],
-  "representative_text": "Upgrade from v 3.9. x",
+  "representative_text": "Upgrade from v3.9.x",
   "representative_index": 0
  },
  {
@@ -727,7 +727,7 @@
     5
    ]
   ],
-  "representative_text": "v 3.9. x",
+  "representative_text": "v3.9.x",
   "representative_index": 0
  },
  {
@@ -739,7 +739,7 @@
     11
    ]
   ],
-  "representative_text": "v 2. *",
+  "representative_text": "v2.*",
   "representative_index": 0
  },
  {
@@ -751,7 +751,7 @@
     11
    ]
   ],
-  "representative_text": "git commit -m \" fix : handle empty input \"",
+  "representative_text": "git commit -m \"fix: handle empty input\"",
   "representative_index": 0
  },
  {
@@ -811,7 +811,7 @@
     4
    ]
   ],
-  "representative_text": "Hash a 1 b2c3d",
+  "representative_text": "Hash a1b2c3d",
   "representative_index": 0
  },
  {
@@ -895,7 +895,7 @@
     19
    ]
   ],
-  "representative_text": "\" typescript \" : \" ^5.4.0 \"",
+  "representative_text": "\"typescript\": \"^5.4.0\"",
   "representative_index": 0
  },
  {
@@ -907,7 +907,7 @@
     18
    ]
   ],
-  "representative_text": "\" ^5.4.0",
+  "representative_text": "\"^5.4.0",
   "representative_index": 0
  },
  {
@@ -941,7 +941,7 @@
     11
    ]
   ],
-  "representative_text": "( a + b ) * c / 2",
+  "representative_text": "(a + b) * c / 2",
   "representative_index": 0
  },
  {
@@ -1001,7 +1001,7 @@
     28
    ]
   ],
-  "representative_text": "- 1",
+  "representative_text": "-1",
   "representative_index": 0
  },
  {
@@ -1037,7 +1037,7 @@
     13
    ]
   ],
-  "representative_text": "Jan. 8 , 2024",
+  "representative_text": "Jan. 8, 2024",
   "representative_index": 0
  },
  {
@@ -1121,7 +1121,7 @@
     6
    ]
   ],
-  "representative_text": "2024-01-08T09:30:00 Z",
+  "representative_text": "2024-01-08T09:30:00Z",
   "representative_index": 0
  },
  {
@@ -1162,7 +1162,7 @@
     10
    ]
   ],
-  "representative_text": "9 am – 5 pm , Mon–Fri",
+  "representative_text": "9am–5pm, Mon–Fri",
   "representative_index": 0
  },
  {
@@ -1174,7 +1174,7 @@
     8
    ]
   ],
-  "representative_text": "5 pm",
+  "representative_text": "5pm",
   "representative_index": 0
  },
  {
@@ -1198,7 +1198,7 @@
     15
    ]
   ],
-  "representative_text": "10:00 – 14:00",
+  "representative_text": "10:00–14:00",
   "representative_index": 0
  },
  {
@@ -1234,7 +1234,7 @@
     5
    ]
   ],
-  "representative_text": "Dec 24 – 26",
+  "representative_text": "Dec 24–26",
   "representative_index": 0
  },
  {
@@ -1306,7 +1306,7 @@
     9
    ]
   ],
-  "representative_text": "the ' 80s",
+  "representative_text": "the '80s",
   "representative_index": 0
  },
  {
@@ -1489,7 +1489,7 @@
     6
    ]
   ],
-  "representative_text": "About 2 / 3 of respondents",
+  "representative_text": "About 2/3 of respondents",
   "representative_index": 0
  },
  {
@@ -1609,7 +1609,7 @@
     7
    ]
   ],
-  "representative_text": "10 % per day",
+  "representative_text": "10% per day",
   "representative_index": 0
  },
  {
@@ -1633,7 +1633,7 @@
     10
    ]
   ],
-  "representative_text": "1 – 3 June and 5 – 7 July",
+  "representative_text": "1–3 June and 5–7 July",
   "representative_index": 0
  },
  {
@@ -1693,7 +1693,7 @@
     6
    ]
   ],
-  "representative_text": "1h 23 m 45s",
+  "representative_text": "1h 23m 45s",
   "representative_index": 0
  },
  {
@@ -1741,7 +1741,7 @@
     11
    ]
   ],
-  "representative_text": "Tues 12 / 5 @ 3:15 pm",
+  "representative_text": "Tues 12/5 @ 3:15pm",
   "representative_index": 0
  },
  {
@@ -1753,7 +1753,7 @@
     11
    ]
   ],
-  "representative_text": "3:15 pm",
+  "representative_text": "3:15pm",
   "representative_index": 0
  },
  {
@@ -1777,7 +1777,7 @@
     14
    ]
   ],
-  "representative_text": "the twenty - first of September , two thousand twenty - three",
+  "representative_text": "the twenty-first of September, two thousand twenty-three",
   "representative_index": 0
  },
  {
@@ -1801,7 +1801,7 @@
     14
    ]
   ],
-  "representative_text": "two thousand twenty - three",
+  "representative_text": "two thousand twenty-three",
   "representative_index": 0
  },
  {
@@ -1825,7 +1825,7 @@
     4
    ]
   ],
-  "representative_text": "FY2022 - 23 revenue",
+  "representative_text": "FY2022-23 revenue",
   "representative_index": 0
  },
  {
@@ -1873,7 +1873,7 @@
     15
    ]
   ],
-  "representative_text": "\" hello",
+  "representative_text": "\"hello",
   "representative_index": 0
  },
  {
@@ -2118,7 +2118,7 @@
     6
    ]
   ],
-  "representative_text": "3 – 2",
+  "representative_text": "3–2",
   "representative_index": 0
  },
  {
@@ -2171,7 +2171,7 @@
     10
    ]
   ],
-  "representative_text": "the 2.4 GB ISO",
+  "representative_text": "the 2.4GB ISO",
   "representative_index": 0
  },
  {
@@ -2195,7 +2195,7 @@
     14
    ]
   ],
-  "representative_text": "its SHA - 256 checksum",
+  "representative_text": "its SHA-256 checksum",
   "representative_index": 0
  },
  {
@@ -2207,7 +2207,7 @@
     10
    ]
   ],
-  "representative_text": "the - v flag ( or -- verbose )",
+  "representative_text": "the -v flag (or --verbose)",
   "representative_index": 0
  },
  {
@@ -2243,7 +2243,7 @@
     6
    ]
   ],
-  "representative_text": "The -- dry - run option",
+  "representative_text": "The --dry-run option",
   "representative_index": 0
  },
  {
@@ -2272,7 +2272,7 @@
     5
    ]
   ],
-  "representative_text": "$ 1.5 M",
+  "representative_text": "$1.5M",
   "representative_index": 0
  },
  {
@@ -2284,7 +2284,7 @@
     11
    ]
   ],
-  "representative_text": "2 BA",
+  "representative_text": "2BA",
   "representative_index": 0
  },
  {
@@ -2296,7 +2296,7 @@
     15
    ]
   ],
-  "representative_text": "a 3BR / 2 BA house built c. 1925",
+  "representative_text": "a 3BR/2BA house built c. 1925",
   "representative_index": 0
  },
  {
@@ -2320,7 +2320,7 @@
     10
    ]
   ],
-  "representative_text": "The function f( x ) = 2 x + 1",
+  "representative_text": "The function f(x) = 2x + 1",
   "representative_index": 0
  },
  {
@@ -2332,7 +2332,7 @@
     5
    ]
   ],
-  "representative_text": "f( x )",
+  "representative_text": "f(x)",
   "representative_index": 0
  },
  {
@@ -2344,7 +2344,7 @@
     4
    ]
   ],
-  "representative_text": "f( x",
+  "representative_text": "f(x",
   "representative_index": 0
  },
  {
@@ -2356,7 +2356,7 @@
     10
    ]
   ],
-  "representative_text": "2 x + 1",
+  "representative_text": "2x + 1",
   "representative_index": 0
  },
  {
@@ -2428,7 +2428,7 @@
     5
    ]
   ],
-  "representative_text": "- 5",
+  "representative_text": "-5",
   "representative_index": 0
  },
  {
@@ -2452,7 +2452,7 @@
     7
    ]
   ],
-  "representative_text": "15 - 20 mph",
+  "representative_text": "15-20 mph",
   "representative_index": 0
  },
  {
@@ -2476,7 +2476,7 @@
     11
    ]
   ],
-  "representative_text": "( 212 ) 555-0188",
+  "representative_text": "(212) 555-0188",
   "representative_index": 0
  },
  {
@@ -2524,7 +2524,7 @@
     15
    ]
   ],
-  "representative_text": "Washington , DC 20500",
+  "representative_text": "Washington, DC 20500",
   "representative_index": 0
  },
  {
@@ -2548,7 +2548,7 @@
     7
    ]
   ],
-  "representative_text": "Mon 3 Apr 2023 14:05:59 + 0200",
+  "representative_text": "Mon 3 Apr 2023 14:05:59 +0200",
   "representative_index": 0
  },
  {

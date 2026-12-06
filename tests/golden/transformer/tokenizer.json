@@ -1,4 +1,4 @@
-{"transformer": "google/electra-large-discriminator", "transformers": "5.20.1", "tokenizers": "0.23.3", "stanza": "1.15.0", "cases": [
+{"transformer": "google/electra-large-discriminator", "transformers": "5.20.1", "tokenizers": "0.23.3", "stanza": "1.15.1", "cases": [
 {"words":["Barack","Obama","was","born","in","Hawaii","."],"ids":[101,13857,8112,2001,2141,1999,7359,1012,102],"word_ids":[-1,0,1,2,3,4,5,6,-1]},
 {"words":["He","was","elected","president","in","2008","."],"ids":[101,2002,2001,2700,2343,1999,2263,1012,102],"word_ids":[-1,0,1,2,3,4,5,6,-1]},
 {"words":["I","do","n't","think","it","'s","going","to","rain","today",",","but","we","'ll","see","."],"ids":[101,1045,2079,1050,1005,1056,2228,2009,1005,1055,2183,2000,4542,2651,1010,2021,2057,1005,2222,2156,1012,102],"word_ids":[-1,0,1,2,2,2,3,4,5,5,6,7,8,9,10,11,12,13,13,14,15,-1],"positions":[0,1,2,5,6,7,9,10,11,12,13,14,15,16,18,19,20,21]},

@@ -11,7 +11,7 @@
       "coref_chains": [
         {
           "index": 0,
-          "representative_text": "HARBORVIEW , Ore.",
+          "representative_text": "HARBORVIEW, Ore.",
           "is_start": true,
           "is_representative": true
         }
@@ -28,7 +28,7 @@
       "coref_chains": [
         {
           "index": 0,
-          "representative_text": "HARBORVIEW , Ore.",
+          "representative_text": "HARBORVIEW, Ore.",
           "is_representative": true
         }
       ]
@@ -44,7 +44,7 @@
       "coref_chains": [
         {
           "index": 0,
-          "representative_text": "HARBORVIEW , Ore.",
+          "representative_text": "HARBORVIEW, Ore.",
           "is_end": true,
           "is_representative": true
         },
@@ -155,7 +155,7 @@
       "coref_chains": [
         {
           "index": 3,
-          "representative_text": "a $ 214 million expansion plan",
+          "representative_text": "a $214 million expansion plan",
           "is_start": true,
           "is_representative": true
         }
@@ -171,7 +171,7 @@
       "coref_chains": [
         {
           "index": 3,
-          "representative_text": "a $ 214 million expansion plan",
+          "representative_text": "a $214 million expansion plan",
           "is_representative": true
         }
       ],
@@ -188,7 +188,7 @@
       "coref_chains": [
         {
           "index": 3,
-          "representative_text": "a $ 214 million expansion plan",
+          "representative_text": "a $214 million expansion plan",
           "is_representative": true
         }
       ]
@@ -204,7 +204,7 @@
       "coref_chains": [
         {
           "index": 3,
-          "representative_text": "a $ 214 million expansion plan",
+          "representative_text": "a $214 million expansion plan",
           "is_representative": true
         }
       ]
@@ -220,7 +220,7 @@
       "coref_chains": [
         {
           "index": 3,
-          "representative_text": "a $ 214 million expansion plan",
+          "representative_text": "a $214 million expansion plan",
           "is_representative": true
         }
       ]
@@ -236,7 +236,7 @@
       "coref_chains": [
         {
           "index": 3,
-          "representative_text": "a $ 214 million expansion plan",
+          "representative_text": "a $214 million expansion plan",
           "is_end": true,
           "is_representative": true
         }
@@ -300,7 +300,7 @@
       "coref_chains": [
         {
           "index": 5,
-          "representative_text": "a two - year dispute with local fishing cooperatives",
+          "representative_text": "a two-year dispute with local fishing cooperatives",
           "is_start": true,
           "is_representative": true
         }
@@ -317,7 +317,7 @@
       "coref_chains": [
         {
           "index": 5,
-          "representative_text": "a two - year dispute with local fishing cooperatives",
+          "representative_text": "a two-year dispute with local fishing cooperatives",
           "is_representative": true
         }
       ],
@@ -333,7 +333,7 @@
       "coref_chains": [
         {
           "index": 5,
-          "representative_text": "a two - year dispute with local fishing cooperatives",
+          "representative_text": "a two-year dispute with local fishing cooperatives",
           "is_representative": true
         }
       ],
@@ -350,7 +350,7 @@
       "coref_chains": [
         {
           "index": 5,
-          "representative_text": "a two - year dispute with local fishing cooperatives",
+          "representative_text": "a two-year dispute with local fishing cooperatives",
           "is_representative": true
         }
       ]
@@ -366,7 +366,7 @@
       "coref_chains": [
         {
           "index": 5,
-          "representative_text": "a two - year dispute with local fishing cooperatives",
+          "representative_text": "a two-year dispute with local fishing cooperatives",
           "is_representative": true
         }
       ]
@@ -381,7 +381,7 @@
       "coref_chains": [
         {
           "index": 5,
-          "representative_text": "a two - year dispute with local fishing cooperatives",
+          "representative_text": "a two-year dispute with local fishing cooperatives",
           "is_representative": true
         }
       ]
@@ -397,7 +397,7 @@
       "coref_chains": [
         {
           "index": 5,
-          "representative_text": "a two - year dispute with local fishing cooperatives",
+          "representative_text": "a two-year dispute with local fishing cooperatives",
           "is_representative": true
         },
         {
@@ -419,7 +419,7 @@
       "coref_chains": [
         {
           "index": 5,
-          "representative_text": "a two - year dispute with local fishing cooperatives",
+          "representative_text": "a two-year dispute with local fishing cooperatives",
           "is_representative": true
         },
         {
@@ -440,7 +440,7 @@
       "coref_chains": [
         {
           "index": 5,
-          "representative_text": "a two - year dispute with local fishing cooperatives",
+          "representative_text": "a two-year dispute with local fishing cooperatives",
           "is_end": true,
           "is_representative": true
         },
@@ -712,7 +712,7 @@
       "coref_chains": [
         {
           "index": 3,
-          "representative_text": "a $ 214 million expansion plan",
+          "representative_text": "a $214 million expansion plan",
           "is_start": true
         }
       ]
@@ -728,7 +728,7 @@
       "coref_chains": [
         {
           "index": 3,
-          "representative_text": "a $ 214 million expansion plan",
+          "representative_text": "a $214 million expansion plan",
           "is_end": true
         }
       ]
@@ -2109,7 +2109,7 @@
       "coref_chains": [
         {
           "index": 28,
-          "representative_text": "The 10 - year Treasury yield",
+          "representative_text": "The 10-year Treasury yield",
           "is_start": true,
           "is_representative": true
         }
@@ -2126,7 +2126,7 @@
       "coref_chains": [
         {
           "index": 28,
-          "representative_text": "The 10 - year Treasury yield",
+          "representative_text": "The 10-year Treasury yield",
           "is_representative": true
         }
       ],
@@ -2142,7 +2142,7 @@
       "coref_chains": [
         {
           "index": 28,
-          "representative_text": "The 10 - year Treasury yield",
+          "representative_text": "The 10-year Treasury yield",
           "is_representative": true
         }
       ],
@@ -2159,7 +2159,7 @@
       "coref_chains": [
         {
           "index": 28,
-          "representative_text": "The 10 - year Treasury yield",
+          "representative_text": "The 10-year Treasury yield",
           "is_representative": true
         }
       ]
@@ -2175,7 +2175,7 @@
       "coref_chains": [
         {
           "index": 28,
-          "representative_text": "The 10 - year Treasury yield",
+          "representative_text": "The 10-year Treasury yield",
           "is_representative": true
         }
       ]
@@ -2191,7 +2191,7 @@
       "coref_chains": [
         {
           "index": 28,
-          "representative_text": "The 10 - year Treasury yield",
+          "representative_text": "The 10-year Treasury yield",
           "is_end": true,
           "is_representative": true
         }
@@ -2377,7 +2377,7 @@
       "coref_chains": [
         {
           "index": 31,
-          "representative_text": "$ 83.12 a barrel",
+          "representative_text": "$83.12 a barrel",
           "is_start": true,
           "is_representative": true
         }
@@ -2395,7 +2395,7 @@
       "coref_chains": [
         {
           "index": 31,
-          "representative_text": "$ 83.12 a barrel",
+          "representative_text": "$83.12 a barrel",
           "is_representative": true
         }
       ]
@@ -2411,7 +2411,7 @@
       "coref_chains": [
         {
           "index": 31,
-          "representative_text": "$ 83.12 a barrel",
+          "representative_text": "$83.12 a barrel",
           "is_representative": true
         },
         {
@@ -2433,7 +2433,7 @@
       "coref_chains": [
         {
           "index": 31,
-          "representative_text": "$ 83.12 a barrel",
+          "representative_text": "$83.12 a barrel",
           "is_end": true,
           "is_representative": true
         },
@@ -2600,7 +2600,7 @@
       "coref_chains": [
         {
           "index": 36,
-          "representative_text": "$ 2,018.30",
+          "representative_text": "$2,018.30",
           "is_start": true,
           "is_representative": true
         }
@@ -2618,7 +2618,7 @@
       "coref_chains": [
         {
           "index": 36,
-          "representative_text": "$ 2,018.30",
+          "representative_text": "$2,018.30",
           "is_end": true,
           "is_representative": true
         }
@@ -2733,7 +2733,7 @@
       "coref_chains": [
         {
           "index": 39,
-          "representative_text": "$ 1.0842",
+          "representative_text": "$1.0842",
           "is_start": true,
           "is_representative": true
         }
@@ -2751,7 +2751,7 @@
       "coref_chains": [
         {
           "index": 39,
-          "representative_text": "$ 1.0842",
+          "representative_text": "$1.0842",
           "is_end": true,
           "is_representative": true
         }
@@ -2839,7 +2839,7 @@
       "coref_chains": [
         {
           "index": 41,
-          "representative_text": "¥ 151 per dollar",
+          "representative_text": "¥151 per dollar",
           "is_start": true,
           "is_representative": true
         }
@@ -2857,7 +2857,7 @@
       "coref_chains": [
         {
           "index": 41,
-          "representative_text": "¥ 151 per dollar",
+          "representative_text": "¥151 per dollar",
           "is_representative": true
         }
       ]
@@ -2872,7 +2872,7 @@
       "coref_chains": [
         {
           "index": 41,
-          "representative_text": "¥ 151 per dollar",
+          "representative_text": "¥151 per dollar",
           "is_representative": true
         }
       ]
@@ -2888,7 +2888,7 @@
       "coref_chains": [
         {
           "index": 41,
-          "representative_text": "¥ 151 per dollar",
+          "representative_text": "¥151 per dollar",
           "is_end": true,
           "is_representative": true
         },
@@ -3151,7 +3151,7 @@
       "coref_chains": [
         {
           "index": 48,
-          "representative_text": "second - quarter earnings of $ 1.42 per share",
+          "representative_text": "second-quarter earnings of $1.42 per share",
           "is_start": true,
           "is_representative": true
         }
@@ -3168,7 +3168,7 @@
       "coref_chains": [
         {
           "index": 48,
-          "representative_text": "second - quarter earnings of $ 1.42 per share",
+          "representative_text": "second-quarter earnings of $1.42 per share",
           "is_representative": true
         }
       ],
@@ -3185,7 +3185,7 @@
       "coref_chains": [
         {
           "index": 48,
-          "representative_text": "second - quarter earnings of $ 1.42 per share",
+          "representative_text": "second-quarter earnings of $1.42 per share",
           "is_representative": true
         }
       ]
@@ -3201,7 +3201,7 @@
       "coref_chains": [
         {
           "index": 48,
-          "representative_text": "second - quarter earnings of $ 1.42 per share",
+          "representative_text": "second-quarter earnings of $1.42 per share",
           "is_representative": true
         }
       ]
@@ -3216,7 +3216,7 @@
       "coref_chains": [
         {
           "index": 48,
-          "representative_text": "second - quarter earnings of $ 1.42 per share",
+          "representative_text": "second-quarter earnings of $1.42 per share",
           "is_representative": true
         }
       ]
@@ -3231,12 +3231,12 @@
       "coref_chains": [
         {
           "index": 48,
-          "representative_text": "second - quarter earnings of $ 1.42 per share",
+          "representative_text": "second-quarter earnings of $1.42 per share",
           "is_representative": true
         },
         {
           "index": 49,
-          "representative_text": "$ 1.42 per share",
+          "representative_text": "$1.42 per share",
           "is_start": true,
           "is_representative": true
         }
@@ -3254,12 +3254,12 @@
       "coref_chains": [
         {
           "index": 48,
-          "representative_text": "second - quarter earnings of $ 1.42 per share",
+          "representative_text": "second-quarter earnings of $1.42 per share",
           "is_representative": true
         },
         {
           "index": 49,
-          "representative_text": "$ 1.42 per share",
+          "representative_text": "$1.42 per share",
           "is_representative": true
         }
       ]
@@ -3274,12 +3274,12 @@
       "coref_chains": [
         {
           "index": 48,
-          "representative_text": "second - quarter earnings of $ 1.42 per share",
+          "representative_text": "second-quarter earnings of $1.42 per share",
           "is_representative": true
         },
         {
           "index": 49,
-          "representative_text": "$ 1.42 per share",
+          "representative_text": "$1.42 per share",
           "is_representative": true
         }
       ]
@@ -3295,13 +3295,13 @@
       "coref_chains": [
         {
           "index": 48,
-          "representative_text": "second - quarter earnings of $ 1.42 per share",
+          "representative_text": "second-quarter earnings of $1.42 per share",
           "is_end": true,
           "is_representative": true
         },
         {
           "index": 49,
-          "representative_text": "$ 1.42 per share",
+          "representative_text": "$1.42 per share",
           "is_end": true,
           "is_representative": true
         }
@@ -3338,7 +3338,7 @@
       "coref_chains": [
         {
           "index": 50,
-          "representative_text": "the consensus estimate of $ 1.35",
+          "representative_text": "the consensus estimate of $1.35",
           "is_start": true,
           "is_representative": true
         }
@@ -3355,7 +3355,7 @@
       "coref_chains": [
         {
           "index": 50,
-          "representative_text": "the consensus estimate of $ 1.35",
+          "representative_text": "the consensus estimate of $1.35",
           "is_representative": true
         }
       ]
@@ -3371,7 +3371,7 @@
       "coref_chains": [
         {
           "index": 50,
-          "representative_text": "the consensus estimate of $ 1.35",
+          "representative_text": "the consensus estimate of $1.35",
           "is_representative": true
         }
       ]
@@ -3386,7 +3386,7 @@
       "coref_chains": [
         {
           "index": 50,
-          "representative_text": "the consensus estimate of $ 1.35",
+          "representative_text": "the consensus estimate of $1.35",
           "is_representative": true
         }
       ]
@@ -3401,12 +3401,12 @@
       "coref_chains": [
         {
           "index": 50,
-          "representative_text": "the consensus estimate of $ 1.35",
+          "representative_text": "the consensus estimate of $1.35",
           "is_representative": true
         },
         {
           "index": 51,
-          "representative_text": "$ 1.35",
+          "representative_text": "$1.35",
           "is_start": true,
           "is_representative": true
         }
@@ -3424,13 +3424,13 @@
       "coref_chains": [
         {
           "index": 50,
-          "representative_text": "the consensus estimate of $ 1.35",
+          "representative_text": "the consensus estimate of $1.35",
           "is_end": true,
           "is_representative": true
         },
         {
           "index": 51,
-          "representative_text": "$ 1.35",
+          "representative_text": "$1.35",
           "is_end": true,
           "is_representative": true
         }
@@ -3545,7 +3545,7 @@
       "coref_chains": [
         {
           "index": 53,
-          "representative_text": "$ 3.8 bn",
+          "representative_text": "$3.8 bn",
           "is_start": true,
           "is_representative": true
         }
@@ -3563,7 +3563,7 @@
       "coref_chains": [
         {
           "index": 53,
-          "representative_text": "$ 3.8 bn",
+          "representative_text": "$3.8 bn",
           "is_representative": true
         }
       ]
@@ -3579,7 +3579,7 @@
       "coref_chains": [
         {
           "index": 53,
-          "representative_text": "$ 3.8 bn",
+          "representative_text": "$3.8 bn",
           "is_end": true,
           "is_representative": true
         }
@@ -3658,7 +3658,7 @@
         },
         {
           "index": 54,
-          "representative_text": "its full - year guidance",
+          "representative_text": "its full-year guidance",
           "is_start": true,
           "is_representative": true
         }
@@ -3675,7 +3675,7 @@
       "coref_chains": [
         {
           "index": 54,
-          "representative_text": "its full - year guidance",
+          "representative_text": "its full-year guidance",
           "is_representative": true
         }
       ],
@@ -3691,7 +3691,7 @@
       "coref_chains": [
         {
           "index": 54,
-          "representative_text": "its full - year guidance",
+          "representative_text": "its full-year guidance",
           "is_representative": true
         }
       ],
@@ -3708,7 +3708,7 @@
       "coref_chains": [
         {
           "index": 54,
-          "representative_text": "its full - year guidance",
+          "representative_text": "its full-year guidance",
           "is_representative": true
         }
       ]
@@ -3724,7 +3724,7 @@
       "coref_chains": [
         {
           "index": 54,
-          "representative_text": "its full - year guidance",
+          "representative_text": "its full-year guidance",
           "is_end": true,
           "is_representative": true
         }
@@ -3760,7 +3760,7 @@
       "coref_chains": [
         {
           "index": 55,
-          "representative_text": "a $ 500 M buyback",
+          "representative_text": "a $500M buyback",
           "is_start": true,
           "is_representative": true
         }
@@ -3776,7 +3776,7 @@
       "coref_chains": [
         {
           "index": 55,
-          "representative_text": "a $ 500 M buyback",
+          "representative_text": "a $500M buyback",
           "is_representative": true
         }
       ],
@@ -3793,7 +3793,7 @@
       "coref_chains": [
         {
           "index": 55,
-          "representative_text": "a $ 500 M buyback",
+          "representative_text": "a $500M buyback",
           "is_representative": true
         }
       ],
@@ -3810,7 +3810,7 @@
       "coref_chains": [
         {
           "index": 55,
-          "representative_text": "a $ 500 M buyback",
+          "representative_text": "a $500M buyback",
           "is_representative": true
         }
       ]
@@ -3826,7 +3826,7 @@
       "coref_chains": [
         {
           "index": 55,
-          "representative_text": "a $ 500 M buyback",
+          "representative_text": "a $500M buyback",
           "is_end": true,
           "is_representative": true
         }
@@ -3963,7 +3963,7 @@
       "coref_chains": [
         {
           "index": 57,
-          "representative_text": "after - hours trading",
+          "representative_text": "after-hours trading",
           "is_start": true,
           "is_representative": true
         }
@@ -3980,7 +3980,7 @@
       "coref_chains": [
         {
           "index": 57,
-          "representative_text": "after - hours trading",
+          "representative_text": "after-hours trading",
           "is_representative": true
         }
       ],
@@ -3997,7 +3997,7 @@
       "coref_chains": [
         {
           "index": 57,
-          "representative_text": "after - hours trading",
+          "representative_text": "after-hours trading",
           "is_representative": true
         }
       ]
@@ -4013,7 +4013,7 @@
       "coref_chains": [
         {
           "index": 57,
-          "representative_text": "after - hours trading",
+          "representative_text": "after-hours trading",
           "is_end": true,
           "is_representative": true
         }
@@ -5108,7 +5108,7 @@
       "coref_chains": [
         {
           "index": 71,
-          "representative_text": "a quarter - point reduction",
+          "representative_text": "a quarter-point reduction",
           "is_start": true,
           "is_representative": true
         }
@@ -5125,7 +5125,7 @@
       "coref_chains": [
         {
           "index": 71,
-          "representative_text": "a quarter - point reduction",
+          "representative_text": "a quarter-point reduction",
           "is_representative": true
         }
       ],
@@ -5141,7 +5141,7 @@
       "coref_chains": [
         {
           "index": 71,
-          "representative_text": "a quarter - point reduction",
+          "representative_text": "a quarter-point reduction",
           "is_representative": true
         }
       ],
@@ -5158,7 +5158,7 @@
       "coref_chains": [
         {
           "index": 71,
-          "representative_text": "a quarter - point reduction",
+          "representative_text": "a quarter-point reduction",
           "is_representative": true
         }
       ]
@@ -5174,7 +5174,7 @@
       "coref_chains": [
         {
           "index": 71,
-          "representative_text": "a quarter - point reduction",
+          "representative_text": "a quarter-point reduction",
           "is_end": true,
           "is_representative": true
         }
@@ -6091,7 +6091,7 @@
       "coref_chains": [
         {
           "index": 84,
-          "representative_text": "$ 18.6 million",
+          "representative_text": "$18.6 million",
           "is_start": true,
           "is_representative": true
         }
@@ -6109,7 +6109,7 @@
       "coref_chains": [
         {
           "index": 84,
-          "representative_text": "$ 18.6 million",
+          "representative_text": "$18.6 million",
           "is_representative": true
         }
       ]
@@ -6125,7 +6125,7 @@
       "coref_chains": [
         {
           "index": 84,
-          "representative_text": "$ 18.6 million",
+          "representative_text": "$18.6 million",
           "is_end": true,
           "is_representative": true
         }
@@ -6408,7 +6408,7 @@
       "coref_chains": [
         {
           "index": 88,
-          "representative_text": "The merger , valued at € 4.2 billion including debt",
+          "representative_text": "The merger, valued at €4.2 billion including debt",
           "is_start": true,
           "is_representative": true
         }
@@ -6425,7 +6425,7 @@
       "coref_chains": [
         {
           "index": 88,
-          "representative_text": "The merger , valued at € 4.2 billion including debt",
+          "representative_text": "The merger, valued at €4.2 billion including debt",
           "is_representative": true
         }
       ],
@@ -6441,7 +6441,7 @@
       "coref_chains": [
         {
           "index": 88,
-          "representative_text": "The merger , valued at € 4.2 billion including debt",
+          "representative_text": "The merger, valued at €4.2 billion including debt",
           "is_representative": true
         }
       ]
@@ -6457,7 +6457,7 @@
       "coref_chains": [
         {
           "index": 88,
-          "representative_text": "The merger , valued at € 4.2 billion including debt",
+          "representative_text": "The merger, valued at €4.2 billion including debt",
           "is_representative": true
         }
       ]
@@ -6472,7 +6472,7 @@
       "coref_chains": [
         {
           "index": 88,
-          "representative_text": "The merger , valued at € 4.2 billion including debt",
+          "representative_text": "The merger, valued at €4.2 billion including debt",
           "is_representative": true
         }
       ]
@@ -6487,12 +6487,12 @@
       "coref_chains": [
         {
           "index": 88,
-          "representative_text": "The merger , valued at € 4.2 billion including debt",
+          "representative_text": "The merger, valued at €4.2 billion including debt",
           "is_representative": true
         },
         {
           "index": 89,
-          "representative_text": "€ 4.2 billion",
+          "representative_text": "€4.2 billion",
           "is_start": true,
           "is_representative": true
         }
@@ -6510,12 +6510,12 @@
       "coref_chains": [
         {
           "index": 88,
-          "representative_text": "The merger , valued at € 4.2 billion including debt",
+          "representative_text": "The merger, valued at €4.2 billion including debt",
           "is_representative": true
         },
         {
           "index": 89,
-          "representative_text": "€ 4.2 billion",
+          "representative_text": "€4.2 billion",
           "is_representative": true
         }
       ]
@@ -6531,12 +6531,12 @@
       "coref_chains": [
         {
           "index": 88,
-          "representative_text": "The merger , valued at € 4.2 billion including debt",
+          "representative_text": "The merger, valued at €4.2 billion including debt",
           "is_representative": true
         },
         {
           "index": 89,
-          "representative_text": "€ 4.2 billion",
+          "representative_text": "€4.2 billion",
           "is_end": true,
           "is_representative": true
         }
@@ -6553,7 +6553,7 @@
       "coref_chains": [
         {
           "index": 88,
-          "representative_text": "The merger , valued at € 4.2 billion including debt",
+          "representative_text": "The merger, valued at €4.2 billion including debt",
           "is_representative": true
         }
       ]
@@ -6569,7 +6569,7 @@
       "coref_chains": [
         {
           "index": 88,
-          "representative_text": "The merger , valued at € 4.2 billion including debt",
+          "representative_text": "The merger, valued at €4.2 billion including debt",
           "is_end": true,
           "is_representative": true
         },
@@ -6623,7 +6623,7 @@
       "coref_chains": [
         {
           "index": 91,
-          "representative_text": "the region's third - largest grocer",
+          "representative_text": "the region's third-largest grocer",
           "is_start": true,
           "is_representative": true
         }
@@ -6649,7 +6649,7 @@
       "coref_chains": [
         {
           "index": 91,
-          "representative_text": "the region's third - largest grocer",
+          "representative_text": "the region's third-largest grocer",
           "is_representative": true
         }
       ]
@@ -6664,7 +6664,7 @@
       "coref_chains": [
         {
           "index": 91,
-          "representative_text": "the region's third - largest grocer",
+          "representative_text": "the region's third-largest grocer",
           "is_representative": true
         }
       ]
@@ -6680,7 +6680,7 @@
       "coref_chains": [
         {
           "index": 91,
-          "representative_text": "the region's third - largest grocer",
+          "representative_text": "the region's third-largest grocer",
           "is_representative": true
         }
       ],
@@ -6696,7 +6696,7 @@
       "coref_chains": [
         {
           "index": 91,
-          "representative_text": "the region's third - largest grocer",
+          "representative_text": "the region's third-largest grocer",
           "is_representative": true
         }
       ],
@@ -6713,7 +6713,7 @@
       "coref_chains": [
         {
           "index": 91,
-          "representative_text": "the region's third - largest grocer",
+          "representative_text": "the region's third-largest grocer",
           "is_representative": true
         }
       ]
@@ -6729,7 +6729,7 @@
       "coref_chains": [
         {
           "index": 91,
-          "representative_text": "the region's third - largest grocer",
+          "representative_text": "the region's third-largest grocer",
           "is_end": true,
           "is_representative": true
         }
@@ -6824,7 +6824,7 @@
       "coref_chains": [
         {
           "index": 94,
-          "representative_text": "an in - depth probe",
+          "representative_text": "an in-depth probe",
           "is_start": true,
           "is_representative": true
         }
@@ -6840,7 +6840,7 @@
       "coref_chains": [
         {
           "index": 94,
-          "representative_text": "an in - depth probe",
+          "representative_text": "an in-depth probe",
           "is_representative": true
         }
       ],
@@ -6856,7 +6856,7 @@
       "coref_chains": [
         {
           "index": 94,
-          "representative_text": "an in - depth probe",
+          "representative_text": "an in-depth probe",
           "is_representative": true
         }
       ],
@@ -6873,7 +6873,7 @@
       "coref_chains": [
         {
           "index": 94,
-          "representative_text": "an in - depth probe",
+          "representative_text": "an in-depth probe",
           "is_representative": true
         }
       ]
@@ -6889,7 +6889,7 @@
       "coref_chains": [
         {
           "index": 94,
-          "representative_text": "an in - depth probe",
+          "representative_text": "an in-depth probe",
           "is_end": true,
           "is_representative": true
         }
@@ -9448,7 +9448,7 @@
       "coref_chains": [
         {
           "index": 128,
-          "representative_text": "Ferrisburg Savings , which had fallen 30 % earlier in the month",
+          "representative_text": "Ferrisburg Savings, which had fallen 30% earlier in the month",
           "is_start": true,
           "is_representative": true
         }
@@ -9465,7 +9465,7 @@
       "coref_chains": [
         {
           "index": 128,
-          "representative_text": "Ferrisburg Savings , which had fallen 30 % earlier in the month",
+          "representative_text": "Ferrisburg Savings, which had fallen 30% earlier in the month",
           "is_representative": true
         }
       ],
@@ -9481,7 +9481,7 @@
       "coref_chains": [
         {
           "index": 128,
-          "representative_text": "Ferrisburg Savings , which had fallen 30 % earlier in the month",
+          "representative_text": "Ferrisburg Savings, which had fallen 30% earlier in the month",
           "is_representative": true
         }
       ]
@@ -9497,7 +9497,7 @@
       "coref_chains": [
         {
           "index": 128,
-          "representative_text": "Ferrisburg Savings , which had fallen 30 % earlier in the month",
+          "representative_text": "Ferrisburg Savings, which had fallen 30% earlier in the month",
           "is_representative": true
         }
       ]
@@ -9513,7 +9513,7 @@
       "coref_chains": [
         {
           "index": 128,
-          "representative_text": "Ferrisburg Savings , which had fallen 30 % earlier in the month",
+          "representative_text": "Ferrisburg Savings, which had fallen 30% earlier in the month",
           "is_representative": true
         }
       ]
@@ -9529,7 +9529,7 @@
       "coref_chains": [
         {
           "index": 128,
-          "representative_text": "Ferrisburg Savings , which had fallen 30 % earlier in the month",
+          "representative_text": "Ferrisburg Savings, which had fallen 30% earlier in the month",
           "is_representative": true
         }
       ]
@@ -9545,7 +9545,7 @@
       "coref_chains": [
         {
           "index": 128,
-          "representative_text": "Ferrisburg Savings , which had fallen 30 % earlier in the month",
+          "representative_text": "Ferrisburg Savings, which had fallen 30% earlier in the month",
           "is_representative": true
         }
       ],
@@ -9562,7 +9562,7 @@
       "coref_chains": [
         {
           "index": 128,
-          "representative_text": "Ferrisburg Savings , which had fallen 30 % earlier in the month",
+          "representative_text": "Ferrisburg Savings, which had fallen 30% earlier in the month",
           "is_representative": true
         }
       ]
@@ -9578,7 +9578,7 @@
       "coref_chains": [
         {
           "index": 128,
-          "representative_text": "Ferrisburg Savings , which had fallen 30 % earlier in the month",
+          "representative_text": "Ferrisburg Savings, which had fallen 30% earlier in the month",
           "is_representative": true
         }
       ]
@@ -9593,7 +9593,7 @@
       "coref_chains": [
         {
           "index": 128,
-          "representative_text": "Ferrisburg Savings , which had fallen 30 % earlier in the month",
+          "representative_text": "Ferrisburg Savings, which had fallen 30% earlier in the month",
           "is_representative": true
         }
       ]
@@ -9609,7 +9609,7 @@
       "coref_chains": [
         {
           "index": 128,
-          "representative_text": "Ferrisburg Savings , which had fallen 30 % earlier in the month",
+          "representative_text": "Ferrisburg Savings, which had fallen 30% earlier in the month",
           "is_representative": true
         },
         {
@@ -9631,7 +9631,7 @@
       "coref_chains": [
         {
           "index": 128,
-          "representative_text": "Ferrisburg Savings , which had fallen 30 % earlier in the month",
+          "representative_text": "Ferrisburg Savings, which had fallen 30% earlier in the month",
           "is_end": true,
           "is_representative": true
         },
@@ -9974,7 +9974,7 @@
       "coref_chains": [
         {
           "index": 135,
-          "representative_text": "Thirty - year fixed rates",
+          "representative_text": "Thirty-year fixed rates",
           "is_start": true,
           "is_representative": true
         }
@@ -9991,7 +9991,7 @@
       "coref_chains": [
         {
           "index": 135,
-          "representative_text": "Thirty - year fixed rates",
+          "representative_text": "Thirty-year fixed rates",
           "is_representative": true
         }
       ],
@@ -10008,7 +10008,7 @@
       "coref_chains": [
         {
           "index": 135,
-          "representative_text": "Thirty - year fixed rates",
+          "representative_text": "Thirty-year fixed rates",
           "is_representative": true
         }
       ]
@@ -10024,7 +10024,7 @@
       "coref_chains": [
         {
           "index": 135,
-          "representative_text": "Thirty - year fixed rates",
+          "representative_text": "Thirty-year fixed rates",
           "is_representative": true
         }
       ]
@@ -10040,7 +10040,7 @@
       "coref_chains": [
         {
           "index": 135,
-          "representative_text": "Thirty - year fixed rates",
+          "representative_text": "Thirty-year fixed rates",
           "is_end": true,
           "is_representative": true
         }
@@ -10408,7 +10408,7 @@
       "coref_chains": [
         {
           "index": 140,
-          "representative_text": "a 0.1 % gain",
+          "representative_text": "a 0.1% gain",
           "is_start": true,
           "is_representative": true
         }
@@ -10425,7 +10425,7 @@
       "coref_chains": [
         {
           "index": 140,
-          "representative_text": "a 0.1 % gain",
+          "representative_text": "a 0.1% gain",
           "is_representative": true
         }
       ],
@@ -10442,7 +10442,7 @@
       "coref_chains": [
         {
           "index": 140,
-          "representative_text": "a 0.1 % gain",
+          "representative_text": "a 0.1% gain",
           "is_representative": true
         }
       ]
@@ -10458,7 +10458,7 @@
       "coref_chains": [
         {
           "index": 140,
-          "representative_text": "a 0.1 % gain",
+          "representative_text": "a 0.1% gain",
           "is_end": true,
           "is_representative": true
         }
@@ -11145,7 +11145,7 @@
       "coref_chains": [
         {
           "index": 146,
-          "representative_text": "$ 412.88",
+          "representative_text": "$412.88",
           "is_start": true,
           "is_representative": true
         }
@@ -11163,7 +11163,7 @@
       "coref_chains": [
         {
           "index": 146,
-          "representative_text": "$ 412.88",
+          "representative_text": "$412.88",
           "is_end": true,
           "is_representative": true
         }
@@ -12000,7 +12000,7 @@
       "coref_chains": [
         {
           "index": 155,
-          "representative_text": "The defendant , who has pleaded not guilty to all 14 counts",
+          "representative_text": "The defendant, who has pleaded not guilty to all 14 counts",
           "is_start": true,
           "is_representative": true
         }
@@ -12017,7 +12017,7 @@
       "coref_chains": [
         {
           "index": 155,
-          "representative_text": "The defendant , who has pleaded not guilty to all 14 counts",
+          "representative_text": "The defendant, who has pleaded not guilty to all 14 counts",
           "is_representative": true
         }
       ],
@@ -12033,7 +12033,7 @@
       "coref_chains": [
         {
           "index": 155,
-          "representative_text": "The defendant , who has pleaded not guilty to all 14 counts",
+          "representative_text": "The defendant, who has pleaded not guilty to all 14 counts",
           "is_representative": true
         }
       ]
@@ -12049,12 +12049,12 @@
       "coref_chains": [
         {
           "index": 155,
-          "representative_text": "The defendant , who has pleaded not guilty to all 14 counts",
+          "representative_text": "The defendant, who has pleaded not guilty to all 14 counts",
           "is_representative": true
         },
         {
           "index": 155,
-          "representative_text": "The defendant , who has pleaded not guilty to all 14 counts",
+          "representative_text": "The defendant, who has pleaded not guilty to all 14 counts",
           "is_start": true,
           "is_end": true
         }
@@ -12071,7 +12071,7 @@
       "coref_chains": [
         {
           "index": 155,
-          "representative_text": "The defendant , who has pleaded not guilty to all 14 counts",
+          "representative_text": "The defendant, who has pleaded not guilty to all 14 counts",
           "is_representative": true
         }
       ]
@@ -12087,7 +12087,7 @@
       "coref_chains": [
         {
           "index": 155,
-          "representative_text": "The defendant , who has pleaded not guilty to all 14 counts",
+          "representative_text": "The defendant, who has pleaded not guilty to all 14 counts",
           "is_representative": true
         }
       ]
@@ -12103,7 +12103,7 @@
       "coref_chains": [
         {
           "index": 155,
-          "representative_text": "The defendant , who has pleaded not guilty to all 14 counts",
+          "representative_text": "The defendant, who has pleaded not guilty to all 14 counts",
           "is_representative": true
         }
       ]
@@ -12119,7 +12119,7 @@
       "coref_chains": [
         {
           "index": 155,
-          "representative_text": "The defendant , who has pleaded not guilty to all 14 counts",
+          "representative_text": "The defendant, who has pleaded not guilty to all 14 counts",
           "is_representative": true
         }
       ]
@@ -12134,7 +12134,7 @@
       "coref_chains": [
         {
           "index": 155,
-          "representative_text": "The defendant , who has pleaded not guilty to all 14 counts",
+          "representative_text": "The defendant, who has pleaded not guilty to all 14 counts",
           "is_representative": true
         }
       ]
@@ -12150,7 +12150,7 @@
       "coref_chains": [
         {
           "index": 155,
-          "representative_text": "The defendant , who has pleaded not guilty to all 14 counts",
+          "representative_text": "The defendant, who has pleaded not guilty to all 14 counts",
           "is_representative": true
         }
       ]
@@ -12166,7 +12166,7 @@
       "coref_chains": [
         {
           "index": 155,
-          "representative_text": "The defendant , who has pleaded not guilty to all 14 counts",
+          "representative_text": "The defendant, who has pleaded not guilty to all 14 counts",
           "is_representative": true
         }
       ]
@@ -12182,7 +12182,7 @@
       "coref_chains": [
         {
           "index": 155,
-          "representative_text": "The defendant , who has pleaded not guilty to all 14 counts",
+          "representative_text": "The defendant, who has pleaded not guilty to all 14 counts",
           "is_end": true,
           "is_representative": true
         }
@@ -12508,7 +12508,7 @@
       "coref_chains": [
         {
           "index": 160,
-          "representative_text": "$ 35",
+          "representative_text": "$35",
           "is_start": true,
           "is_representative": true
         }
@@ -12526,7 +12526,7 @@
       "coref_chains": [
         {
           "index": 160,
-          "representative_text": "$ 35",
+          "representative_text": "$35",
           "is_end": true,
           "is_representative": true
         }
@@ -12551,7 +12551,7 @@
       "coref_chains": [
         {
           "index": 161,
-          "representative_text": "$ 250",
+          "representative_text": "$250",
           "is_start": true,
           "is_representative": true
         }
@@ -12569,7 +12569,7 @@
       "coref_chains": [
         {
           "index": 161,
-          "representative_text": "$ 250",
+          "representative_text": "$250",
           "is_end": true,
           "is_representative": true
         }

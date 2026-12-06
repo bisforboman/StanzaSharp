@@ -4747,7 +4747,7 @@
       "coref_chains": [
         {
           "index": 32,
-          "representative_text": "a borrowed pen left out in the rain beside the gate",
+          "representative_text": "a borrowed pen\nleft out in the rain\nbeside the gate",
           "is_start": true,
           "is_representative": true
         }
@@ -4764,7 +4764,7 @@
       "coref_chains": [
         {
           "index": 32,
-          "representative_text": "a borrowed pen left out in the rain beside the gate",
+          "representative_text": "a borrowed pen\nleft out in the rain\nbeside the gate",
           "is_representative": true
         }
       ]
@@ -4780,7 +4780,7 @@
       "coref_chains": [
         {
           "index": 32,
-          "representative_text": "a borrowed pen left out in the rain beside the gate",
+          "representative_text": "a borrowed pen\nleft out in the rain\nbeside the gate",
           "is_representative": true
         }
       ],
@@ -4797,7 +4797,7 @@
       "coref_chains": [
         {
           "index": 32,
-          "representative_text": "a borrowed pen left out in the rain beside the gate",
+          "representative_text": "a borrowed pen\nleft out in the rain\nbeside the gate",
           "is_representative": true
         }
       ]
@@ -4812,7 +4812,7 @@
       "coref_chains": [
         {
           "index": 32,
-          "representative_text": "a borrowed pen left out in the rain beside the gate",
+          "representative_text": "a borrowed pen\nleft out in the rain\nbeside the gate",
           "is_representative": true
         }
       ]
@@ -4827,7 +4827,7 @@
       "coref_chains": [
         {
           "index": 32,
-          "representative_text": "a borrowed pen left out in the rain beside the gate",
+          "representative_text": "a borrowed pen\nleft out in the rain\nbeside the gate",
           "is_representative": true
         }
       ]
@@ -4843,7 +4843,7 @@
       "coref_chains": [
         {
           "index": 32,
-          "representative_text": "a borrowed pen left out in the rain beside the gate",
+          "representative_text": "a borrowed pen\nleft out in the rain\nbeside the gate",
           "is_representative": true
         },
         {
@@ -4865,7 +4865,7 @@
       "coref_chains": [
         {
           "index": 32,
-          "representative_text": "a borrowed pen left out in the rain beside the gate",
+          "representative_text": "a borrowed pen\nleft out in the rain\nbeside the gate",
           "is_representative": true
         },
         {
@@ -4887,7 +4887,7 @@
       "coref_chains": [
         {
           "index": 32,
-          "representative_text": "a borrowed pen left out in the rain beside the gate",
+          "representative_text": "a borrowed pen\nleft out in the rain\nbeside the gate",
           "is_representative": true
         }
       ]
@@ -4903,7 +4903,7 @@
       "coref_chains": [
         {
           "index": 32,
-          "representative_text": "a borrowed pen left out in the rain beside the gate",
+          "representative_text": "a borrowed pen\nleft out in the rain\nbeside the gate",
           "is_representative": true
         },
         {
@@ -4925,7 +4925,7 @@
       "coref_chains": [
         {
           "index": 32,
-          "representative_text": "a borrowed pen left out in the rain beside the gate",
+          "representative_text": "a borrowed pen\nleft out in the rain\nbeside the gate",
           "is_end": true,
           "is_representative": true
         },
