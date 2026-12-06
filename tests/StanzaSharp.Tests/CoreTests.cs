@@ -89,7 +89,7 @@ public class CoreTests
     public void SafeTensors_ReadsGoldenIntermediates()
     {
         var file = SafeTensorFile.Load(Path.Combine(Repo.Golden, "intermediates.safetensors"));
-        Assert.Equal("1.15.0", file.Metadata["stanza"]);
+        Assert.Equal(ModelDownloader.StanzaVersion, file.Metadata["stanza"]);
         Assert.Equal([7L, 1024L], file["s0.charlm_forward"].Shape);
 
         var data = file.Read<float>("s0.charlm_forward");

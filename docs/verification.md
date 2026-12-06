@@ -1,13 +1,13 @@
 # Verification
 
-StanzaSharp claims that it gives the same output as Python Stanza 1.15.0 with the same English and German models. This page
+StanzaSharp claims that it gives the same output as Python Stanza 1.15.1 with the same English and German models. This page
 shows how that is checked, on which platforms, and how you can check it on your own text.
 
 ## Same output as Python Stanza
 
-The reference output in [`tests/golden/`](../tests/golden) was made by Python Stanza 1.15.0 (torch 2.14.1, CPU;
+The reference output in [`tests/golden/`](../tests/golden) was made by Python Stanza 1.15.1 (torch 2.14.1, CPU;
 versions pinned in `tools/requirements.txt`) with `tools/make_golden.py`, from the same model files that
-`stanzasharp download` fetches. The downloader checks each file against its SHA-256 at the pinned commit (and the tests check the downloaded files against the MD5s in Stanza 1.15.0's `resources.json`).
+`stanzasharp download` fetches. The downloader checks each file against its SHA-256 at the pinned commit (and the tests check the downloaded files against the MD5s in Stanza's `resources.json`, version 1.15.0, which Stanza 1.15.1 still reads). Every golden set was regenerated with Stanza 1.15.1 on 2026-12-06 (#279; before, 1.15.0).
 
 The tests compare StanzaSharp's output with it **byte for byte**, with no tolerance:
 
@@ -274,12 +274,12 @@ above. Releases are built from a commit that passed all of it.
 
 ## Check it yourself
 
-`stanzasharp compare` runs Python Stanza 1.15.0 and StanzaSharp on your own text with the same model files and says
+`stanzasharp compare` runs Python Stanza 1.15.1 and StanzaSharp on your own text with the same model files and says
 whether the CoNLL-U is identical, or shows the first difference:
 
 ```
 dotnet tool install -g StanzaSharp.Tool
-pip install stanza==1.15.0
+pip install stanza==1.15.1
 stanzasharp download models/stanza/en
 stanzasharp compare my-text.txt          # --package default_fast, --processors LIST
 stanzasharp download --lang de           # German, into models/stanza/de
