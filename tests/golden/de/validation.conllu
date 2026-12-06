@@ -22,7 +22,7 @@
 # constituency = (ROOT (VROOT (S (ADV Bitte) (VERB beachten) (PRON Sie) (NP (DET die) (ADJ geänderte) (NOUN Wagenreihung))) (PUNCT .)))
 # sentiment = 2
 1	Bitte	bitten	ADV	ADV	_	2	advmod	_	start_char=62|end_char=67|ner=O
-2	beachten	beachen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	0	root	_	start_char=68|end_char=76|ner=O
+2	beachten	beachten	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	0	root	_	start_char=68|end_char=76|ner=O
 3	Sie	sie	PRON	PPER	Case=Nom|Number=Plur|Person=2|Polite=Form|PronType=Prs	2	nsubj	_	start_char=77|end_char=80|ner=O
 4	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	6	det	_	start_char=81|end_char=84|ner=O
 5	geänderte	geändert	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	6	amod	_	start_char=85|end_char=94|ner=O

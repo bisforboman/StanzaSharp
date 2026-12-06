@@ -11,9 +11,9 @@
   "word": "ging",
   "upos": "NOUN",
   "lemma": "gehen",
-  "seq2seq": "gehen",
-  "edit": 0,
-  "model": "gehen"
+  "seq2seq": "ging",
+  "edit": 1,
+  "model": "ging"
  },
  {
   "word": "war",
@@ -58,10 +58,10 @@
  {
   "word": "STRASSEN",
   "upos": "NOUN",
-  "lemma": "STRAs",
-  "seq2seq": "STRAs",
+  "lemma": "STRASSEE",
+  "seq2seq": "STRASSEE",
   "edit": 0,
-  "model": "STRAs"
+  "model": "STRASSEE"
  },
  {
   "word": "Fußballweltmeisterschaften",
@@ -90,7 +90,7 @@
  {
   "word": "zerfledderten",
   "upos": "ADJ",
-  "lemma": "zerfleddern",
+  "lemma": "zerfleddert",
   "seq2seq": "zerfleddert",
   "edit": 0,
   "model": "zerfleddert"
@@ -114,10 +114,10 @@
  {
   "word": "naïven",
   "upos": "ADJ",
-  "lemma": "naïven",
-  "seq2seq": "naïven",
+  "lemma": "naïv",
+  "seq2seq": "naïv",
   "edit": 0,
-  "model": "naïven"
+  "model": "naïv"
  },
  {
   "word": "東京",
@@ -155,8 +155,8 @@
   "word": "Rindfleischetikettierungsüberwachungsaufgabenübertragungsgesetzes",
   "upos": "NOUN",
   "lemma": "Rindfleischetikettierungsüberwachungsaufgabenübertragungsgesetz",
-  "seq2seq": "Rindfleischetikettierungsüberwachungsaufgabenübert",
-  "edit": 0,
+  "seq2seq": "Rindfleischetikükenübenübenübenübenübenübenübenübe",
+  "edit": 1,
   "model": "Rindfleischetikettierungsüberwachungsaufgabenübertragungsgesetzes"
  },
  {
@@ -164,14 +164,14 @@
   "upos": "PUNCT",
   "lemma": "_",
   "seq2seq": "_",
-  "edit": 1,
+  "edit": 0,
   "model": "_"
  },
  {
   "word": "<UNK>",
   "upos": "X",
   "lemma": "<UNK>",
-  "seq2seq": "<UNK>",
+  "seq2seq": "<an",
   "edit": 1,
   "model": "<UNK>"
  },
@@ -188,7 +188,7 @@
   "upos": "NOUN",
   "lemma": "ÄRZTE",
   "seq2seq": "ÄRZTE",
-  "edit": 1,
+  "edit": 0,
   "model": "ÄRZTE"
  },
  {
@@ -202,17 +202,17 @@
  {
   "word": "Bäume",
   "upos": "NOUN",
-  "lemma": "Bäum",
+  "lemma": "Bäume",
   "seq2seq": "Bäum",
-  "edit": 0,
-  "model": "Bäum"
+  "edit": 1,
+  "model": "Bäume"
  },
  {
   "word": "GROẞE",
   "upos": "ADJ",
-  "lemma": "GROẞE",
-  "seq2seq": "GROẞE",
-  "edit": 1,
-  "model": "GROẞE"
+  "lemma": "GROẞ",
+  "seq2seq": "GROẞ",
+  "edit": 0,
+  "model": "GROẞ"
  }
 ]

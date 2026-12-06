@@ -7,7 +7,7 @@ shows how that is checked, on which platforms, and how you can check it on your 
 
 The reference output in [`tests/golden/`](../tests/golden) was made by Python Stanza 1.15.1 (torch 2.14.1, CPU;
 versions pinned in `tools/requirements.txt`) with `tools/make_golden.py`, from the same model files that
-`stanzasharp download` fetches. The downloader checks each file against its SHA-256 at the pinned commit (and the tests check the downloaded files against the MD5s in Stanza's `resources.json`, version 1.15.0, which Stanza 1.15.1 still reads). Every golden set was regenerated with Stanza 1.15.1 on 2026-12-06 (#279; before, 1.15.0).
+`stanzasharp download` fetches. The downloader checks each file against its SHA-256 at the pinned commit (and the tests check the downloaded files against the MD5s in Stanza's `resources.json`, version 1.15.0, which Stanza 1.15.1 still reads). Every golden set was regenerated with Stanza 1.15.1 on 2026-12-06 (#279; before, 1.15.0). The en and de sets again the same day, for the re-uploaded en pos/lemma and de lemma models (en `03960e98`, de `e7acb8e5`).
 
 The tests compare StanzaSharp's output with it **byte for byte**, with no tolerance:
 

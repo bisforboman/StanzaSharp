@@ -194,7 +194,7 @@
 # text = “You know what my grandfather used to say?
 # sent_id = 13
 1	“	"	PUNCT	``	_	3	punct	_	SpaceAfter=No|start_char=502|end_char=503|ner=O
-2	You	you	PRON	PRP	Case=Nom|Number=Sing|Person=2|PronType=Prs	3	nsubj	_	start_char=503|end_char=506|ner=O
+2	You	you	PRON	PRP	Case=Nom|Person=2|PronType=Prs	3	nsubj	_	start_char=503|end_char=506|ner=O
 3	know	know	VERB	VBP	Mood=Ind|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin	0	root	_	start_char=507|end_char=511|ner=O
 4	what	what	PRON	WP	PronType=Rel	9	obj	_	start_char=512|end_char=516|ner=O
 5	my	my	PRON	PRP$	Case=Gen|Number=Sing|Person=1|Poss=Yes|PronType=Prs	6	nmod:poss	_	start_char=517|end_char=519|ner=O
@@ -265,7 +265,7 @@
 # text = —Out.
 # sent_id = 19
 1	—	—	PUNCT	:	_	2	punct	_	SpaceAfter=No|start_char=677|end_char=678|ner=O
-2	Out	out	ADV	RB	_	0	root	_	SpaceAfter=No|start_char=678|end_char=681|ner=O
+2	Out	out	ADP	RP	_	0	root	_	SpaceAfter=No|start_char=678|end_char=681|ner=O
 3	.	.	PUNCT	.	_	2	punct	_	SpacesAfter=\n|start_char=681|end_char=682|ner=O
 
 # text = —Out where?
@@ -312,7 +312,7 @@
 5	NO	no	DET	DT	PronType=Neg	6	det	_	start_char=759|end_char=761|ner=O
 6	ENTRY	entry	NOUN	NN	Number=Sing	3	obj	_	start_char=762|end_char=767|ner=O
 7	—	—	PUNCT	:	_	9	punct	_	start_char=768|end_char=769|ner=O
-8	AUTHORIZED	author	VERB	VBN	Tense=Past|VerbForm=Part|Voice=Pass	9	amod	_	start_char=770|end_char=780|ner=O
+8	AUTHORIZED	authorize	VERB	VBN	Tense=Past|VerbForm=Part|Voice=Pass	9	amod	_	start_char=770|end_char=780|ner=O
 9	PERSONNEL	personnel	NOUN	NNS	Number=Plur	6	appos	_	start_char=781|end_char=790|ner=O
 10	ONLY	only	ADV	RB	_	9	advmod	_	SpaceAfter=No|start_char=791|end_char=795|ner=O
 11	.	.	PUNCT	.	_	6	punct	_	SpaceAfter=No|start_char=795|end_char=796|ner=O
@@ -422,7 +422,7 @@
 7	rain	rain	NOUN	NN	Number=Sing	3	obl	_	SpaceAfter=No|start_char=1089|end_char=1093|ner=O
 8	,	,	PUNCT	,	_	12	punct	_	SpacesAfter=\n|start_char=1093|end_char=1094|ner=O
 9	and	and	CCONJ	CC	_	12	cc	_	start_char=1095|end_char=1098|ner=O
-10	every	every	DET	DT	PronType=Tot	11	det	_	start_char=1099|end_char=1104|ner=O
+10	every	every	DET	DT	PronType=Ind	11	det	_	start_char=1099|end_char=1104|ner=O
 11	road	road	NOUN	NN	Number=Sing	12	nsubj	_	start_char=1105|end_char=1109|ner=O
 12	leads	lead	VERB	VBZ	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	3	conj	_	start_char=1110|end_char=1115|ner=O
 13	home	home	ADV	RB	_	12	advmod	_	start_char=1116|end_char=1120|ner=O
@@ -488,7 +488,7 @@
 14	counted	count	VERB	VBD	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	12	conj	_	start_char=1339|end_char=1346|ner=O
 15	stones	stone	NOUN	NNS	Number=Plur	14	obj	_	SpacesAfter=\n|start_char=1347|end_char=1353|ner=O
 16	and	and	CCONJ	CC	_	17	cc	_	start_char=1354|end_char=1357|ner=O
-17	counted	count	VERB	VBD	Mood=Ind|Person=3|Tense=Past|VerbForm=Fin|Voice=Pass	12	conj	_	start_char=1358|end_char=1365|ner=O
+17	counted	count	VERB	VBD	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	12	conj	_	start_char=1358|end_char=1365|ner=O
 18	bones	bone	NOUN	NNS	Number=Plur	17	obj	_	SpacesAfter=\n|start_char=1366|end_char=1371|ner=O
 19	of	of	ADP	IN	_	20	case	_	start_char=1372|end_char=1374|ner=O
 20	summers	summer	NOUN	NNS	Number=Plur	18	nmod	_	start_char=1375|end_char=1382|ner=O
@@ -563,7 +563,7 @@
 8	open	open	ADJ	JJ	Degree=Pos	7	xcomp	_	SpaceAfter=No|start_char=1622|end_char=1626|ner=O
 9	…	…	PUNCT	:	_	12	punct	_	start_char=1626|end_char=1627|ner=O
 10	and	and	CCONJ	CC	_	12	cc	_	start_char=1628|end_char=1631|ner=O
-11	in	in	ADP	IN	_	12	advmod	_	start_char=1632|end_char=1634|ner=O
+11	in	in	ADV	RB	_	12	advmod	_	start_char=1632|end_char=1634|ner=O
 12	walked	walk	VERB	VBD	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	7	conj	_	start_char=1635|end_char=1641|ner=O
 13	the	the	DET	DT	Definite=Def|PronType=Art	14	det	_	start_char=1642|end_char=1645|ner=O
 14	cat	cat	NOUN	NN	Number=Sing	12	obj	_	SpaceAfter=No|start_char=1646|end_char=1649|ner=O
@@ -598,7 +598,7 @@
 # text = “Who else would it be?” “Sorry.
 # sent_id = 42
 1	“	"	PUNCT	``	_	6	punct	_	SpaceAfter=No|start_char=1715|end_char=1716|ner=O
-2	Who	who	PRON	WP	Case=Nom|PronType=Int	6	obj	_	start_char=1716|end_char=1719|ner=O
+2	Who	who	PRON	WP	PronType=Int	6	obj	_	start_char=1716|end_char=1719|ner=O
 3	else	else	ADV	RB	_	2	advmod	_	start_char=1720|end_char=1724|ner=O
 4	would	would	AUX	MD	VerbForm=Fin	6	aux	_	start_char=1725|end_char=1730|ner=O
 5	it	it	PRON	PRP	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	2	nsubj	_	start_char=1731|end_char=1733|ner=O

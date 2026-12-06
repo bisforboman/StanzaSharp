@@ -194,7 +194,7 @@
 # text = “You know what my grandfather used to say?
 # sent_id = 13
 1	“	"	PUNCT	``	_	0	_	_	SpaceAfter=No|start_char=502|end_char=503
-2	You	you	PRON	PRP	Case=Nom|Number=Sing|Person=2|PronType=Prs	1	_	_	start_char=503|end_char=506
+2	You	you	PRON	PRP	Case=Nom|Person=2|PronType=Prs	1	_	_	start_char=503|end_char=506
 3	know	know	VERB	VBP	Mood=Ind|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin	2	_	_	start_char=507|end_char=511
 4	what	what	PRON	WP	PronType=Rel	3	_	_	start_char=512|end_char=516
 5	my	my	PRON	PRP$	Case=Gen|Number=Sing|Person=1|Poss=Yes|PronType=Prs	4	_	_	start_char=517|end_char=519
@@ -265,7 +265,7 @@
 # text = —Out.
 # sent_id = 19
 1	—	—	PUNCT	:	_	0	_	_	SpaceAfter=No|start_char=677|end_char=678
-2	Out	out	ADV	RB	_	1	_	_	SpaceAfter=No|start_char=678|end_char=681
+2	Out	out	ADP	RP	_	1	_	_	SpaceAfter=No|start_char=678|end_char=681
 3	.	.	PUNCT	.	_	2	_	_	SpacesAfter=\n|start_char=681|end_char=682
 
 # text = —Out where?
@@ -312,7 +312,7 @@
 5	NO	no	DET	DT	PronType=Neg	4	_	_	start_char=759|end_char=761
 6	ENTRY	entry	NOUN	NN	Number=Sing	5	_	_	start_char=762|end_char=767
 7	—	—	PUNCT	:	_	6	_	_	start_char=768|end_char=769
-8	AUTHORIZED	author	VERB	VBN	Tense=Past|VerbForm=Part|Voice=Pass	7	_	_	start_char=770|end_char=780
+8	AUTHORIZED	authorize	VERB	VBN	Tense=Past|VerbForm=Part|Voice=Pass	7	_	_	start_char=770|end_char=780
 9	PERSONNEL	personnel	NOUN	NNS	Number=Plur	8	_	_	start_char=781|end_char=790
 10	ONLY	only	ADV	RB	_	9	_	_	SpaceAfter=No|start_char=791|end_char=795
 11	.	.	PUNCT	.	_	10	_	_	SpaceAfter=No|start_char=795|end_char=796
@@ -422,7 +422,7 @@
 7	rain	rain	NOUN	NN	Number=Sing	6	_	_	SpaceAfter=No|start_char=1089|end_char=1093
 8	,	,	PUNCT	,	_	7	_	_	SpacesAfter=\n|start_char=1093|end_char=1094
 9	and	and	CCONJ	CC	_	8	_	_	start_char=1095|end_char=1098
-10	every	every	DET	DT	PronType=Tot	9	_	_	start_char=1099|end_char=1104
+10	every	every	DET	DT	PronType=Ind	9	_	_	start_char=1099|end_char=1104
 11	road	road	NOUN	NN	Number=Sing	10	_	_	start_char=1105|end_char=1109
 12	leads	lead	VERB	VBZ	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	11	_	_	start_char=1110|end_char=1115
 13	home	home	ADV	RB	_	12	_	_	start_char=1116|end_char=1120
@@ -488,7 +488,7 @@
 14	counted	count	VERB	VBD	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	13	_	_	start_char=1339|end_char=1346
 15	stones	stone	NOUN	NNS	Number=Plur	14	_	_	SpacesAfter=\n|start_char=1347|end_char=1353
 16	and	and	CCONJ	CC	_	15	_	_	start_char=1354|end_char=1357
-17	counted	count	VERB	VBD	Mood=Ind|Person=3|Tense=Past|VerbForm=Fin|Voice=Pass	16	_	_	start_char=1358|end_char=1365
+17	counted	count	VERB	VBD	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	16	_	_	start_char=1358|end_char=1365
 18	bones	bone	NOUN	NNS	Number=Plur	17	_	_	SpacesAfter=\n|start_char=1366|end_char=1371
 19	of	of	ADP	IN	_	18	_	_	start_char=1372|end_char=1374
 20	summers	summer	NOUN	NNS	Number=Plur	19	_	_	start_char=1375|end_char=1382
@@ -563,7 +563,7 @@
 8	open	open	ADJ	JJ	Degree=Pos	7	_	_	SpaceAfter=No|start_char=1622|end_char=1626
 9	…	…	PUNCT	:	_	8	_	_	start_char=1626|end_char=1627
 10	and	and	CCONJ	CC	_	9	_	_	start_char=1628|end_char=1631
-11	in	in	ADP	IN	_	10	_	_	start_char=1632|end_char=1634
+11	in	in	ADV	RB	_	10	_	_	start_char=1632|end_char=1634
 12	walked	walk	VERB	VBD	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	11	_	_	start_char=1635|end_char=1641
 13	the	the	DET	DT	Definite=Def|PronType=Art	12	_	_	start_char=1642|end_char=1645
 14	cat	cat	NOUN	NN	Number=Sing	13	_	_	SpaceAfter=No|start_char=1646|end_char=1649
@@ -598,7 +598,7 @@
 # text = “Who else would it be?” “Sorry.
 # sent_id = 42
 1	“	"	PUNCT	``	_	0	_	_	SpaceAfter=No|start_char=1715|end_char=1716
-2	Who	who	PRON	WP	Case=Nom|PronType=Int	1	_	_	start_char=1716|end_char=1719
+2	Who	who	PRON	WP	PronType=Int	1	_	_	start_char=1716|end_char=1719
 3	else	else	ADV	RB	_	2	_	_	start_char=1720|end_char=1724
 4	would	would	AUX	MD	VerbForm=Fin	3	_	_	start_char=1725|end_char=1730
 5	it	it	PRON	PRP	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	4	_	_	start_char=1731|end_char=1733

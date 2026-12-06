@@ -135,8 +135,8 @@
 
 # text = YOU'RE LATE.
 # sent_id = 15
-# constituency = (ROOT (S (VP (UH YOU'RE) (ADJP (JJ LATE))) (. .)))
-1	YOU'RE	_	INTJ	UH	_	0	_	_	start_char=186|end_char=192
+# constituency = (ROOT (S (VP (VB YOU'RE) (ADJP (JJ LATE))) (. .)))
+1	YOU'RE	_	VERB	VB	Mood=Imp|VerbForm=Fin	0	_	_	start_char=186|end_char=192
 2	LATE	_	ADJ	JJ	Degree=Pos	1	_	_	SpaceAfter=No|start_char=193|end_char=197
 3	.	_	PUNCT	.	_	2	_	_	start_char=197|end_char=198
 
@@ -398,7 +398,7 @@
 # sent_id = 44
 # constituency = (ROOT (S (VP (VB Do) (RB n't)) (. .)))
 1-2	Don't	_	_	_	_	_	_	_	SpaceAfter=No|start_char=545|end_char=550
-1	Do	_	AUX	VB	Mood=Imp|VerbForm=Fin	0	_	_	start_char=545|end_char=547
+1	Do	_	AUX	VB	Mood=Imp|Number=Sing|VerbForm=Fin	0	_	_	start_char=545|end_char=547
 2	n't	_	PART	RB	Polarity=Neg	1	_	_	start_char=547|end_char=550
 3	.	_	PUNCT	.	_	2	_	_	start_char=550|end_char=551
 
@@ -430,7 +430,7 @@
 # sent_id = 48
 # constituency = (ROOT (SQ (VBP Are) (RB n't) (. .)))
 1-2	Aren't	_	_	_	_	_	_	_	SpaceAfter=No|start_char=576|end_char=582
-1	Are	_	AUX	VBP	Mood=Ind|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin	0	_	_	start_char=576|end_char=579
+1	Are	_	AUX	VBP	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	0	_	_	start_char=576|end_char=579
 2	n't	_	PART	RB	Polarity=Neg	1	_	_	start_char=579|end_char=582
 3	.	_	PUNCT	.	_	2	_	_	start_char=582|end_char=583
 
@@ -470,7 +470,7 @@
 # sent_id = 53
 # constituency = (ROOT (SQ (VP (VBD Had) (RB n't)) (. .)))
 1-2	Hadn't	_	_	_	_	_	_	_	SpaceAfter=No|start_char=618|end_char=624
-1	Had	_	AUX	VBD	Mood=Ind|Number=Sing|Person=1|Tense=Past|VerbForm=Fin	0	_	_	start_char=618|end_char=621
+1	Had	_	AUX	VBD	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	_	_	start_char=618|end_char=621
 2	n't	_	PART	RB	Polarity=Neg	1	_	_	start_char=621|end_char=624
 3	.	_	PUNCT	.	_	2	_	_	start_char=624|end_char=625
 
@@ -534,7 +534,7 @@
 # sent_id = 61
 # constituency = (ROOT (S (VP (VB Need) (RB n't)) (. .)))
 1-2	Needn't	_	_	_	_	_	_	_	SpaceAfter=No|start_char=690|end_char=697
-1	Need	_	VERB	VB	Mood=Imp|VerbForm=Fin	0	_	_	start_char=690|end_char=694
+1	Need	_	VERB	VB	Mood=Imp|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin	0	_	_	start_char=690|end_char=694
 2	n't	_	PART	RB	Polarity=Neg	1	_	_	start_char=694|end_char=697
 3	.	_	PUNCT	.	_	2	_	_	SpacesAfter=\n\n|start_char=697|end_char=698
 
@@ -574,7 +574,7 @@
 # sent_id = 66
 # constituency = (ROOT (SQ (VBP Are) (RB n’t) (. .)))
 1-2	Aren’t	_	_	_	_	_	_	_	SpaceAfter=No|start_char=731|end_char=737
-1	Are	_	AUX	VBP	Mood=Ind|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin	0	_	_	start_char=731|end_char=734
+1	Are	_	AUX	VBP	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	0	_	_	start_char=731|end_char=734
 2	n’t	_	PART	RB	Polarity=Neg	1	_	_	start_char=734|end_char=737
 3	.	_	PUNCT	.	_	2	_	_	start_char=737|end_char=738
 
@@ -622,7 +622,7 @@
 # sent_id = 72
 # constituency = (ROOT (SBARQ (WHNP (WP Who)) (SQ (VP (VBZ 's) (ADVP (RB there)))) (. ?)))
 1-2	Who's	_	_	_	_	_	_	_	start_char=782|end_char=787
-1	Who	_	PRON	WP	Case=Nom|PronType=Int	0	_	_	start_char=782|end_char=785
+1	Who	_	PRON	WP	PronType=Int	0	_	_	start_char=782|end_char=785
 2	's	_	AUX	VBZ	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	1	_	_	start_char=785|end_char=787
 3	there	_	ADV	RB	PronType=Dem	2	_	_	SpaceAfter=No|start_char=788|end_char=793
 4	?	_	PUNCT	.	_	3	_	_	start_char=793|end_char=794
@@ -698,7 +698,7 @@
 # sent_id = 80
 # constituency = (ROOT (SBARQ (WHNP (WP Who)) (SQ (VP (VBZ ’s) (ADVP (RB there)))) (. ?)))
 1-2	Who’s	_	_	_	_	_	_	_	start_char=907|end_char=912
-1	Who	_	PRON	WP	Case=Nom|PronType=Int	0	_	_	start_char=907|end_char=910
+1	Who	_	PRON	WP	PronType=Int	0	_	_	start_char=907|end_char=910
 2	’s	_	AUX	VBZ	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	1	_	_	start_char=910|end_char=912
 3	there	_	ADV	RB	PronType=Dem	2	_	_	SpaceAfter=No|start_char=913|end_char=918
 4	?	_	PUNCT	.	_	3	_	_	start_char=918|end_char=919
@@ -846,10 +846,10 @@
 
 # text = LET'S GO.
 # sent_id = 95
-# constituency = (ROOT (S (VP (VB LET) (NP (POS 'S)) (VP (VB GO))) (. .)))
+# constituency = (ROOT (S (VP (VB LET) (NP (VBZ 'S)) (VP (VB GO))) (. .)))
 1-2	LET'S	_	_	_	_	_	_	_	start_char=1167|end_char=1172
 1	LET	_	VERB	VB	Mood=Imp|VerbForm=Fin	0	_	_	start_char=1167|end_char=1170
-2	'S	_	PART	POS	_	1	_	_	start_char=1170|end_char=1172
+2	'S	_	AUX	VBZ	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	1	_	_	start_char=1170|end_char=1172
 3	GO	_	VERB	VB	VerbForm=Inf	2	_	_	SpaceAfter=No|start_char=1173|end_char=1175
 4	.	_	PUNCT	.	_	3	_	_	SpacesAfter=\n\n|start_char=1175|end_char=1176
 
@@ -867,7 +867,7 @@
 
 # text = The rock 'n' roll band played till 'round midnight.
 # sent_id = 97
-# constituency = (ROOT (S (NP (DT The) (NN rock) (`` ') (NN n) ('' ') (NN roll) (NN band)) (VP (VBD played) (PP (IN till) (NP (`` ') (JJ round) (NN midnight)))) (. .)))
+# constituency = (ROOT (S (NP (DT The) (NN rock) (`` ') (NN n) ('' ') (NN roll) (NN band)) (VP (VBD played) (PP (IN till) (NP ('' ') (JJ round) (NN midnight)))) (. .)))
 1	The	_	DET	DT	Definite=Def|PronType=Art	0	_	_	start_char=1204|end_char=1207
 2	rock	_	NOUN	NN	Number=Sing	1	_	_	start_char=1208|end_char=1212
 3	'	_	PUNCT	``	_	2	_	_	SpaceAfter=No|start_char=1213|end_char=1214
@@ -877,7 +877,7 @@
 7	band	_	NOUN	NN	Number=Sing	6	_	_	start_char=1222|end_char=1226
 8	played	_	VERB	VBD	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	7	_	_	start_char=1227|end_char=1233
 9	till	_	ADP	IN	_	8	_	_	start_char=1234|end_char=1238
-10	'	_	PUNCT	``	_	9	_	_	SpaceAfter=No|start_char=1239|end_char=1240
+10	'	_	PUNCT	''	_	9	_	_	SpaceAfter=No|start_char=1239|end_char=1240
 11	round	_	ADJ	JJ	Degree=Pos	10	_	_	start_char=1240|end_char=1245
 12	midnight	_	NOUN	NN	Number=Sing	11	_	_	SpaceAfter=No|start_char=1246|end_char=1254
 13	.	_	PUNCT	.	_	12	_	_	SpacesAfter=\n\n|start_char=1254|end_char=1255
@@ -1005,16 +1005,16 @@
 
 # text = Everybody's favorite.
 # sent_id = 104
-# constituency = (ROOT (NP (NP (NN Everybody) (POS 's)) (NN favorite) (. .)))
+# constituency = (ROOT (NP (NP (NN Everybody) (VBZ 's)) (JJ favorite) (. .)))
 1-2	Everybody's	_	_	_	_	_	_	_	start_char=1569|end_char=1580
 1	Everybody	_	PRON	NN	Number=Sing|PronType=Tot	0	_	_	start_char=1569|end_char=1578
-2	's	_	PART	POS	_	1	_	_	start_char=1578|end_char=1580
-3	favorite	_	NOUN	NN	Number=Sing	2	_	_	SpaceAfter=No|start_char=1581|end_char=1589
+2	's	_	AUX	VBZ	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	1	_	_	start_char=1578|end_char=1580
+3	favorite	_	ADJ	JJ	Degree=Pos	2	_	_	SpaceAfter=No|start_char=1581|end_char=1589
 4	.	_	PUNCT	.	_	3	_	_	SpacesAfter=\n\n|start_char=1589|end_char=1590
 
 # text = The U.N.'s report, NASA's rover, the CEO's memo, the 1990s' excess, the '90s' music, the IBM PC's keyboard.
 # sent_id = 105
-# constituency = (ROOT (NP (NP (NP (DT The) (NNP U.N.) (POS 's)) (NN report)) (, ,) (NP (NP (NNP NASA) (POS 's)) (NN rover)) (, ,) (NP (NP (DT the) (NN CEO) (POS 's)) (NN memo)) (, ,) (NP (NP (DT the) (NNS 1990s) (POS ')) (NN excess)) (, ,) (NP (NP (DT the) (`` ') (NNS 90s) ('' ')) (NN music)) (, ,) (NP (NP (DT the) (NNP IBM) (NNP PC) (POS 's)) (NN keyboard)) (. .)))
+# constituency = (ROOT (NP (NP (NP (DT The) (NNP U.N.) (POS 's)) (NN report)) (, ,) (NP (NP (NNP NASA) (POS 's)) (NN rover)) (, ,) (NP (NP (DT the) (NN CEO) (POS 's)) (NN memo)) (, ,) (NP (NP (DT the) (NNS 1990s) ('' ')) (NN excess)) (, ,) (NP (NP (DT the) (`` ') (NNS 90s) ('' ')) (NN music)) (, ,) (NP (NP (DT the) (NNP IBM) (NNP PC) (POS 's)) (NN keyboard)) (. .)))
 1	The	_	DET	DT	Definite=Def|PronType=Art	0	_	_	start_char=1592|end_char=1595
 2-3	U.N.'s	_	_	_	_	_	_	_	start_char=1596|end_char=1602
 2	U.N.	_	PROPN	NNP	Number=Sing	1	_	_	start_char=1596|end_char=1600
@@ -1022,7 +1022,7 @@
 4	report	_	NOUN	NN	Number=Sing	3	_	_	SpaceAfter=No|start_char=1603|end_char=1609
 5	,	_	PUNCT	,	_	4	_	_	start_char=1609|end_char=1610
 6-7	NASA's	_	_	_	_	_	_	_	start_char=1611|end_char=1617
-6	NASA	_	PROPN	NNP	Number=Sing	5	_	_	start_char=1611|end_char=1615
+6	NASA	_	PROPN	NNP	Abbr=Yes|Number=Sing	5	_	_	start_char=1611|end_char=1615
 7	's	_	PART	POS	_	6	_	_	start_char=1615|end_char=1617
 8	rover	_	NOUN	NN	Number=Sing	7	_	_	SpaceAfter=No|start_char=1618|end_char=1623
 9	,	_	PUNCT	,	_	8	_	_	start_char=1623|end_char=1624
@@ -1035,12 +1035,12 @@
 15	the	_	DET	DT	Definite=Def|PronType=Art	14	_	_	start_char=1641|end_char=1644
 16-17	1990s'	_	_	_	_	_	_	_	start_char=1645|end_char=1651
 16	1990s	_	NOUN	NNS	Number=Ptan|NumForm=Combi|NumType=Card	15	_	_	start_char=1645|end_char=1650
-17	'	_	PART	POS	_	16	_	_	start_char=1650|end_char=1651
+17	'	_	PUNCT	''	_	16	_	_	start_char=1650|end_char=1651
 18	excess	_	NOUN	NN	Number=Sing	17	_	_	SpaceAfter=No|start_char=1652|end_char=1658
 19	,	_	PUNCT	,	_	18	_	_	start_char=1658|end_char=1659
 20	the	_	DET	DT	Definite=Def|PronType=Art	19	_	_	start_char=1660|end_char=1663
 21	'	_	PUNCT	``	_	20	_	_	SpaceAfter=No|start_char=1664|end_char=1665
-22	90s	_	NOUN	NNS	Number=Ptan|NumForm=Combi|NumType=Card	21	_	_	SpaceAfter=No|start_char=1665|end_char=1668
+22	90s	_	NOUN	NNS	Number=Plur|NumForm=Combi	21	_	_	SpaceAfter=No|start_char=1665|end_char=1668
 23	'	_	PUNCT	''	_	22	_	_	start_char=1668|end_char=1669
 24	music	_	NOUN	NN	Number=Sing	23	_	_	SpaceAfter=No|start_char=1670|end_char=1675
 25	,	_	PUNCT	,	_	24	_	_	start_char=1675|end_char=1676
@@ -1054,12 +1054,12 @@
 
 # text = Ain't nobody got time for that.
 # sent_id = 106
-# constituency = (ROOT (S (NP (VBP Ai) (RB n't) (NN nobody)) (VP (VBD got) (NP (NP (NN time)) (PP (IN for) (NP (DT that))))) (. .)))
+# constituency = (ROOT (S (NP (VBZ Ai) (RB n't) (NN nobody)) (VP (VBD got) (NP (NP (NN time)) (PP (IN for) (NP (DT that))))) (. .)))
 1-2	Ain't	_	_	_	_	_	_	_	start_char=1701|end_char=1706
-1	Ai	_	AUX	VBP	Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin	0	_	_	start_char=1701|end_char=1703
+1	Ai	_	AUX	VBZ	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	0	_	_	start_char=1701|end_char=1703
 2	n't	_	PART	RB	Polarity=Neg	1	_	_	start_char=1703|end_char=1706
 3	nobody	_	PRON	NN	Number=Sing|PronType=Neg	2	_	_	start_char=1707|end_char=1713
-4	got	_	VERB	VBD	Mood=Ind|Tense=Past|VerbForm=Fin	3	_	_	start_char=1714|end_char=1717
+4	got	_	VERB	VBD	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	3	_	_	start_char=1714|end_char=1717
 5	time	_	NOUN	NN	Number=Sing	4	_	_	start_char=1718|end_char=1722
 6	for	_	ADP	IN	_	5	_	_	start_char=1723|end_char=1726
 7	that	_	PRON	DT	Number=Sing|PronType=Dem	6	_	_	SpaceAfter=No|start_char=1727|end_char=1731
@@ -1067,8 +1067,8 @@
 
 # text = Y'all better listen.
 # sent_id = 107
-# constituency = (ROOT (S (NP (UH Y'all)) (ADVP (RBR better)) (VP (VB listen)) (. .)))
-1	Y'all	_	INTJ	UH	_	0	_	_	start_char=1733|end_char=1738
+# constituency = (ROOT (S (ADVP (RB Y'all)) (ADVP (RBR better)) (VP (VB listen)) (. .)))
+1	Y'all	_	ADV	RB	_	0	_	_	start_char=1733|end_char=1738
 2	better	_	ADV	RBR	Degree=Cmp	1	_	_	start_char=1739|end_char=1745
 3	listen	_	VERB	VB	VerbForm=Inf	2	_	_	SpaceAfter=No|start_char=1746|end_char=1752
 4	.	_	PUNCT	.	_	3	_	_	start_char=1752|end_char=1753
@@ -1085,9 +1085,9 @@
 
 # text = Wanna come?
 # sent_id = 109
-# constituency = (ROOT (SQ (VP (VB Wan) (VP (TO na) (VP (VB come)))) (. ?)))
+# constituency = (ROOT (SQ (VP (VBP Wan) (VP (TO na)) (VP (VB come))) (. ?)))
 1-2	Wanna	_	_	_	_	_	_	_	start_char=1769|end_char=1774
-1	Wan	_	VERB	VB	Tense=Pres|VerbForm=Fin	0	_	_	start_char=1769|end_char=1772
+1	Wan	_	VERB	VBP	Tense=Pres|VerbForm=Fin	0	_	_	start_char=1769|end_char=1772
 2	na	_	PART	TO	_	1	_	_	start_char=1772|end_char=1774
 3	come	_	VERB	VB	VerbForm=Inf	2	_	_	SpaceAfter=No|start_char=1775|end_char=1779
 4	?	_	PUNCT	.	_	3	_	_	start_char=1779|end_char=1780
@@ -1096,7 +1096,7 @@
 # sent_id = 110
 # constituency = (ROOT (S (NP (NNP Gotta)) (VP (VB go)) (. .)))
 1	Gotta	_	PROPN	NNP	Number=Sing	0	_	_	start_char=1781|end_char=1786
-2	go	_	VERB	VB	VerbForm=Inf	1	_	_	SpaceAfter=No|start_char=1787|end_char=1789
+2	go	_	VERB	VB	Mood=Imp|VerbForm=Fin	1	_	_	SpaceAfter=No|start_char=1787|end_char=1789
 3	.	_	PUNCT	.	_	2	_	_	SpacesAfter=\n\n|start_char=1789|end_char=1790
 
 # text = 'Cause I said so.
@@ -1132,26 +1132,26 @@
 
 # text = I'd've done it if I'd had time.
 # sent_id = 114
-# constituency = (ROOT (S (VP (PRP I'd) (VP (VBP 've) (VP (VBN done) (NP (PRP it)) (SBAR (IN if) (S (NP (PRP I)) (VP (VBD 'd) (VP (VBN had) (NP (NN time))))))))) (. .)))
+# constituency = (ROOT (S (VP (PRP I'd) (VP (VBP 've) (VP (VBN done) (NP (PRP it)) (SBAR (IN if) (S (NP (PRP I)) (VP (MD 'd) (VP (VBN had) (NP (NN time))))))))) (. .)))
 1-2	I'd've	_	_	_	_	_	_	_	start_char=1847|end_char=1853
 1	I'd	_	PRON	PRP	Case=Nom|Number=Sing|Person=1|PronType=Prs	0	_	_	start_char=1847|end_char=1850
-2	've	_	AUX	VBP	Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin	1	_	_	start_char=1850|end_char=1853
+2	've	_	AUX	VBP	Mood=Ind|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin	1	_	_	start_char=1850|end_char=1853
 3	done	_	VERB	VBN	Tense=Past|VerbForm=Part	2	_	_	start_char=1854|end_char=1858
 4	it	_	PRON	PRP	Case=Acc|Gender=Neut|Number=Sing|Person=3|PronType=Prs	3	_	_	start_char=1859|end_char=1861
 5	if	_	SCONJ	IN	_	4	_	_	start_char=1862|end_char=1864
 6-7	I'd	_	_	_	_	_	_	_	start_char=1865|end_char=1868
 6	I	_	PRON	PRP	Case=Nom|Number=Sing|Person=1|PronType=Prs	5	_	_	start_char=1865|end_char=1866
-7	'd	_	AUX	VBD	Mood=Ind|Number=Sing|Person=1|Tense=Past|VerbForm=Fin	6	_	_	start_char=1866|end_char=1868
+7	'd	_	AUX	MD	Mood=Ind|Number=Sing|Person=1|Tense=Past|VerbForm=Fin	6	_	_	start_char=1866|end_char=1868
 8	had	_	VERB	VBN	Tense=Past|VerbForm=Part	7	_	_	start_char=1869|end_char=1872
 9	time	_	NOUN	NN	Number=Sing	8	_	_	SpaceAfter=No|start_char=1873|end_char=1877
 10	.	_	PUNCT	.	_	9	_	_	start_char=1877|end_char=1878
 
 # text = We'd better leave.
 # sent_id = 115
-# constituency = (ROOT (S (NP (PRP We)) (VP (VBD 'd) (ADVP (RBR better)) (VP (VB leave))) (. .)))
+# constituency = (ROOT (S (NP (PRP We)) (VP (MD 'd) (ADVP (RBR better)) (VP (VB leave))) (. .)))
 1-2	We'd	_	_	_	_	_	_	_	start_char=1879|end_char=1883
 1	We	_	PRON	PRP	Case=Nom|Number=Plur|Person=1|PronType=Prs	0	_	_	start_char=1879|end_char=1881
-2	'd	_	AUX	VBD	Mood=Ind|Person=1|VerbForm=Fin	1	_	_	start_char=1881|end_char=1883
+2	'd	_	AUX	MD	VerbForm=Fin	1	_	_	start_char=1881|end_char=1883
 3	better	_	ADV	RBR	Degree=Cmp	2	_	_	start_char=1884|end_char=1890
 4	leave	_	VERB	VB	VerbForm=Inf	3	_	_	SpaceAfter=No|start_char=1891|end_char=1896
 5	.	_	PUNCT	.	_	4	_	_	start_char=1896|end_char=1897
@@ -1191,7 +1191,7 @@
 1-2	YOU’LL	_	_	_	_	_	_	_	start_char=1946|end_char=1952
 1	YOU	_	PRON	PRP	Case=Nom|Person=2|PronType=Prs	0	_	_	start_char=1946|end_char=1949
 2	’LL	_	AUX	MD	VerbForm=Fin	1	_	_	start_char=1949|end_char=1952
-3	GET	_	VERB	VB	VerbForm=Inf	2	_	_	start_char=1953|end_char=1956
+3	GET	_	AUX	VB	VerbForm=Inf	2	_	_	start_char=1953|end_char=1956
 4	BURNED	_	VERB	VBN	Tense=Past|VerbForm=Part|Voice=Pass	3	_	_	SpaceAfter=No|start_char=1957|end_char=1963
 5	.	_	PUNCT	.	_	4	_	_	SpacesAfter=\n\n|start_char=1963|end_char=1964
 
@@ -1387,7 +1387,7 @@
 # sent_id = 137
 # constituency = (ROOT (SQ (VBD Had) (RB n't) (NP (PRP they)) (. ?)))
 1-2	Hadn't	_	_	_	_	_	_	_	start_char=2332|end_char=2338
-1	Had	_	AUX	VBD	Mood=Ind|Number=Plur|Person=1|Tense=Past|VerbForm=Fin	0	_	_	start_char=2332|end_char=2335
+1	Had	_	AUX	VBD	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	0	_	_	start_char=2332|end_char=2335
 2	n't	_	PART	RB	Polarity=Neg	1	_	_	start_char=2335|end_char=2338
 3	they	_	PRON	PRP	Case=Nom|Number=Plur|Person=3|PronType=Prs	2	_	_	SpaceAfter=No|start_char=2339|end_char=2343
 4	?	_	PUNCT	.	_	3	_	_	SpacesAfter=\n\n|start_char=2343|end_char=2344
@@ -1494,10 +1494,10 @@
 
 # text = Results [Table 3] confirm this.
 # sent_id = 146
-# constituency = (ROOT (S (NP (NP (NNS Results)) (PRN (-LRB- [) (NP (NN Table) (CD 3)) (-RRB- ]))) (VP (VBP confirm) (NP (DT this))) (. .)))
+# constituency = (ROOT (S (NP (NP (NNS Results)) (PRN (-LRB- [) (NP (NNP Table) (CD 3)) (-RRB- ]))) (VP (VBP confirm) (NP (DT this))) (. .)))
 1	Results	_	NOUN	NNS	Number=Plur	0	_	_	start_char=2534|end_char=2541
 2	[	_	PUNCT	-LRB-	_	1	_	_	SpaceAfter=No|start_char=2542|end_char=2543
-3	Table	_	NOUN	NN	Number=Sing	2	_	_	start_char=2543|end_char=2548
+3	Table	_	PROPN	NNP	Number=Sing	2	_	_	start_char=2543|end_char=2548
 4	3	_	NUM	CD	NumForm=Digit|NumType=Card	3	_	_	SpaceAfter=No|start_char=2549|end_char=2550
 5	]	_	PUNCT	-RRB-	_	4	_	_	start_char=2550|end_char=2551
 6	confirm	_	VERB	VBP	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	5	_	_	start_char=2552|end_char=2559
@@ -1506,12 +1506,12 @@
 
 # text = ((nested (parentheses) are fun)) and [brackets [inside] brackets] too.
 # sent_id = 147
-# constituency = (ROOT (S (-LRB- -LRB-) (-LRB- -LRB-) (NP (VBN nested) (PRN (-LRB- -LRB-) (NP (NN parentheses)) (-RRB- -RRB-))) (VP (VBP are) (ADJP (JJ fun)) (-RRB- -RRB-)) (-RRB- -RRB-) (CC and) (PRN (-LRB- [) (NP (NNS brackets)) (-LRB- [) (RB inside) (-RRB- ]) (NNS brackets) (-RRB- ])) (ADVP (RB too)) (. .)))
+# constituency = (ROOT (S (-LRB- -LRB-) (-LRB- -LRB-) (NP (VBN nested) (PRN (-LRB- -LRB-) (NP (NNS parentheses)) (-RRB- -RRB-))) (VP (VBP are) (ADJP (JJ fun)) (-RRB- -RRB-)) (-RRB- -RRB-) (CC and) (PRN (-LRB- [) (NP (NNS brackets)) (-LRB- [) (RB inside) (-RRB- ]) (NNS brackets) (-RRB- ])) (ADVP (RB too)) (. .)))
 1	(	_	PUNCT	-LRB-	_	0	_	_	SpaceAfter=No|start_char=2567|end_char=2568
 2	(	_	PUNCT	-LRB-	_	1	_	_	SpaceAfter=No|start_char=2568|end_char=2569
 3	nested	_	VERB	VBN	Tense=Past|VerbForm=Part|Voice=Pass	2	_	_	start_char=2569|end_char=2575
 4	(	_	PUNCT	-LRB-	_	3	_	_	SpaceAfter=No|start_char=2576|end_char=2577
-5	parentheses	_	NOUN	NN	Number=Sing	4	_	_	SpaceAfter=No|start_char=2577|end_char=2588
+5	parentheses	_	NOUN	NNS	Number=Plur	4	_	_	SpaceAfter=No|start_char=2577|end_char=2588
 6	)	_	PUNCT	-RRB-	_	5	_	_	start_char=2588|end_char=2589
 7	are	_	AUX	VBP	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	6	_	_	start_char=2590|end_char=2593
 8	fun	_	ADJ	JJ	Degree=Pos	7	_	_	SpaceAfter=No|start_char=2594|end_char=2597
@@ -1530,27 +1530,27 @@
 
 # text = He arrived (late, as usual).
 # sent_id = 148
-# constituency = (ROOT (S (NP (PRP He)) (VP (VBD arrived) (-LRB- -LRB-) (ADVP (RB late)) (, ,) (PP (IN as) (ADJP (JJ usual))) (-RRB- -RRB-)) (. .)))
+# constituency = (ROOT (S (NP (PRP He)) (VP (VBD arrived) (-LRB- -LRB-) (ADVP (RB late)) (, ,) (PP (RB as) (ADJP (JJ usual))) (-RRB- -RRB-)) (. .)))
 1	He	_	PRON	PRP	Case=Nom|Gender=Masc|Number=Sing|Person=3|PronType=Prs	0	_	_	start_char=2639|end_char=2641
 2	arrived	_	VERB	VBD	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	1	_	_	start_char=2642|end_char=2649
 3	(	_	PUNCT	-LRB-	_	2	_	_	SpaceAfter=No|start_char=2650|end_char=2651
 4	late	_	ADV	RB	Degree=Pos	3	_	_	SpaceAfter=No|start_char=2651|end_char=2655
 5	,	_	PUNCT	,	_	4	_	_	start_char=2655|end_char=2656
-6	as	_	ADP	IN	_	5	_	_	start_char=2657|end_char=2659
+6	as	_	ADV	RB	_	5	_	_	start_char=2657|end_char=2659
 7	usual	_	ADJ	JJ	Degree=Pos	6	_	_	SpaceAfter=No|start_char=2660|end_char=2665
 8	)	_	PUNCT	-RRB-	_	7	_	_	SpaceAfter=No|start_char=2665|end_char=2666
 9	.	_	PUNCT	.	_	8	_	_	SpacesAfter=\n\n|start_char=2666|end_char=2667
 
 # text = (This entire sentence is in parentheses.)
 # sent_id = 149
-# constituency = (ROOT (S (-LRB- -LRB-) (NP (DT This) (JJ entire) (NN sentence)) (VP (VBZ is) (PP (IN in) (NP (NN parentheses)))) (. .) (-RRB- -RRB-)))
+# constituency = (ROOT (S (-LRB- -LRB-) (NP (DT This) (JJ entire) (NN sentence)) (VP (VBZ is) (PP (IN in) (NP (NNS parentheses)))) (. .) (-RRB- -RRB-)))
 1	(	_	PUNCT	-LRB-	_	0	_	_	SpaceAfter=No|start_char=2669|end_char=2670
 2	This	_	DET	DT	Number=Sing|PronType=Dem	1	_	_	start_char=2670|end_char=2674
 3	entire	_	ADJ	JJ	Degree=Pos	2	_	_	start_char=2675|end_char=2681
 4	sentence	_	NOUN	NN	Number=Sing	3	_	_	start_char=2682|end_char=2690
 5	is	_	AUX	VBZ	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	4	_	_	start_char=2691|end_char=2693
 6	in	_	ADP	IN	_	5	_	_	start_char=2694|end_char=2696
-7	parentheses	_	NOUN	NN	Number=Sing	6	_	_	SpaceAfter=No|start_char=2697|end_char=2708
+7	parentheses	_	NOUN	NNS	Number=Plur	6	_	_	SpaceAfter=No|start_char=2697|end_char=2708
 8	.	_	PUNCT	.	_	7	_	_	SpaceAfter=No|start_char=2708|end_char=2709
 9	)	_	PUNCT	-RRB-	_	8	_	_	start_char=2709|end_char=2710
 
@@ -1588,15 +1588,15 @@
 
 # text = Options i), ii) and iii) were rejected.
 # sent_id = 152
-# constituency = (ROOT (S (NP (NNS Options) (LS i) (-RRB- -RRB-) (, ,) (LS ii) (-RRB- -RRB-) (CC and) (NP (NN iii) (-RRB- -RRB-))) (VP (VBD were) (VP (VBN rejected))) (. .)))
+# constituency = (ROOT (S (NP (NNS Options) (NN i) (-RRB- -RRB-) (, ,) (LS ii) (-RRB- -RRB-) (CC and) (NP (LS iii) (-RRB- -RRB-))) (VP (VBD were) (VP (VBN rejected))) (. .)))
 1	Options	_	NOUN	NNS	Number=Plur	0	_	_	start_char=2774|end_char=2781
-2	i	_	NUM	LS	NumForm=Roman|NumType=Card	1	_	_	SpaceAfter=No|start_char=2782|end_char=2783
+2	i	_	NOUN	NN	Number=Sing	1	_	_	SpaceAfter=No|start_char=2782|end_char=2783
 3	)	_	PUNCT	-RRB-	_	2	_	_	SpaceAfter=No|start_char=2783|end_char=2784
 4	,	_	PUNCT	,	_	3	_	_	start_char=2784|end_char=2785
 5	ii	_	NUM	LS	NumForm=Roman|NumType=Card	4	_	_	SpaceAfter=No|start_char=2786|end_char=2788
 6	)	_	PUNCT	-RRB-	_	5	_	_	start_char=2788|end_char=2789
 7	and	_	CCONJ	CC	_	6	_	_	start_char=2790|end_char=2793
-8	iii	_	NOUN	NN	Number=Sing	7	_	_	SpaceAfter=No|start_char=2794|end_char=2797
+8	iii	_	NUM	LS	NumForm=Roman|NumType=Card	7	_	_	SpaceAfter=No|start_char=2794|end_char=2797
 9	)	_	PUNCT	-RRB-	_	8	_	_	start_char=2797|end_char=2798
 10	were	_	AUX	VBD	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	9	_	_	start_char=2799|end_char=2803
 11	rejected	_	VERB	VBN	Tense=Past|VerbForm=Part|Voice=Pass	10	_	_	SpaceAfter=No|start_char=2804|end_char=2812
@@ -1604,7 +1604,7 @@
 
 # text = Her brother-in-law's car and her sisters-in-law's houses were nearby.
 # sent_id = 153
-# constituency = (ROOT (S (NP (NP (NP (NP (PRP$ Her) (NN brother)) (HYPH -) (IN in) (HYPH -) (NN law) (POS 's) (NN car)) (CC and) (NP (PRP$ her) (NNS sisters) (HYPH -) (IN in) (HYPH -) (NN law) (POS 's)) (NNS houses))) (VP (VBD were) (ADVP (JJ nearby))) (. .)))
+# constituency = (ROOT (S (NP (NP (NP (NP (PRP$ Her) (NN brother)) (HYPH -) (IN in) (HYPH -) (NN law) (POS 's) (NN car)) (CC and) (NP (PRP$ her) (NNS sisters) (HYPH -) (IN in) (HYPH -) (NN law) (POS 's)) (NNS houses))) (VP (VBD were) (ADVP (RB nearby))) (. .)))
 1	Her	_	PRON	PRP$	Case=Gen|Gender=Fem|Number=Sing|Person=3|Poss=Yes|PronType=Prs	0	_	_	start_char=2815|end_char=2818
 2	brother	_	NOUN	NN	Number=Sing	1	_	_	SpaceAfter=No|start_char=2819|end_char=2826
 3	-	_	PUNCT	HYPH	_	2	_	_	SpaceAfter=No|start_char=2826|end_char=2827
@@ -1625,21 +1625,21 @@
 16	's	_	PART	POS	_	15	_	_	start_char=2862|end_char=2864
 17	houses	_	NOUN	NNS	Number=Plur	16	_	_	start_char=2865|end_char=2871
 18	were	_	AUX	VBD	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	17	_	_	start_char=2872|end_char=2876
-19	nearby	_	ADJ	JJ	Degree=Pos	18	_	_	SpaceAfter=No|start_char=2877|end_char=2883
+19	nearby	_	ADV	RB	_	18	_	_	SpaceAfter=No|start_char=2877|end_char=2883
 20	.	_	PUNCT	.	_	19	_	_	SpacesAfter=\n\n|start_char=2883|end_char=2884
 
 # text = The '60s were wild; the '70s, wilder.
 # sent_id = 154
-# constituency = (ROOT (S (S (NP (DT The) (`` ') (NNS 60s)) (VP (VBD were) (ADJP (JJ wild)))) (: ;) (S (NP (DT the) (`` ') (NNS 70s)) (, ,) (ADJP (JJ wilder))) (. .)))
+# constituency = (ROOT (S (S (NP (DT The) (`` ') (NNS 60s)) (VP (VBD were) (ADJP (JJ wild)))) (, ;) (S (NP (DT the) (`` ') (NNS 70s)) (, ,) (ADJP (JJ wilder))) (. .)))
 1	The	_	DET	DT	Definite=Def|PronType=Art	0	_	_	start_char=2886|end_char=2889
 2	'	_	PUNCT	``	_	1	_	_	SpaceAfter=No|start_char=2890|end_char=2891
-3	60s	_	NOUN	NNS	Number=Ptan|NumForm=Combi|NumType=Card	2	_	_	start_char=2891|end_char=2894
+3	60s	_	NOUN	NNS	Number=Plur	2	_	_	start_char=2891|end_char=2894
 4	were	_	AUX	VBD	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	3	_	_	start_char=2895|end_char=2899
 5	wild	_	ADJ	JJ	Degree=Pos	4	_	_	SpaceAfter=No|start_char=2900|end_char=2904
-6	;	_	PUNCT	:	_	5	_	_	start_char=2904|end_char=2905
+6	;	_	PUNCT	,	_	5	_	_	start_char=2904|end_char=2905
 7	the	_	DET	DT	Definite=Def|PronType=Art	6	_	_	start_char=2906|end_char=2909
 8	'	_	PUNCT	``	_	7	_	_	SpaceAfter=No|start_char=2910|end_char=2911
-9	70s	_	NOUN	NNS	Number=Ptan|NumForm=Combi|NumType=Card	8	_	_	SpaceAfter=No|start_char=2911|end_char=2914
+9	70s	_	NOUN	NNS	Number=Plur	8	_	_	SpaceAfter=No|start_char=2911|end_char=2914
 10	,	_	PUNCT	,	_	9	_	_	start_char=2914|end_char=2915
 11	wilder	_	ADJ	JJ	Degree=Pos	10	_	_	SpaceAfter=No|start_char=2916|end_char=2922
 12	.	_	PUNCT	.	_	11	_	_	start_char=2922|end_char=2923

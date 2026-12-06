@@ -4,7 +4,7 @@
 2	(	(	PUNCT	$(	_	1	_	_	SpaceAfter=No|start_char=7|end_char=8
 3	dpa	dpa	PROPN	NE	Case=Nom|Gender=Fem|Number=Sing	2	_	_	SpaceAfter=No|start_char=8|end_char=11
 4	)	)	PUNCT	$(	_	3	_	_	start_char=11|end_char=12
-5	–	–	PUNCT	$(	_	4	_	_	start_char=13|end_char=14
+5	–	"	PUNCT	$(	_	4	_	_	start_char=13|end_char=14
 6	Der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	5	_	_	start_char=15|end_char=18
 7	Bundestag	Bundestag	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	6	_	_	start_char=19|end_char=28
 8	hat	haben	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	7	_	_	start_char=29|end_char=32
@@ -67,7 +67,7 @@
 2	Das	der	PRON	PDS	Case=Nom|Gender=Neut|Number=Sing|PronType=Dem,Rel	1	_	_	start_char=317|end_char=320
 3	reicht	reichen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	2	_	_	start_char=321|end_char=327
 4	bei	bei	ADP	APPR	_	3	_	_	start_char=328|end_char=331
-5	Weitem	Weitem	NOUN	NN	Case=Dat|Gender=Neut|Number=Sing	4	_	_	start_char=332|end_char=338
+5	Weitem	Weit	NOUN	NN	Case=Dat|Gender=Neut|Number=Sing	4	_	_	start_char=332|end_char=338
 6	nicht	nicht	PART	PTKNEG	Polarity=Neg	5	_	_	SpaceAfter=No|start_char=339|end_char=344
 7	“	"	PUNCT	$(	_	6	_	_	SpaceAfter=No|start_char=344|end_char=345
 8	,	,	PUNCT	$,	_	7	_	_	start_char=345|end_char=346
@@ -98,7 +98,7 @@
 1	FRANKFURT	FRANKFURT	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	0	_	_	start_char=447|end_char=456
 2	AM	AM	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	1	_	_	start_char=457|end_char=459
 3	MAIN	MAIN	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	2	_	_	start_char=460|end_char=464
-4	–	–	PUNCT	$(	_	3	_	_	start_char=465|end_char=466
+4	–	"	PUNCT	$(	_	3	_	_	start_char=465|end_char=466
 5	Die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	4	_	_	start_char=467|end_char=470
 6	Europäische	europäisch	PROPN	ADJA	Case=Nom|Gender=Fem|Number=Sing	5	_	_	start_char=471|end_char=482
 7	Zentralbank	Zentralbank	PROPN	NN	Case=Nom|Gender=Fem|Number=Sing	6	_	_	start_char=483|end_char=494
@@ -162,7 +162,7 @@
 
 # text = Verletzt wurde nach Polizeiangaben niemand.
 # sent_id = 9
-1	Verletzt	verletzt	VERB	VVPP	VerbForm=Part	0	_	_	start_char=744|end_char=752
+1	Verletzt	verletzen	VERB	VVPP	VerbForm=Part	0	_	_	start_char=744|end_char=752
 2	wurde	werden	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Pass	1	_	_	start_char=753|end_char=758
 3	nach	nach	ADP	APPR	_	2	_	_	start_char=759|end_char=763
 4	Polizeiangaben	Polizeiangabe	NOUN	NN	Case=Dat|Gender=Masc|Number=Plur	3	_	_	start_char=764|end_char=778
@@ -212,7 +212,7 @@
 # text = WIEN – Österreichs Regierung will die Mietpreise stärker begrenzen.
 # sent_id = 13
 1	WIEN	WIEN	PROPN	NE	Case=Nom|Gender=Neut|Number=Sing	0	_	_	start_char=979|end_char=983
-2	–	–	PUNCT	$(	_	1	_	_	start_char=984|end_char=985
+2	–	"	PUNCT	$(	_	1	_	_	start_char=984|end_char=985
 3	Österreichs	Österreich	PROPN	NE	Case=Gen|Gender=Neut|Number=Sing	2	_	_	start_char=986|end_char=997
 4	Regierung	Regierung	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	3	_	_	start_char=998|end_char=1007
 5	will	wollen	AUX	VMFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	4	_	_	start_char=1008|end_char=1012
@@ -286,7 +286,7 @@
 # text = ZÜRICH – Der Schweizer Pharmakonzern meldete einen Gewinnrückgang von 4 %.
 # sent_id = 17
 1	ZÜRICH	ZÜRICH	PROPN	NE	Case=Nom|Gender=Neut|Number=Sing	0	_	_	start_char=1329|end_char=1335
-2	–	–	PUNCT	$(	_	1	_	_	start_char=1336|end_char=1337
+2	–	"	PUNCT	$(	_	1	_	_	start_char=1336|end_char=1337
 3	Der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	2	_	_	start_char=1338|end_char=1341
 4	Schweizer	Schweizer	PROPN	ADJA	_	3	_	_	start_char=1342|end_char=1351
 5	Pharmakonzern	Pharmakonzern	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	4	_	_	start_char=1352|end_char=1365

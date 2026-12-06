@@ -69,7 +69,7 @@
 16	costs	cost	NOUN	NNS	Number=Plur	17	nsubj	_	start_char=265|end_char=270|ner=O
 17	fell	fall	VERB	VBD	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	2	advcl	_	start_char=271|end_char=275|ner=O
 18	by	by	ADP	IN	_	21	case	_	start_char=276|end_char=278|ner=O
-19	roughly	roughly	ADV	RB	Degree=Pos	20	advmod	_	start_char=279|end_char=286|ner=B-PERCENT
+19	roughly	roughly	ADV	RB	_	20	advmod	_	start_char=279|end_char=286|ner=B-PERCENT
 20	2	2	NUM	CD	NumForm=Digit|NumType=Card	21	nummod	_	start_char=287|end_char=288|ner=I-PERCENT
 21	percent	percent	NOUN	NN	Number=Sing	17	obl	_	SpaceAfter=No|start_char=289|end_char=296|ner=E-PERCENT
 22	.	.	PUNCT	.	_	2	punct	_	start_char=296|end_char=297|ner=O
@@ -90,7 +90,7 @@
 
 # text = Shares of the company closed at $48.75 on Friday, up from $45.10 a week earlier.
 # sent_id = 5
-1	Shares	Share	NOUN	NNS	Number=Plur	5	nsubj	_	start_char=351|end_char=357|ner=O
+1	Shares	share	NOUN	NNS	Number=Plur	5	nsubj	_	start_char=351|end_char=357|ner=O
 2	of	of	ADP	IN	_	4	case	_	start_char=358|end_char=360|ner=O
 3	the	the	DET	DT	Definite=Def|PronType=Art	4	det	_	start_char=361|end_char=364|ner=O
 4	company	company	NOUN	NN	Number=Sing	1	nmod	_	start_char=365|end_char=372|ner=O
@@ -119,7 +119,7 @@
 5	has	have	AUX	VBZ	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	6	aux	_	start_char=450|end_char=453|ner=O
 6	worked	work	VERB	VBN	Tense=Past|VerbForm=Part	2	acl:relcl	_	start_char=454|end_char=460|ner=O
 7	at	at	ADP	IN	_	11	case	_	start_char=461|end_char=463|ner=O
-8	St.	St.	PROPN	NNP	Abbr=Yes|Number=Sing	9	nmod:desc	_	start_char=464|end_char=467|ner=B-ORG
+8	St.	St.	PROPN	NNP	Number=Sing	9	nmod:desc	_	start_char=464|end_char=467|ner=B-ORG
 9-10	Mary's	_	_	_	_	_	_	_	start_char=468|end_char=474|ner=I-ORG
 9	Mary	Mary	PROPN	NNP	Number=Sing	11	nmod:poss	_	start_char=468|end_char=472
 10	's	's	PART	POS	_	9	case	_	start_char=472|end_char=474
@@ -223,7 +223,7 @@
 # text = "Fine.
 # sent_id = 12
 1	"	"	PUNCT	``	_	2	punct	_	SpaceAfter=No|start_char=781|end_char=782|ner=O
-2	Fine	Fine	ADJ	JJ	Degree=Pos	0	root	_	SpaceAfter=No|start_char=782|end_char=786|ner=O
+2	Fine	Fine	INTJ	UH	_	0	root	_	SpaceAfter=No|start_char=782|end_char=786|ner=O
 3	.	.	PUNCT	.	_	2	punct	_	start_char=786|end_char=787|ner=O
 
 # text = We'll save you a seat."
@@ -279,7 +279,7 @@
 2	to	to	PART	TO	_	3	mark	_	start_char=922|end_char=924|ner=O
 3	buy	buy	VERB	VB	VerbForm=Inf	1	acl	_	SpaceAfter=No|start_char=925|end_char=928|ner=O
 4	:	:	PUNCT	:	_	6	punct	_	SpacesAfter=\n|start_char=928|end_char=929|ner=O
-5	-	-	PUNCT	NFP	_	6	punct	_	start_char=930|end_char=931|ner=O
+5	-	-	PUNCT	,	_	6	punct	_	start_char=930|end_char=931|ner=O
 6	milk	milk	NOUN	NN	Number=Sing	1	appos	_	start_char=932|end_char=936|ner=O
 7	(	(	PUNCT	-LRB-	_	9	punct	_	SpaceAfter=No|start_char=937|end_char=938|ner=O
 8	2	2	NUM	CD	NumForm=Digit|NumType=Card	9	nummod	_	start_char=938|end_char=939|ner=B-QUANTITY
@@ -341,12 +341,12 @@
 
 # text = BREAKING NEWS: Storm Hits Coast Thousands without power as winds reach 120 km/h
 # sent_id = 20
-1	BREAKING	break	VERB	VBG	VerbForm=Part	2	amod	_	start_char=1118|end_char=1126|ner=O
+1	BREAKING	breaking	NOUN	NN	Number=Sing	2	compound	_	start_char=1118|end_char=1126|ner=O
 2	NEWS	news	NOUN	NN	Number=Sing	0	root	_	SpaceAfter=No|start_char=1127|end_char=1131|ner=O
 3	:	:	PUNCT	:	_	5	punct	_	start_char=1131|end_char=1132|ner=O
-4	Storm	Storm	NOUN	NN	Number=Sing	5	nsubj	_	start_char=1133|end_char=1138|ner=O
+4	Storm	storm	NOUN	NN	Number=Sing	5	nsubj	_	start_char=1133|end_char=1138|ner=O
 5	Hits	Hit	VERB	VBZ	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	2	parataxis	_	start_char=1139|end_char=1143|ner=O
-6	Coast	coast	NOUN	NN	Number=Sing	5	obj	_	SpacesAfter=\n|start_char=1144|end_char=1149|ner=O
+6	Coast	Coast	PROPN	NNP	Number=Sing	5	obj	_	SpacesAfter=\n|start_char=1144|end_char=1149|ner=O
 7	Thousands	thousand	NOUN	NNS	Number=Plur	5	parataxis	_	start_char=1150|end_char=1159|ner=S-CARDINAL
 8	without	without	ADP	IN	_	9	case	_	start_char=1160|end_char=1167|ner=O
 9	power	power	NOUN	NN	Number=Sing	7	nmod	_	start_char=1168|end_char=1173|ner=O
@@ -355,7 +355,7 @@
 12	reach	reach	VERB	VBP	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	5	advcl	_	start_char=1183|end_char=1188|ner=O
 13	120	120	NUM	CD	NumForm=Digit|NumType=Card	14	nummod	_	start_char=1189|end_char=1192|ner=B-QUANTITY
 14	km	kilometer	NOUN	NNS	Number=Plur	12	obj	_	SpaceAfter=No|start_char=1193|end_char=1195|ner=I-QUANTITY
-15	/	/	SYM	SYM	ExtPos=ADP	16	case	_	SpaceAfter=No|start_char=1195|end_char=1196|ner=I-QUANTITY
+15	/	/	SYM	SYM	_	16	case	_	SpaceAfter=No|start_char=1195|end_char=1196|ner=I-QUANTITY
 16	h	h	NOUN	NNS	Number=Plur	14	nmod	_	SpacesAfter=\n\n|start_char=1196|end_char=1197|ner=E-QUANTITY
 
 # text = For more information, e-mail support@example.co.uk or call +1 (555) 012-3456 between 8:00 and 17:30.
@@ -385,7 +385,7 @@
 2	can	can	AUX	MD	VerbForm=Fin	4	aux	_	start_char=1304|end_char=1307|ner=O
 3	also	also	ADV	RB	_	4	advmod	_	start_char=1308|end_char=1312|ner=O
 4	visit	visit	VERB	VB	VerbForm=Inf	0	root	_	start_char=1313|end_char=1318|ner=O
-5	http://example.com/help?topic=billing&lang=en	http://example.com/help?topic=billing&lang=en	PROPN	NNP	Number=Sing	4	obj	_	start_char=1319|end_char=1364|ner=O
+5	http://example.com/help?topic=billing&lang=en	http://example.com/help?topic=billing&lang=en	PROPN	ADD	Number=Sing	4	obj	_	start_char=1319|end_char=1364|ner=O
 6	for	for	ADP	IN	_	7	case	_	start_char=1365|end_char=1368|ner=O
 7	answers	answer	NOUN	NNS	Number=Plur	4	obl	_	SpaceAfter=No|start_char=1369|end_char=1376|ner=O
 8	.	.	PUNCT	.	_	4	punct	_	SpacesAfter=\n\n|start_char=1376|end_char=1377|ner=O
@@ -458,7 +458,7 @@
 # text = We'd've left earlier if we'd known.
 # sent_id = 26
 1-2	We'd've	_	_	_	_	_	_	_	start_char=1630|end_char=1637|ner=O
-1	We'd	would	AUX	MD	VerbForm=Fin	3	aux	_	start_char=1630|end_char=1634
+1	We'd	we	AUX	MD	VerbForm=Fin	3	aux	_	start_char=1630|end_char=1634
 2	've	have	AUX	VB	VerbForm=Inf	3	aux	_	start_char=1634|end_char=1637
 3	left	leave	VERB	VBN	Tense=Past|VerbForm=Part	0	root	_	start_char=1638|end_char=1642|ner=O
 4	earlier	early	ADV	RBR	Degree=Cmp	3	advmod	_	start_char=1643|end_char=1650|ner=O
@@ -471,12 +471,12 @@
 
 # text = Y'all shouldn't worry; it ain't that bad.
 # sent_id = 27
-1	Y'all	y'all	PRON	PRP	Case=Nom|Person=2|PronType=Prs	4	nsubj	_	start_char=1666|end_char=1671|ner=O
+1	Y'all	y'all	PRON	PRP	Case=Nom|Number=Sing|Person=2|PronType=Prs	4	nsubj	_	start_char=1666|end_char=1671|ner=O
 2-3	shouldn't	_	_	_	_	_	_	_	start_char=1672|end_char=1681|ner=O
 2	should	should	AUX	MD	VerbForm=Fin	4	aux	_	start_char=1672|end_char=1678
 3	n't	not	PART	RB	Polarity=Neg	4	advmod	_	start_char=1678|end_char=1681
 4	worry	worry	VERB	VB	VerbForm=Inf	0	root	_	SpaceAfter=No|start_char=1682|end_char=1687|ner=O
-5	;	;	PUNCT	:	_	10	punct	_	start_char=1687|end_char=1688|ner=O
+5	;	;	PUNCT	,	_	10	punct	_	start_char=1687|end_char=1688|ner=O
 6	it	it	PRON	PRP	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	10	nsubj	_	start_char=1689|end_char=1691|ner=O
 7-8	ain't	_	_	_	_	_	_	_	start_char=1692|end_char=1697|ner=O
 7	ai	be	AUX	VBZ	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	10	cop	_	start_char=1692|end_char=1694
@@ -609,8 +609,8 @@
 10	croissants	croissant	NOUN	NNS	Number=Plur	8	conj	_	start_char=2071|end_char=2081|ner=O
 11	and	and	CCONJ	CC	_	12	cc	_	start_char=2082|end_char=2085|ner=O
 12	café	café	NOUN	NN	Number=Sing	8	conj	_	start_char=2086|end_char=2090|ner=O
-13	au	au	X	FW	_	12	flat	_	start_char=2091|end_char=2093|ner=O
-14	lait	lait	X	FW	_	12	flat	_	SpaceAfter=No|start_char=2094|end_char=2098|ner=O
+13	au	au	X	FW	_	14	compound	_	start_char=2091|end_char=2093|ner=O
+14	lait	lait	NOUN	NN	Number=Sing	12	flat	_	SpaceAfter=No|start_char=2094|end_char=2098|ner=O
 15	.	.	PUNCT	.	_	7	punct	_	start_char=2098|end_char=2099|ner=O
 
 # text = Zoë and Björn met in Zürich last spring.
@@ -618,7 +618,7 @@
 1	Zoë	Zoë	PROPN	NNP	Number=Sing	4	nsubj	_	start_char=2100|end_char=2103|ner=S-PERSON
 2	and	and	CCONJ	CC	_	3	cc	_	start_char=2104|end_char=2107|ner=O
 3	Björn	Björn	PROPN	NNP	Number=Sing	1	conj	_	start_char=2108|end_char=2113|ner=S-PERSON
-4	met	meet	VERB	VBD	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	_	start_char=2114|end_char=2117|ner=O
+4	met	meet	VERB	VBD	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	0	root	_	start_char=2114|end_char=2117|ner=O
 5	in	in	ADP	IN	_	6	case	_	start_char=2118|end_char=2120|ner=O
 6	Zürich	Zürich	PROPN	NNP	Number=Sing	4	obl	_	start_char=2121|end_char=2127|ner=S-GPE
 7	last	last	ADJ	JJ	Degree=Pos	8	amod	_	start_char=2128|end_char=2132|ner=B-DATE
@@ -696,7 +696,7 @@
 2	it	it	PRON	PRP	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	3	nsubj	_	start_char=2366|end_char=2368|ner=O
 3	3.14	3.14	NUM	CD	NumForm=Digit|NumType=Frac	0	root	_	start_char=2369|end_char=2373|ner=S-CARDINAL
 4	or	or	CCONJ	CC	_	5	cc	_	start_char=2374|end_char=2376|ner=O
-5	3,14	3,14	NUM	CD	NumForm=Digit|NumType=Card	3	conj	_	SpaceAfter=No|start_char=2377|end_char=2381|ner=S-CARDINAL
+5	3,14	3114	NUM	CD	NumForm=Digit|NumType=Card	3	conj	_	SpaceAfter=No|start_char=2377|end_char=2381|ner=S-CARDINAL
 6	?	?	PUNCT	.	_	3	punct	_	start_char=2381|end_char=2382|ner=O
 
 # text = In the U.S., people write 1,000.50, but in much of Europe it's 1.000,50.
@@ -707,7 +707,7 @@
 4	,	,	PUNCT	,	_	3	punct	_	start_char=2394|end_char=2395|ner=O
 5	people	person	NOUN	NNS	Number=Plur	6	nsubj	_	start_char=2396|end_char=2402|ner=O
 6	write	write	VERB	VBP	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	0	root	_	start_char=2403|end_char=2408|ner=O
-7	1,000.50	1000.50	NUM	CD	NumForm=Digit|NumType=Frac	6	obj	_	SpaceAfter=No|start_char=2409|end_char=2417|ner=S-CARDINAL
+7	1,000.50	1000.50	NUM	CD	NumForm=Digit|NumType=Card	6	obj	_	SpaceAfter=No|start_char=2409|end_char=2417|ner=S-CARDINAL
 8	,	,	PUNCT	,	_	16	punct	_	start_char=2417|end_char=2418|ner=O
 9	but	but	CCONJ	CC	_	16	cc	_	start_char=2419|end_char=2422|ner=O
 10	in	in	ADP	IN	_	11	case	_	start_char=2423|end_char=2425|ner=O
@@ -717,13 +717,13 @@
 14-15	it's	_	_	_	_	_	_	_	start_char=2441|end_char=2445|ner=O
 14	it	it	PRON	PRP	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	16	nsubj	_	start_char=2441|end_char=2443
 15	's	be	AUX	VBZ	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	16	cop	_	start_char=2443|end_char=2445
-16	1.000,50	100050	NUM	CD	NumForm=Digit|NumType=Frac	6	conj	_	SpaceAfter=No|start_char=2446|end_char=2454|ner=S-CARDINAL
+16	1.000,50	100050	NUM	CD	NumForm=Digit|NumType=Card	6	conj	_	SpaceAfter=No|start_char=2446|end_char=2454|ner=S-CARDINAL
 17	.	.	PUNCT	.	_	6	punct	_	start_char=2454|end_char=2455|ner=O
 
 # text = Version 2.0.1 fixed the bug reported in issue #4512.
 # sent_id = 45
 1	Version	version	NOUN	NN	Number=Sing	3	nsubj	_	start_char=2456|end_char=2463|ner=O
-2	2.0.1	2.0.1	NUM	CD	NumForm=Digit|NumType=Frac	1	flat	_	start_char=2464|end_char=2469|ner=S-CARDINAL
+2	2.0.1	2.0.1	NUM	CD	NumForm=Digit|NumType=Card	1	flat	_	start_char=2464|end_char=2469|ner=S-CARDINAL
 3	fixed	fix	VERB	VBD	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	_	start_char=2470|end_char=2475|ner=O
 4	the	the	DET	DT	Definite=Def|PronType=Art	5	det	_	start_char=2476|end_char=2479|ner=O
 5	bug	bug	NOUN	NN	Number=Sing	3	obj	_	start_char=2480|end_char=2483|ner=O
@@ -793,7 +793,7 @@
 20	heard	hear	VERB	VBN	Tense=Past|VerbForm=Part	12	acl:relcl	_	start_char=2739|end_char=2744|ner=O
 21	of	of	ADP	IN	_	13	case	_	SpaceAfter=No|start_char=2745|end_char=2747|ner=O
 22	,	,	PUNCT	,	_	3	punct	_	start_char=2747|end_char=2748|ner=O
-23	seemed	seem	VERB	VBD	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	42	advcl	_	start_char=2749|end_char=2755|ner=O
+23	seemed	seem	VERB	VBD	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	42	advcl	_	start_char=2749|end_char=2755|ner=O
 24	promising	promising	ADJ	JJ	Degree=Pos	23	xcomp	_	start_char=2756|end_char=2765|ner=O
 25	at	at	ADP	IN	_	27	case	_	start_char=2766|end_char=2768|ner=O
 26	first	first	ADJ	JJ	Degree=Pos|NumForm=Word|NumType=Ord	27	amod	_	start_char=2769|end_char=2774|ner=S-ORDINAL
@@ -809,7 +809,7 @@
 36	the	the	DET	DT	Definite=Def|PronType=Art	37	det	_	start_char=2834|end_char=2837|ner=O
 37	experiment	experiment	NOUN	NN	Number=Sing	35	obj	_	start_char=2838|end_char=2848|ner=O
 38	under	under	ADP	IN	_	41	case	_	start_char=2849|end_char=2854|ner=O
-39	slightly	slightly	ADV	RB	Degree=Pos	40	advmod	_	start_char=2855|end_char=2863|ner=O
+39	slightly	slightly	ADV	RB	_	40	advmod	_	start_char=2855|end_char=2863|ner=O
 40	different	different	ADJ	JJ	Degree=Pos	41	amod	_	start_char=2864|end_char=2873|ner=O
 41	conditions	condition	NOUN	NNS	Number=Plur	35	obl	_	start_char=2874|end_char=2884|ner=O
 42	reported	report	VERB	VBD	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	0	root	_	start_char=2885|end_char=2893|ner=O
@@ -966,7 +966,7 @@
 4	b	b	NOUN	NN	Number=Sing	1	appos	_	SpaceAfter=No|start_char=3318|end_char=3319|ner=I-LAW
 5	)	)	PUNCT	-RRB-	_	4	punct	_	SpaceAfter=No|start_char=3319|end_char=3320|ner=I-LAW
 6	(	(	PUNCT	-LRB-	_	7	punct	_	SpaceAfter=No|start_char=3320|end_char=3321|ner=I-LAW
-7	iii	iii	NUM	LS	NumForm=Roman|NumType=Card	1	amod	_	SpaceAfter=No|start_char=3321|end_char=3324|ner=E-LAW
+7	iii	iii	NUM	CD	NumForm=Roman|NumType=Card	4	flat	_	SpaceAfter=No|start_char=3321|end_char=3324|ner=E-LAW
 8	)	)	PUNCT	-RRB-	_	7	punct	_	start_char=3324|end_char=3325|ner=O
 9	of	of	ADP	IN	_	11	case	_	start_char=3326|end_char=3328|ner=O
 10	the	the	DET	DT	Definite=Def|PronType=Art	11	det	_	start_char=3329|end_char=3332|ner=O
@@ -982,7 +982,7 @@
 # sent_id = 63
 1	See	see	VERB	VB	Mood=Imp|VerbForm=Fin	0	root	_	start_char=3377|end_char=3380|ner=O
 2	also	also	ADV	RB	_	1	advmod	_	start_char=3381|end_char=3385|ner=O
-3	Art.	art	PROPN	NNP	Abbr=Yes|Number=Sing	1	obj	_	start_char=3386|end_char=3390|ner=O
+3	Art.	art	PROPN	NNP	Number=Sing	1	obj	_	start_char=3386|end_char=3390|ner=O
 4	5	5	NUM	CD	NumForm=Digit|NumType=Card	3	flat	_	SpaceAfter=No|start_char=3391|end_char=3392|ner=S-CARDINAL
 5	,	,	PUNCT	,	_	6	punct	_	start_char=3392|end_char=3393|ner=O
 6	para	para	NOUN	NN	Number=Sing	3	list	_	SpaceAfter=No|start_char=3394|end_char=3398|ner=O
@@ -990,7 +990,7 @@
 8	3	3	NUM	CD	NumForm=Digit|NumType=Card	6	flat	_	SpaceAfter=No|start_char=3400|end_char=3401|ner=S-CARDINAL
 9	,	,	PUNCT	,	_	11	punct	_	start_char=3401|end_char=3402|ner=O
 10	and	and	CCONJ	CC	_	11	cc	_	start_char=3403|end_char=3406|ner=O
-11	Annex	annex	NOUN	NN	Number=Sing	3	conj	_	start_char=3407|end_char=3412|ner=O
+11	Annex	annex	PROPN	NNP	Number=Sing	3	conj	_	start_char=3407|end_char=3412|ner=O
 12	IV	IV	NUM	CD	NumForm=Roman|NumType=Card	11	flat	_	SpaceAfter=No|start_char=3413|end_char=3415|ner=O
 13	.	.	PUNCT	.	_	1	punct	_	SpacesAfter=\n\n|start_char=3415|end_char=3416|ner=O
 
@@ -1009,7 +1009,7 @@
 1	The	the	DET	DT	Definite=Def|PronType=Art	2	det	_	start_char=3447|end_char=3450|ner=O
 2	Nile	Nile	PROPN	NNP	Number=Sing	4	nsubj	_	start_char=3451|end_char=3455|ner=S-LOC
 3	is	be	AUX	VBZ	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	4	cop	_	start_char=3456|end_char=3458|ner=O
-4	approx	approx	ADJ	JJ	Degree=Pos	0	root	_	SpaceAfter=No|start_char=3459|end_char=3465|ner=O
+4	approx	approx	ADV	RB	_	0	root	_	SpaceAfter=No|start_char=3459|end_char=3465|ner=O
 5	.	.	PUNCT	.	_	4	punct	_	start_char=3465|end_char=3466|ner=O
 
 # text = 6,650 km long.
@@ -1082,7 +1082,7 @@
 # text = Who's next?
 # sent_id = 74
 1-2	Who's	_	_	_	_	_	_	_	start_char=3596|end_char=3601|ner=O
-1	Who	who	PRON	WP	PronType=Int	3	nsubj	_	start_char=3596|end_char=3599
+1	Who	who	PRON	WP	Case=Nom|PronType=Int	3	nsubj	_	start_char=3596|end_char=3599
 2	's	be	AUX	VBZ	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	3	cop	_	start_char=3599|end_char=3601
 3	next	next	ADJ	JJ	Degree=Pos	0	root	_	SpaceAfter=No|start_char=3602|end_char=3606|ner=O
 4	?	?	PUNCT	.	_	3	punct	_	start_char=3606|end_char=3607|ner=O
@@ -1099,7 +1099,7 @@
 # sent_id = 76
 1-2	Where'd	_	_	_	_	_	_	_	start_char=3621|end_char=3628|ner=O
 1	Where	where	ADV	WRB	PronType=Int	4	advmod	_	start_char=3621|end_char=3626
-2	'd	would	AUX	MD	VerbForm=Fin	4	aux	_	start_char=3626|end_char=3628
+2	'd	would	AUX	VBD	Mood=Ind|Number=Sing|Person=2|VerbForm=Fin	4	aux	_	start_char=3626|end_char=3628
 3	you	you	PRON	PRP	Case=Nom|Person=2|PronType=Prs	4	nsubj	_	start_char=3629|end_char=3632|ner=O
 4	go	go	VERB	VB	VerbForm=Inf	0	root	_	SpaceAfter=No|start_char=3633|end_char=3635|ner=O
 5	?	?	PUNCT	.	_	4	punct	_	start_char=3635|end_char=3636|ner=O
@@ -1192,7 +1192,7 @@
 15	said	say	VERB	VBD	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	_	start_char=3824|end_char=3828|ner=O
 16	little	little	ADJ	JJ	Degree=Pos	15	obj	_	start_char=3829|end_char=3835|ner=O
 17	about	about	ADP	IN	_	18	case	_	start_char=3836|end_char=3841|ner=O
-18	AI	AI	PROPN	NNP	Abbr=Yes|Number=Sing	16	nmod	_	SpaceAfter=No|start_char=3842|end_char=3844|ner=S-ORG
+18	AI	AI	NOUN	NN	Number=Sing	16	nmod	_	SpaceAfter=No|start_char=3842|end_char=3844|ner=S-ORG
 19	.	.	PUNCT	.	_	15	punct	_	start_char=3844|end_char=3845|ner=O
 
 # text = Critics called it "vague," "evasive," and "disappointing."
@@ -1254,18 +1254,18 @@
 8	:)	:)	SYM	NFP	_	1	discourse	_	start_char=4032|end_char=4034|ner=O
 9	good	good	ADJ	JJ	Degree=Pos	10	amod	_	start_char=4035|end_char=4039|ner=O
 10	times	time	NOUN	NNS	Number=Plur	1	parataxis	_	SpacesAfter=\n|start_char=4040|end_char=4045|ner=O
-11	lol	lol	INTJ	UH	_	13	discourse	_	start_char=4046|end_char=4049|ner=O
-12	idk	idk	ADP	IN	_	13	case	_	start_char=4050|end_char=4053|ner=O
-13	what	what	PRON	WP	PronType=Rel	1	nmod	_	start_char=4054|end_char=4058|ner=O
+11	lol	lol	INTJ	UH	_	12	discourse	_	start_char=4046|end_char=4049|ner=O
+12	idk	idk	VERB	VBP	Mood=Ind|Number=Sing|Tense=Pres|VerbForm=Fin	1	parataxis	_	start_char=4050|end_char=4053|ner=O
+13	what	what	PRON	WP	PronType=Rel	15	obl	_	start_char=4054|end_char=4058|ner=O
 14	ur	your	PRON	PRP	Case=Nom|Person=2|PronType=Prs	15	nsubj	_	start_char=4059|end_char=4061|ner=O
-15	talking	talk	VERB	VBG	Tense=Pres|VerbForm=Part	13	acl:relcl	_	start_char=4062|end_char=4069|ner=O
-16	about	about	ADP	IN	_	15	obl	_	start_char=4070|end_char=4075|ner=O
-17	tbh	tbh	NOUN	NN	Number=Sing	15	discourse	_	SpacesAfter=\n\n|start_char=4076|end_char=4079|ner=O
+15	talking	talk	VERB	VBG	Tense=Pres|VerbForm=Part	12	ccomp	_	start_char=4062|end_char=4069|ner=O
+16	about	about	ADP	IN	_	13	case	_	start_char=4070|end_char=4075|ner=O
+17	tbh	tbh	ADV	RB	_	12	advmod	_	SpacesAfter=\n\n|start_char=4076|end_char=4079|ner=O
 
 # text = The data (n = 1,024; p < 0.05) suggest a moderate effect (r = 0.31).
 # sent_id = 89
 1	The	the	DET	DT	Definite=Def|PronType=Art	2	det	_	start_char=4081|end_char=4084|ner=O
-2	data	data	NOUN	NNS	Number=Sing	12	nsubj	_	start_char=4085|end_char=4089|ner=O
+2	data	data	NOUN	NN	Number=Plur	12	nsubj	_	start_char=4085|end_char=4089|ner=O
 3	(	(	PUNCT	-LRB-	_	5	punct	_	SpaceAfter=No|start_char=4090|end_char=4091|ner=O
 4	n	n	NOUN	NN	Number=Sing	5	nsubj	_	start_char=4091|end_char=4092|ner=O
 5	=	=	SYM	SYM	_	2	parataxis	_	start_char=4093|end_char=4094|ner=O
@@ -1288,13 +1288,13 @@
 
 # text = Fig. 2 shows the distribution; Table 3 lists the outliers.
 # sent_id = 90
-1	Fig.	Figurday	PROPN	NNP	Number=Sing	3	nsubj	_	start_char=4150|end_char=4154|ner=O
+1	Fig.	Figrary	PROPN	NNP	Number=Sing	3	nsubj	_	start_char=4150|end_char=4154|ner=O
 2	2	2	NUM	CD	NumForm=Digit|NumType=Card	1	flat	_	start_char=4155|end_char=4156|ner=S-CARDINAL
 3	shows	show	VERB	VBZ	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	0	root	_	start_char=4157|end_char=4162|ner=O
 4	the	the	DET	DT	Definite=Def|PronType=Art	5	det	_	start_char=4163|end_char=4166|ner=O
 5	distribution	distribution	NOUN	NN	Number=Sing	3	obj	_	SpaceAfter=No|start_char=4167|end_char=4179|ner=O
 6	;	;	PUNCT	:	_	9	punct	_	start_char=4179|end_char=4180|ner=O
-7	Table	Table	PROPN	NNP	Number=Sing	9	nsubj	_	start_char=4181|end_char=4186|ner=O
+7	Table	table	NOUN	NN	Number=Sing	9	nsubj	_	start_char=4181|end_char=4186|ner=O
 8	3	3	NUM	CD	NumForm=Digit|NumType=Card	7	flat	_	start_char=4187|end_char=4188|ner=S-CARDINAL
 9	lists	list	VERB	VBZ	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	3	parataxis	_	start_char=4189|end_char=4194|ner=O
 10	the	the	DET	DT	Definite=Def|PronType=Art	11	det	_	start_char=4195|end_char=4198|ner=O
@@ -1304,7 +1304,7 @@
 # text = Rock 'n' roll never dies.
 # sent_id = 91
 1	Rock	rock	NOUN	NN	Number=Sing	5	compound	_	start_char=4210|end_char=4214|ner=O
-2	'	'	PUNCT	``	_	3	punct	_	SpaceAfter=No|start_char=4215|end_char=4216|ner=O
+2	'	'	PUNCT	''	_	1	punct	_	SpaceAfter=No|start_char=4215|end_char=4216|ner=O
 3	n	n	NOUN	NN	Number=Sing	5	compound	_	SpaceAfter=No|start_char=4216|end_char=4217|ner=O
 4	'	'	PUNCT	''	_	3	punct	_	start_char=4217|end_char=4218|ner=O
 5	roll	roll	NOUN	NN	Number=Sing	7	nsubj	_	start_char=4219|end_char=4223|ner=O
@@ -1323,7 +1323,7 @@
 
 # text = Fish 'n' chips, anyone?
 # sent_id = 93
-1	Fish	Fish	NOUN	NN	Number=Sing	5	compound	_	start_char=4256|end_char=4260|ner=O
+1	Fish	fish	NOUN	NN	Number=Sing	5	compound	_	start_char=4256|end_char=4260|ner=O
 2	'	'	PUNCT	``	_	5	punct	_	SpaceAfter=No|start_char=4261|end_char=4262|ner=O
 3	n	and	CCONJ	CC	_	5	cc	_	SpaceAfter=No|start_char=4262|end_char=4263|ner=O
 4	'	'	PUNCT	''	_	3	punct	_	start_char=4263|end_char=4264|ner=O
@@ -1334,7 +1334,7 @@
 
 # text = 日本 is the Japanese name for Japan.
 # sent_id = 94
-1	日本	日本	SYM	SYM	_	5	nsubj	_	start_char=4281|end_char=4283|ner=O
+1	日本	日本	NUM	CD	NumForm=Digit|NumType=Card	5	nsubj	_	start_char=4281|end_char=4283|ner=O
 2	is	be	AUX	VBZ	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	5	cop	_	start_char=4284|end_char=4286|ner=O
 3	the	the	DET	DT	Definite=Def|PronType=Art	5	det	_	start_char=4287|end_char=4290|ner=O
 4	Japanese	Japanese	ADJ	JJ	Degree=Pos	5	amod	_	start_char=4291|end_char=4299|ner=S-NORP
@@ -1348,7 +1348,7 @@
 1	The	the	DET	DT	Definite=Def|PronType=Art	2	det	_	start_char=4316|end_char=4319|ner=O
 2	word	word	NOUN	NN	Number=Sing	6	nsubj	_	start_char=4320|end_char=4324|ner=O
 3	"	"	PUNCT	``	_	4	punct	_	SpaceAfter=No|start_char=4325|end_char=4326|ner=O
-4	Москва	Москва	X	FW	_	2	appos	_	SpaceAfter=No|start_char=4326|end_char=4332|ner=S-GPE
+4	Москва	Москва	PROPN	NNP	Number=Sing	2	appos	_	SpaceAfter=No|start_char=4326|end_char=4332|ner=S-GPE
 5	"	"	PUNCT	''	_	4	punct	_	start_char=4332|end_char=4333|ner=O
 6	means	mean	VERB	VBZ	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	0	root	_	start_char=4334|end_char=4339|ner=O
 7	Moscow	Moscow	PROPN	NNP	Number=Sing	6	obj	_	start_char=4340|end_char=4346|ner=S-GPE
@@ -1365,7 +1365,7 @@
 5	–	-	SYM	SYM	ExtPos=ADP	6	case	_	SpaceAfter=No|start_char=4377|end_char=4378|ner=O
 6	9	9	NUM	CD	NumForm=Digit|NumType=Card	4	nmod	_	SpaceAfter=No|start_char=4378|end_char=4379|ner=S-CARDINAL
 7	)	)	PUNCT	-RRB-	_	4	punct	_	start_char=4379|end_char=4380|ner=O
-8	came	come	VERB	VBD	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	_	start_char=4381|end_char=4385|ner=O
+8	came	come	VERB	VBD	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	0	root	_	start_char=4381|end_char=4385|ner=O
 9	to	to	ADP	IN	_	10	case	_	start_char=4386|end_char=4388|ner=O
 10	Europe	Europe	PROPN	NNP	Number=Sing	8	obl	_	start_char=4389|end_char=4395|ner=S-LOC
 11	via	via	ADP	IN	_	14	case	_	start_char=4396|end_char=4399|ner=O
@@ -1384,7 +1384,7 @@
 # sent_id = 98
 1	Then	then	ADV	RB	PronType=Dem	6	advmod	_	SpaceAfter=No|start_char=4431|end_char=4435|ner=O
 2	,	,	PUNCT	,	_	1	punct	_	start_char=4435|end_char=4436|ner=O
-3	slowly	slowly	ADV	RB	Degree=Pos	6	advmod	_	SpaceAfter=No|start_char=4437|end_char=4443|ner=O
+3	slowly	slowly	ADV	RB	_	6	advmod	_	SpaceAfter=No|start_char=4437|end_char=4443|ner=O
 4	,	,	PUNCT	,	_	3	punct	_	start_char=4443|end_char=4444|ner=O
 5	he	he	PRON	PRP	Case=Nom|Gender=Masc|Number=Sing|Person=3|PronType=Prs	6	nsubj	_	start_char=4445|end_char=4447|ner=O
 6	turned	turn	VERB	VBD	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	_	start_char=4448|end_char=4454|ner=O
@@ -1392,7 +1392,7 @@
 8	,	,	PUNCT	,	_	9	punct	_	start_char=4461|end_char=4462|ner=O
 9	looked	look	VERB	VBD	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	6	conj	_	start_char=4463|end_char=4469|ner=O
 10	her	her	PRON	PRP	Case=Acc|Gender=Fem|Number=Sing|Person=3|PronType=Prs	9	obj	_	start_char=4470|end_char=4473|ner=O
-11	straight	straight	ADV	RB	Degree=Pos	14	advmod	_	start_char=4474|end_char=4482|ner=O
+11	straight	straight	ADV	RB	_	14	advmod	_	start_char=4474|end_char=4482|ner=O
 12	in	in	ADP	IN	_	14	case	_	start_char=4483|end_char=4485|ner=O
 13	the	the	DET	DT	Definite=Def|PronType=Art	14	det	_	start_char=4486|end_char=4489|ner=O
 14	eye	eye	NOUN	NN	Number=Sing	9	obl	_	SpaceAfter=No|start_char=4490|end_char=4493|ner=O
@@ -1421,9 +1421,9 @@
 12	3	3	NUM	CD	NumForm=Digit|NumType=Card	8	appos	_	SpaceAfter=No|start_char=4561|end_char=4562|ner=E-DATE
 13	.	.	PUNCT	.	_	5	punct	_	start_char=4562|end_char=4563|ner=O
 14	Please	please	INTJ	UH	_	15	discourse	_	start_char=4564|end_char=4570|ner=O
-15	R.S.V.P.	R.S.V.P.	PROPN	NNP	Number=Sing	5	parataxis	_	start_char=4571|end_char=4579|ner=O
+15	R.S.V.P.	r.s.v.p.	NOUN	NN	Number=Sing	5	parataxis	_	start_char=4571|end_char=4579|ner=O
 16	by	by	ADP	IN	_	17	case	_	start_char=4580|end_char=4582|ner=O
-17	Fri.	Friday	PROPN	NNP	Abbr=Yes|Number=Sing	15	nmod	_	start_char=4583|end_char=4587|ner=S-DATE
+17	Fri.	Friday	PROPN	NNP	Number=Sing	15	nmod	_	start_char=4583|end_char=4587|ner=S-DATE
 18	Late	late	ADJ	JJ	Degree=Pos	19	amod	_	start_char=4588|end_char=4592|ner=O
 19	arrivals	arrival	NOUN	NNS	Number=Plur	23	nsubj:pass	_	start_char=4593|end_char=4601|ner=O
 20	will	will	AUX	MD	VerbForm=Fin	23	aux	_	start_char=4602|end_char=4606|ner=O
@@ -1437,7 +1437,7 @@
 28	close	close	VERB	VBP	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	23	parataxis	_	start_char=4639|end_char=4644|ner=O
 29	at	at	ADP	IN	_	30	case	_	start_char=4645|end_char=4647|ner=O
 30	10:35	10:35	NUM	CD	NumForm=Digit|NumType=Card	28	obl	_	start_char=4648|end_char=4653|ner=B-TIME
-31	sharp	sharp	ADV	RB	_	28	advmod	_	SpaceAfter=No|start_char=4654|end_char=4659|ner=E-TIME
+31	sharp	sharp	ADJ	JJ	Degree=Pos	30	nmod:unmarked	_	SpaceAfter=No|start_char=4654|end_char=4659|ner=E-TIME
 32	,	,	PUNCT	,	_	35	punct	_	start_char=4659|end_char=4660|ner=O
 33	e.g.	e.g.	ADV	FW	Abbr=Yes	35	advmod	_	start_char=4661|end_char=4665|ner=O
 34	no	no	DET	DT	PronType=Neg	35	det	_	start_char=4666|end_char=4668|ner=O

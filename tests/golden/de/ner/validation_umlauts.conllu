@@ -69,9 +69,9 @@
 
 # text = GROSSBUCHSTABEN: STRASSE, GRÖSSE, ÄRGER, ÖFFNUNG, ÜBUNG.
 # sent_id = 7
-1	GROSSBUCHSTABEN	GROSSBUCHSTAB	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	0	root	_	SpaceAfter=No|start_char=404|end_char=419|ner=S-ORG
+1	GROSSBUCHSTABEN	GrodeBUCHSTABEn	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	0	root	_	SpaceAfter=No|start_char=404|end_char=419|ner=S-ORG
 2	:	:	PUNCT	$.	_	3	punct	_	start_char=419|end_char=420|ner=O
-3	STRASSE	STuß	NOUN	NE	Case=Nom|Gender=Fem|Number=Sing	1	appos	_	SpaceAfter=No|start_char=421|end_char=428|ner=O
+3	STRASSE	STRASSE	NOUN	NE	Case=Nom|Gender=Fem|Number=Sing	1	appos	_	SpaceAfter=No|start_char=421|end_char=428|ner=O
 4	,	,	PUNCT	$,	_	5	punct	_	start_char=428|end_char=429|ner=O
 5	GRÖSSE	GRÖSSE	PROPN	NE	Case=Nom|Gender=Fem|Number=Sing	3	conj	_	SpaceAfter=No|start_char=430|end_char=436|ner=O
 6	,	,	PUNCT	$,	_	7	punct	_	start_char=436|end_char=437|ner=O
@@ -90,7 +90,7 @@
 4	gibt	geben	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	0	root	_	start_char=473|end_char=477|ner=O
 5	es	es	PRON	PPER	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	4	expl	_	start_char=478|end_char=480|ner=O
 6	seit	seit	ADP	APPR	_	7	case	_	start_char=481|end_char=485|ner=O
-7	2017	wichtigtuerisch	NUM	CARD	NumType=Card	4	obl	_	start_char=486|end_char=490|ner=O
+7	2017	2017	NUM	CARD	NumType=Card	4	obl	_	start_char=486|end_char=490|ner=O
 8	offiziell	offiziell	ADJ	ADJD	Degree=Pos	4	advmod	_	SpaceAfter=No|start_char=491|end_char=500|ner=O
 9	,	,	PUNCT	$,	_	12	punct	_	start_char=500|end_char=501|ner=O
 10	etwa	etwa	ADV	ADV	_	12	advmod	_	start_char=502|end_char=506|ner=O

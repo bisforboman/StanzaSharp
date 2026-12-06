@@ -1876,7 +1876,7 @@
       "text": "You",
       "upos": "PRON",
       "xpos": "PRP",
-      "feats": "Case=Nom|Number=Sing|Person=2|PronType=Prs",
+      "feats": "Case=Nom|Person=2|PronType=Prs",
       "start_char": 503,
       "end_char": 506,
       "coref_chains": [
@@ -2472,8 +2472,8 @@
     {
       "id": 2,
       "text": "Out",
-      "upos": "ADV",
-      "xpos": "RB",
+      "upos": "ADP",
+      "xpos": "RP",
       "start_char": 678,
       "end_char": 681,
       "coref_chains": [],
@@ -3839,7 +3839,7 @@
       "text": "every",
       "upos": "DET",
       "xpos": "DT",
-      "feats": "PronType=Tot",
+      "feats": "PronType=Ind",
       "start_char": 1099,
       "end_char": 1104,
       "coref_chains": [
@@ -4502,7 +4502,7 @@
       "text": "counted",
       "upos": "VERB",
       "xpos": "VBD",
-      "feats": "Mood=Ind|Person=3|Tense=Past|VerbForm=Fin|Voice=Pass",
+      "feats": "Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin",
       "start_char": 1358,
       "end_char": 1365,
       "coref_chains": []
@@ -5302,8 +5302,8 @@
     {
       "id": 11,
       "text": "in",
-      "upos": "ADP",
-      "xpos": "IN",
+      "upos": "ADV",
+      "xpos": "RB",
       "start_char": 1632,
       "end_char": 1634,
       "coref_chains": []
@@ -5614,7 +5614,7 @@
       "text": "Who",
       "upos": "PRON",
       "xpos": "WP",
-      "feats": "Case=Nom|PronType=Int",
+      "feats": "PronType=Int",
       "start_char": 1716,
       "end_char": 1719,
       "coref_chains": []

@@ -344,7 +344,7 @@
  {
   "word": "a.m",
   "upos": "NOUN",
-  "seq2seq": "a.m",
+  "seq2seq": "a.m.",
   "edit": 0
  },
  {
@@ -596,7 +596,7 @@
  {
   "word": "https://www.example.org/about",
   "upos": "PROPN",
-  "seq2seq": "https://www.exampme.org/about",
+  "seq2seq": "https://www.example.org/about",
   "edit": 1
  },
  {
@@ -890,7 +890,7 @@
  {
   "word": "GOOGLING",
   "upos": "VERB",
-  "seq2seq": "go",
+  "seq2seq": "googl",
   "edit": 0
  },
  {
@@ -932,7 +932,7 @@
  {
   "word": "😀😀s",
   "upos": "SYM",
-  "seq2seq": "'",
+  "seq2seq": "'fs",
   "edit": 0
  },
  {
@@ -944,13 +944,13 @@
  {
   "word": "supercalifragilisticexpialidociousnessesqwertyuiopasdfgh",
   "upos": "NOUN",
-  "seq2seq": "supercalifragilisticexpicexpicexpicexpicexpicexpic",
+  "seq2seq": "supercalifragilisticexpialiousnessessessessessesse",
   "edit": 1
  },
  {
   "word": "_",
   "upos": "PUNCT",
-  "seq2seq": "-",
+  "seq2seq": "R",
   "edit": 0
  },
  {
@@ -974,7 +974,7 @@
  {
   "word": "ÉCOLES",
   "upos": "NOUN",
-  "seq2seq": "acole",
+  "seq2seq": "ocole",
   "edit": 0
  },
  {

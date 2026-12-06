@@ -1051,9 +1051,9 @@
     {
       "id": 10,
       "text": "north",
-      "upos": "ADJ",
-      "xpos": "JJ",
-      "feats": "Degree=Pos",
+      "upos": "NOUN",
+      "xpos": "NN",
+      "feats": "Number=Sing",
       "start_char": 351,
       "end_char": 356,
       "coref_chains": [
@@ -1217,7 +1217,7 @@
       "text": "ft.",
       "upos": "NOUN",
       "xpos": "NNS",
-      "feats": "Number=Sing",
+      "feats": "Number=Plur",
       "start_char": 394,
       "end_char": 397,
       "coref_chains": [],
@@ -1418,7 +1418,6 @@
       "text": "roughly",
       "upos": "ADV",
       "xpos": "RB",
-      "feats": "Degree=Pos",
       "start_char": 471,
       "end_char": 478,
       "coref_chains": [
@@ -1889,8 +1888,8 @@
     {
       "id": 12,
       "text": "Average",
-      "upos": "PROPN",
-      "xpos": "NNP",
+      "upos": "NOUN",
+      "xpos": "NN",
       "feats": "Number=Sing",
       "start_char": 655,
       "end_char": 662,
@@ -2796,8 +2795,8 @@
     {
       "id": 10,
       "text": "yen",
-      "upos": "PROPN",
-      "xpos": "NNP",
+      "upos": "NOUN",
+      "xpos": "NN",
       "feats": "Number=Sing",
       "start_char": 951,
       "end_char": 954,
@@ -3050,7 +3049,7 @@
       "text": "Holdings",
       "upos": "PROPN",
       "xpos": "NNP",
-      "feats": "Number=Plur",
+      "feats": "Number=Sing",
       "start_char": 1034,
       "end_char": 1042,
       "coref_chains": []
@@ -3177,9 +3176,9 @@
     {
       "id": 12,
       "text": "quarter",
-      "upos": "ADJ",
-      "xpos": "JJ",
-      "feats": "Degree=Pos|NumForm=Word",
+      "upos": "NOUN",
+      "xpos": "NN",
+      "feats": "NumForm=Word|NumType=Frac|Number=Sing",
       "start_char": 1076,
       "end_char": 1083,
       "coref_chains": [
@@ -3510,8 +3509,9 @@
     {
       "id": 6,
       "text": "over",
-      "upos": "ADP",
-      "xpos": "IN",
+      "upos": "DET",
+      "xpos": "DT",
+      "feats": "PronType=Ind",
       "start_char": 1178,
       "end_char": 1182,
       "coref_chains": []
@@ -4139,7 +4139,7 @@
     {
       "id": 9,
       "text": "than",
-      "upos": "SCONJ",
+      "upos": "ADP",
       "xpos": "IN",
       "start_char": 1357,
       "end_char": 1361,
@@ -4197,7 +4197,7 @@
       "id": 14,
       "text": "Chief",
       "upos": "ADJ",
-      "xpos": "JJ",
+      "xpos": "NNP",
       "feats": "Degree=Pos",
       "start_char": 1380,
       "end_char": 1385,
@@ -4595,9 +4595,9 @@
     {
       "id": 6,
       "text": "benchmark",
-      "upos": "ADJ",
-      "xpos": "JJ",
-      "feats": "Degree=Pos",
+      "upos": "NOUN",
+      "xpos": "NN",
+      "feats": "Number=Sing",
       "start_char": 1535,
       "end_char": 1544,
       "coref_chains": [
@@ -5585,7 +5585,7 @@
       "text": "rose",
       "upos": "VERB",
       "xpos": "VBD",
-      "feats": "Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin",
+      "feats": "Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin",
       "start_char": 1939,
       "end_char": 1943,
       "coref_chains": []
@@ -5615,7 +5615,7 @@
       "id": 7,
       "text": "m/m",
       "upos": "NOUN",
-      "xpos": "NN",
+      "xpos": "NNS",
       "feats": "Number=Sing",
       "start_char": 1949,
       "end_char": 1952,
@@ -7334,8 +7334,8 @@
     {
       "id": 5,
       "text": "Aa2",
-      "upos": "PROPN",
-      "xpos": "NNP",
+      "upos": "NOUN",
+      "xpos": "NN",
       "feats": "Number=Sing",
       "start_char": 2521,
       "end_char": 2524,
@@ -7413,7 +7413,7 @@
       "id": 3,
       "text": "Ratings",
       "upos": "PROPN",
-      "xpos": "NNP",
+      "xpos": "NNPS",
       "feats": "Number=Plur",
       "start_char": 2544,
       "end_char": 2551,
@@ -7636,7 +7636,7 @@
       "text": "Lower",
       "upos": "ADJ",
       "xpos": "NNP",
-      "feats": "Degree=Cmp",
+      "feats": "Degree=Pos",
       "start_char": 2613,
       "end_char": 2618,
       "coref_chains": [
@@ -7811,9 +7811,9 @@
     {
       "id": 17,
       "text": "main",
-      "upos": "ADJ",
-      "xpos": "JJ",
-      "feats": "Degree=Pos",
+      "upos": "NOUN",
+      "xpos": "NN",
+      "feats": "Number=Sing",
       "start_char": 2693,
       "end_char": 2697,
       "coref_chains": [
@@ -7838,8 +7838,8 @@
     {
       "id": 19,
       "text": "early",
-      "upos": "ADV",
-      "xpos": "RB",
+      "upos": "ADJ",
+      "xpos": "JJ",
       "feats": "Degree=Pos",
       "start_char": 2704,
       "end_char": 2709,
@@ -9847,9 +9847,9 @@
     {
       "id": 1,
       "text": "A",
-      "upos": "DET",
-      "xpos": "DT",
-      "feats": "Definite=Ind|PronType=Art",
+      "upos": "NOUN",
+      "xpos": "NN",
+      "feats": "Number=Sing",
       "start_char": 3425,
       "end_char": 3426,
       "coref_chains": [
@@ -10939,7 +10939,7 @@
       "text": "seventh",
       "upos": "ADJ",
       "xpos": "JJ",
-      "feats": "Degree=Pos|NumForm=Word|NumType=Ord",
+      "feats": "Degree=Pos|NumForm=Combi|NumType=Ord",
       "start_char": 3803,
       "end_char": 3810,
       "coref_chains": [
@@ -11351,7 +11351,7 @@
       "text": "eighth",
       "upos": "ADJ",
       "xpos": "JJ",
-      "feats": "Degree=Pos|NumForm=Combi|NumType=Ord",
+      "feats": "Degree=Pos|NumForm=Word|NumType=Ord",
       "start_char": 3968,
       "end_char": 3974,
       "coref_chains": [
@@ -11821,8 +11821,8 @@
     {
       "id": 1,
       "text": "Jury",
-      "upos": "PROPN",
-      "xpos": "NNP",
+      "upos": "NOUN",
+      "xpos": "NN",
       "feats": "Number=Sing",
       "start_char": 4165,
       "end_char": 4169,
@@ -12143,7 +12143,7 @@
       "id": 10,
       "text": "all",
       "upos": "DET",
-      "xpos": "PDT",
+      "xpos": "DT",
       "feats": "PronType=Tot",
       "start_char": 4279,
       "end_char": 4282,
@@ -12424,7 +12424,7 @@
       "text": "a.m.",
       "upos": "NOUN",
       "xpos": "NN",
-      "feats": "Number=Sing",
+      "feats": "Abbr=Yes|Number=Sing",
       "start_char": 4372,
       "end_char": 4376,
       "coref_chains": []

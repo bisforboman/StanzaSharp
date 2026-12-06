@@ -34,7 +34,7 @@
 # text = 2. Schälen Sie vier mittelgroße Äpfel, entfernen Sie das Kerngehäuse und schneiden Sie sie in dünne Spalten.
 # sent_id = 3
 1	2.	2.	ADJ	ADJA	Degree=Pos|NumType=Ord	0	_	_	start_char=103|end_char=105
-2	Schälen	schälen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	1	_	_	start_char=106|end_char=113
+2	Schälen	Schälen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	1	_	_	start_char=106|end_char=113
 3	Sie	sie	PRON	PPER	Case=Nom|Number=Plur|Person=3|PronType=Prs	2	_	_	start_char=114|end_char=117
 4	vier	vier	NUM	CARD	NumType=Card	3	_	_	start_char=118|end_char=122
 5	mittelgroße	mittelgroß	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Masc|Number=Plur	4	_	_	start_char=123|end_char=134
@@ -56,7 +56,7 @@
 # text = 3. Verrühren Sie 200 g Mehl, 100 g Zucker, 125 g weiche Butter, 2 Eier und 1 Päckchen Backpulver zu einem glatten Teig.
 # sent_id = 4
 1	3.	3.	ADJ	ADJA	Degree=Pos|NumType=Ord	0	_	_	start_char=212|end_char=214
-2	Verrühren	verrühren	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	1	_	_	start_char=215|end_char=224
+2	Verrühren	Verrühren	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	1	_	_	start_char=215|end_char=224
 3	Sie	sie	PRON	PPER	Case=Nom|Number=Plur|Person=2|Polite=Form|PronType=Prs	2	_	_	start_char=225|end_char=228
 4	200	200	NUM	CARD	NumType=Card	3	_	_	start_char=229|end_char=232
 5	g	g	NOUN	NN	Case=Acc|Gender=Neut|Number=Plur	4	_	_	start_char=233|end_char=234
@@ -240,7 +240,7 @@
 13	456	456	NUM	CARD	NumType=Card	12	_	_	start_char=1040|end_char=1043
 14	(	(	PUNCT	$(	_	13	_	_	SpaceAfter=No|start_char=1044|end_char=1045
 15	Mo.	Mo.	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	14	_	_	SpaceAfter=No|start_char=1045|end_char=1048
-16	–	–	PUNCT	$(	_	15	_	_	SpaceAfter=No|start_char=1048|end_char=1049
+16	–	"	PUNCT	$(	_	15	_	_	SpaceAfter=No|start_char=1048|end_char=1049
 17	Fr.	Fr.	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	16	_	_	start_char=1049|end_char=1052
 18	8–18	8–18	NUM	CARD	NumType=Card	17	_	_	start_char=1053|end_char=1057
 19	Uhr	Uhr	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	18	_	_	SpaceAfter=No|start_char=1058|end_char=1061
@@ -249,5 +249,5 @@
 22	schreiben	schreiben	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	21	_	_	start_char=1068|end_char=1077
 23	Sie	sie	PRON	PPER	Case=Nom|Number=Plur|Person=2|Polite=Form|PronType=Prs	22	_	_	start_char=1078|end_char=1081
 24	an	an	ADP	APPR	_	23	_	_	start_char=1082|end_char=1084
-25	support@beispiel.de	support@beispiel.d	NOUN	NN	Case=Dat|Number=Sing	24	_	_	SpaceAfter=No|start_char=1085|end_char=1104
+25	support@beispiel.de	support@beispiel.de	NOUN	NN	Case=Dat|Number=Sing	24	_	_	SpaceAfter=No|start_char=1085|end_char=1104
 26	.	.	PUNCT	$.	_	25	_	_	SpacesAfter=\n|start_char=1104|end_char=1105
