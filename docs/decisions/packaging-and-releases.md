@@ -62,7 +62,8 @@ Packages, the public API, downloads, versions and the release process, with the 
   golden texts about 2.2% of English default's UPOS, 1.4% of lemmas and 1.7% of heads changed (default_fast about 3%);
   German 1.3% of lemmas (1.9% fast) and a few heads (its parser reads lemmas), no UPOS. NER and sentiment unchanged;
   coref finds the same mentions (four chains choose another representative, through PROPN ties). The contextual
-  classifiers: one of 35 decisions changed (`'s` be → have).
+  classifiers: one of 35 decisions changed (`'s` be → have). `stanzasharp compare` against 1.15.1 with the new models:
+  identical CoNLL-U on en default and default_fast, de and sv default.
 
 - Vulnerable packages (owner's decision, 2026-11-06, asked with the question prompt, for all of the owner's repositories.
   Q1 "A vulnerable NuGet package (direct or transitive) should fail which builds?", options "Every build (Recommended)",
