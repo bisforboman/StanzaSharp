@@ -12,7 +12,9 @@ What StanzaSharp ports and supports, with the owner's decisions behind each part
   charlms are saved by the charlm trainer (`{model, epoch, global_step}`; `Nn.CharlmCheckpoint.Model` unwraps it as
   char_model.py's load does), and its `cintil_charlm` parser has a label `A'`, whose transition repr Python writes in
   double quotes (`OpenConstituent(("A'",))`, `ConstituencyParser.OpenRepr`). Spanish and French packages list coref as
-  optional; `Optional` keeps only models `Alternatives` lists, so it is not offered there (untested). Golden:
+  optional; `Optional` keeps only models `Alternatives` lists, so it is not offered there (it is English's and German's
+  very model; `compare` matched Stanza byte for byte, both backends, 2026-11-16, docs/checkpoint-findings.md; offering it waits for the
+  owner, #282). Golden:
   `tests/golden/languages/<lang>/` (a hand-written `text.txt` per language and `<package>.conllu`, `make_golden.py
   --languages-only`, `LANGUAGES`), `LanguageGoldenTests` (both backends); the models only in nightly.yml's `languages` job
   (no cache); ci.yml's shards leave the class out (`SHARD_NIGHTLY`) and the other no-skip checks exempt it. A new
@@ -37,8 +39,9 @@ What StanzaSharp ports and supports, with the owner's decisions behind each part
   trimmed of trailing white space as the tokenizers library reads them. Then (owner's choice 2026-11-09) Swedish's other
   packages: `default_fast`, `lines`, `talbanken` and `default_accurate` on KB-BERT (`KBLab/bert-base-swedish-cased`), and
   `Alternatives` for sv (the `lines_charlm` tokenizer and lemmatizer, the `lines_nocharlm` and `lines_kb-swedish-bert`
-  tagger and parser; not ner `suc3licensed`, owner's decision 2026-11-09, until its licence is checked), byte for byte
-  with no new model code (docs/checkpoint-findings.md, "Swedish"). A deliberate difference (owner's decision,
+  tagger and parser; not ner `suc3licensed`, owner's decision 2026-11-09, until its licence is checked; checked
+  2026-11-16, #280: docs/swedish.md, and offering it is still the owner's decision), byte for byte with no new model code
+  (docs/checkpoint-findings.md, "Swedish"). A deliberate difference (owner's decision,
   2026-11-09): KB-BERT's tokenizer has no `model_max_length` and Stanza doesn't set one, so Stanza never windows it and
   crashes on a sentence over 512 pieces; StanzaSharp throws an `ArgumentException` there. Golden: the packages as for every
   language, plus a `<package>+<processor>=<model>,....conllu` file per `PipelineOptions.Models` choice no package runs
