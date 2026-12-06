@@ -122,7 +122,7 @@ case ${1:-} in
     # (also in the treebank-choices cache; files that match are kept); the treebanks' and ontonotes' (#168: their packages'
     # other files are in the en-treebanks cache), constituency ptb3_electra-large (#171), ner conll03_electra-large (with
     # roberta-base, which no model reads since #215 but the RoBERTa tests do: ModelDownloader.Transformers)
-    # and coref's model with FacebookAI/xlm-roberta-large (2.24 GB; docs/coref-plan.md)
+    # and coref's model with FacebookAI/xlm-roberta-large (2.24 GB; docs/coref-plan.md), linked for German, Spanish and French
     # and German's (#170: four transformer models, german-nlp-group's ELECTRA; the rest is in the de caches; gsd's, hdt's and
     # germeval2014's on it, their packages' other files from the de cache; dbmdz/bert-base-german-cased's sentiment)
     transformers() {
@@ -141,6 +141,14 @@ case ${1:-} in
       # German coref reads the same XLM-R: linked, so the download finds it in place instead of fetching 2.24 GB again
       mkdir -p models/stanza/de/transformer && ln -sfn "$PWD/models/stanza/en/transformer/FacebookAI" models/stanza/de/transformer/FacebookAI
       "${cli[@]}" download models/stanza/de --lang de --processors tokenize,coref < /dev/null || return 1
+      # Spanish and French coref (#282; owner's decision, 2026-12-06): the same XLM-R and coref model, linked from en's, and
+      # the languages' default tokenize, mwt and pos (about 370 MB)
+      for lang in es fr; do
+        mkdir -p "models/stanza/$lang/transformer" "models/stanza/$lang/coref"
+        ln -sfn "$PWD/models/stanza/en/transformer/FacebookAI" "models/stanza/$lang/transformer/FacebookAI"
+        ln -sfn "$PWD/models/stanza/en/coref/udcoref_xlm-roberta-lora.pt" "models/stanza/$lang/coref/udcoref_xlm-roberta-lora.pt"
+        "${cli[@]}" download "models/stanza/$lang" --lang "$lang" --processors tokenize,mwt,pos,coref < /dev/null || return 1
+      done
       for package in gsd hdt; do
         "${cli[@]}" download models/stanza/de --lang de --package "$package" \
           --model "pos=${package}_german-nlp-electra,depparse=${package}_german-nlp-electra" < /dev/null || return 1

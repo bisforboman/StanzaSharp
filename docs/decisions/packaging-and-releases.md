@@ -39,7 +39,8 @@ Packages, the public API, downloads, versions and the release process, with the 
   the `VOCAB_PREFIX` word ids of newly trained classifiers. Not in the re-check but in the same release and ported with
   it: the classifier's biLSTM is packed at each row's sentence length (1.15.0 ran every row over the padded width), so a
   row's logits no longer depend on its batch (checkpoint-findings.md). What moved in the golden data: coref's
-  representative texts (English, German, the roberta-large models), two lemmas (`atis_charlm` on a URL, German's
+  representative texts (English, German, the roberta-large models; Spanish and French, #282, merged in and
+  regenerated with `--language-coref-only`: `retrasado,`, `L'un d'eux`), two lemmas (`atis_charlm` on a URL, German's
   65-letter compound in `lemma/words.json`) and the classifier's logits (by up to 0.057; none of its 33 decisions, 39 on
   `default_accurate`). Everything else was bit for bit the same apart from the version stamps, but for float noise from
   the machine in a few score files, all within the tolerances (English and German sentiment logits, up to 4.5e-5;

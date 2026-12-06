@@ -1,7 +1,9 @@
+using System.Reflection;
 using System.Text.Json.Nodes;
 using StanzaSharp.Coref;
 using StanzaSharp.Nn;
 using Xunit.Abstractions;
+using Xunit.Sdk;
 
 namespace StanzaSharp.Tests;
 
@@ -126,14 +128,55 @@ public partial class TransformerCorefTests
             Backend = Repo.PipelineBackendFor(managed),
         });
         var golden = Repo.GoldenFor(lang);
+        var texts = new[] { Path.Combine(golden, "corpus.txt") }.Concat(Directory.GetFiles(golden, "validation*.txt").Order());
+        AssertConllu(nlp, texts, Path.Combine(golden, "coref"), output);
+    }
+
+    // Spanish and French (#282): the same model after the languages' own default tokenize, mwt and pos, on
+    // languages/<lang>/coref/*.txt (make_golden.py's COREF_LANGUAGES): the CoNLL-U (chains included) and doc.coref.
+    [CorefTheory]
+    [CorefLanguage(true, "es")]
+    [CorefLanguage(false, "es")]
+    [CorefLanguage(true, "fr")]
+    [CorefLanguage(false, "fr")]
+    public void Pipeline_ReproducesStanzasCoref_SpanishAndFrench(bool managed, string lang)
+    {
+        var models = Repo.ModelsFor(lang);
+        if (!File.Exists(Path.Combine(models, "coref", "udcoref_xlm-roberta-lora.pt")))
+            Assert.Fail($"{models}/coref not found; run stanzasharp download {models} --lang {lang} --processors tokenize,mwt,pos,coref");
+        using var nlp = Pipeline.Load(models, new PipelineOptions
+        {
+            Language = lang,
+            Processors = $"{Processor.Tokenize},{Processor.Mwt},{Processor.Pos},{Processor.Coref}",
+            Backend = Repo.PipelineBackendFor(managed),
+        });
+        var folder = Path.Combine(Repo.Golden, "languages", lang, "coref");
+        var texts = Directory.GetFiles(folder, "*.txt").Order().ToList();
+        Assert.NotEmpty(texts);
+        foreach (var (txt, doc) in texts.Zip(AssertConllu(nlp, texts, folder, output)))
+        {
+            var expected = JsonNode.Parse(File.ReadAllText(Path.ChangeExtension(txt, ".chains.json")))!.AsArray();
+            Assert.Equal(expected.Select(c => (
+                c!["index"]!.GetValue<int>(), c["representative_text"]!.GetValue<string>(), c["representative_index"]?.GetValue<int>(),
+                string.Join(" ", c["mentions"]!.AsArray().Select(CorefDocumentTests.Mention)))),
+                doc.Coref.Select(c => (c.Index, c.RepresentativeText, c.RepresentativeIndex, string.Join(" ", c.Mentions))));
+        }
+    }
+
+    // nlp on each of texts against <folder>/<name>.conllu, sentence by sentence (without offsets after non-BMP characters,
+    // as PipelineTests does); every text's first differing sentence in one failure. Returns the documents, in texts' order.
+    private static List<Document> AssertConllu(Pipeline nlp, IEnumerable<string> texts, string folder, ITestOutputHelper output)
+    {
         var failures = new List<string>();
-        var texts = new[] { Path.Combine(golden, "corpus.txt") }.Concat(Directory.GetFiles(golden, "validation*.txt").Order()).ToList();
+        var docs = new List<Document>();
         foreach (var txt in texts)
         {
             var name = Path.GetFileNameWithoutExtension(txt);
             var text = File.ReadAllText(txt);
-            var actual = Conllu.Write(nlp.Process(text));
-            var expectedText = File.ReadAllText(Path.Combine(golden, "coref", name + ".conllu"));
+            var doc = nlp.Process(text);
+            docs.Add(doc);
+            var actual = Conllu.Write(doc);
+            var expectedText = File.ReadAllText(Path.Combine(folder, name + ".conllu"));
             if (PipelineTests.HasNonBmp(text))
                 (actual, expectedText) = (PipelineTests.StripOffsets(actual), PipelineTests.StripOffsets(expectedText));
             var expected = expectedText.Split("\n\n");
@@ -147,7 +190,27 @@ public partial class TransformerCorefTests
         }
 
         Assert.True(failures.Count == 0, string.Join("\n\n", failures));
+        return docs;
     }
+}
+
+/// <summary>
+/// A Spanish or French row of a coref theory (#282): its arguments plus the language, skipped, not failed, without the
+/// language's models (golden shard 4 downloads them; tools/ci-models.sh transformer).
+/// </summary>
+[AttributeUsage(AttributeTargets.Method, AllowMultiple = true)]
+public sealed class CorefLanguageAttribute : DataAttribute
+{
+    private readonly object?[] _data;
+
+    public CorefLanguageAttribute(bool managed, string lang)
+    {
+        _data = [managed, lang];
+        if (!Directory.Exists(Repo.ModelsFor(lang)))
+            Skip = $"{Repo.ModelsFor(lang)} not found; run stanzasharp download models/stanza/{lang} --lang {lang} --processors tokenize,mwt,pos,coref";
+    }
+
+    public override IEnumerable<object?[]> GetData(MethodInfo testMethod) => [_data];
 }
 
 /// <summary>Skips unless the coref model and XLM-R's files are next to <see cref="Repo.StanzaModels"/>.</summary>

@@ -1,0 +1,122 @@
+[
+ {
+  "index": 0,
+  "mentions": [
+   [
+    0,
+    6,
+    11
+   ],
+   [
+    1,
+    4,
+    6
+   ],
+   [
+    2,
+    3,
+    5
+   ],
+   [
+    3,
+    8,
+    9
+   ],
+   [
+    3,
+    19,
+    20
+   ]
+  ],
+  "representative_text": "un nuevo plan de transporte",
+  "representative_index": 0
+ },
+ {
+  "index": 1,
+  "mentions": [
+   [
+    1,
+    1,
+    3
+   ],
+   [
+    2,
+    0,
+    1
+   ],
+   [
+    5,
+    0,
+    2
+   ]
+  ],
+  "representative_text": "la alcaldesa",
+  "representative_index": 0
+ },
+ {
+  "index": 2,
+  "mentions": [
+   [
+    1,
+    13,
+    15
+   ],
+   [
+    5,
+    5,
+    7
+   ]
+  ],
+  "representative_text": "la ciudad",
+  "representative_index": 0
+ },
+ {
+  "index": 3,
+  "mentions": [
+   [
+    3,
+    14,
+    16
+   ],
+   [
+    4,
+    2,
+    3
+   ]
+  ],
+  "representative_text": "algunos comerciantes",
+  "representative_index": 0
+ },
+ {
+  "index": 4,
+  "mentions": [
+   [
+    4,
+    0,
+    7
+   ],
+   [
+    4,
+    3,
+    7
+   ],
+   [
+    4,
+    9,
+    10
+   ],
+   [
+    4,
+    17,
+    18
+   ],
+   [
+    5,
+    2,
+    3
+   ]
+  ],
+  "representative_text": "Uno de ellos, Javier Ruiz,",
+  "representative_index": 0
+ }
+]
