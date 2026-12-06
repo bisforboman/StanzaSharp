@@ -356,7 +356,7 @@ Packages, the public API, downloads, versions and the release process, with the 
     the derived tables against it, `StanzaResources_CoverEverySupportedLanguage` the languages and commits;
     `FilesFor_AreEnoughToLoadThePipeline`, `FileTableCoversEveryModelThePipelineLoads` and `LanguageTests` the file sets. CI downloads the packages per `tools/ci-models.sh` group (see "Model cache keys").
   - It fetches the `.pt` files from `huggingface.co/stanfordnlp/stanza-<lang>/resolve/<commit>/models/`
-    (`ModelDownloader.Revisions`: en `d323be19`, de `a8ecd6c8`, multilingual `e9360ddf`) and checks each against its
+    (`ModelDownloader.Revisions`: en `03960e98`, de `e7acb8e5`, multilingual `e9360ddf`) and checks each against its
     SHA-256 at that commit (`ModelDownloader.Files`; see "Model checksums"). A
     commit, not the `v1.15.0` tag: on 2026-10-20 Stanford re-uploaded English's conll03 NER models (now on conll17,
     stanza#1698) and German's NER models (germeval2014 removed, germeval2014_charlm added, the dbmdz NER removed) and moved
@@ -366,7 +366,9 @@ Packages, the public API, downloads, versions and the release process, with the 
     (`combined_nocharlm`, `combined_charlm`) models and moved the tag to `d323be19`; owner's decision 2026-10-30: adopt
     (en's entry from that day's resources_1.15.0.json, every English golden set reading pos or lemma regenerated; no code
     change: StanzaSharp ran them byte for byte as they were). About 2% of default's UPOS, 1.6% of lemmas and 1.9% of heads
-    changed on the golden texts (default_fast about 3%); sentiment, NER, coref chains unchanged.
+    changed on the golden texts (default_fast about 3%); sentiment, NER, coref chains unchanged. Stanford re-uploaded
+    them again (en pos and lemma by 2026-11-13, `03960e98`; de lemma on 2026-11-02, `e7acb8e5`); owner's decision
+    2026-12-06 (#279): adopt, as above (see "Re-uploaded en/de models").
   - It keeps files that already match. `Pipeline.Load` never downloads.
   - Model checksums (#256; owner's decisions 2026-11-06: pin SHA-256s, and check only them): downloads,
     `PipelineOptions.VerifyChecksums` and `LanguageIdentifierOptions.VerifyChecksums` check each `.pt` file against its
