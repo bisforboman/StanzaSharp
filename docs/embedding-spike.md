@@ -1,5 +1,9 @@
 # Sentence-embedding spike (issue #268)
 
+> The spike led to the StanzaSharp.Embeddings package (owner's decision, 2026-12-06): its design and the owner's
+> decisions are in [embeddings-plan.md](embeddings-plan.md). The code this page names in the sample
+> (`SentenceEmbeddingGenerator.cs`, `EmbeddingModel`, `EmbedQueryAsync`) was replaced by the package's public API.
+
 Can the managed transformer encoder (`ManagedTransformer`) run a sentence-transformers model, with the same vectors as
 Python and at a speed near ONNX Runtime's? This page records the first slice of #268 (2026-11-09): a spike in
 `samples/StanzaSharp.Benchmark`, nothing public, no new package. Whether to go further is the owner's decision (the

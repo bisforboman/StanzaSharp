@@ -94,7 +94,9 @@ Packages, the public API, downloads, versions and the release process, with the 
   - StanzaSharp.TasmanianDevil's `StanzaNerRecognizer`, `StanzaTokenNormalizer`, `SePersonnummerRecognizer`,
     `SeOrganisationsnummerRecognizer` (#234, owner's decisions 2026-10-31), `SeStreetAddressRecognizer`,
     `SePostnummerRecognizer` (owner's decisions 2026-11-02), `SeBankgiroRecognizer`, `SePlusgiroRecognizer`,
-    `SeBankAccountRecognizer`, `SeVehicleRegistrationRecognizer`, `SeDateOfBirthRecognizer` (owner's decisions 2026-11-04).
+    `SeBankAccountRecognizer`, `SeVehicleRegistrationRecognizer`, `SeDateOfBirthRecognizer` (owner's decisions 2026-11-04);
+  - StanzaSharp.Embeddings' `SentenceEmbeddingGenerator`, `SentenceEmbeddingOptions`, `SentenceEmbeddingModel` (#268,
+    owner's decisions 2026-12-06/07, docs/embeddings-plan.md).
 
   Everything else is `internal`.
   - Directory.Build.props gives every `src/*` assembly `InternalsVisibleTo` for the other StanzaSharp
@@ -119,7 +121,7 @@ Packages, the public API, downloads, versions and the release process, with the 
     longer published from 0.5; their projects and `src/StanzaSharp.Cpu.props` are gone. TorchSharp-backend users add
     `TorchSharp-cpu` or one `libtorch-cpu-<rid>` 2.10.0 themselves (TorchSharp loads a single one fine; checked with
     `libtorch-cpu-win-x64` alone). Deprecating them on nuget.org is the owner's manual step.
-  - `release.yml` packs `StanzaSharp`, `StanzaSharp.Cuda` (from `src/StanzaSharp.Cuda`), `StanzaSharp.DataIngestion`,
+  - `release.yml` packs `StanzaSharp`, `StanzaSharp.Cuda` (from `src/StanzaSharp.Cuda`), `StanzaSharp.DataIngestion`, `StanzaSharp.Embeddings` (#268),
     `StanzaSharp.TasmanianDevil` and `StanzaSharp.Tool`.
   - Subtitle line breaks (#267; owner's decisions 2026-11-09, asked on PR #269): `samples/StanzaSharp.Subtitles` stays a
     sample for now, with no package, until its rules have been measured on professionally made subtitles. It is offered
@@ -221,7 +223,18 @@ Packages, the public API, downloads, versions and the release process, with the 
     decision 2026-11-10, docs/embedding-spike.md) the model runs on `ManagedTransformer` instead of ONNX Runtime, from
     `config.json` and `pytorch_model.bin` of the same commit: the sample has no native library, and reaches the
     internal encoder through `InternalsVisibleTo` (Directory.Build.props), so it is not yet code a package user can copy. Dependabot
-    offers each new DataIngestion preview (auto-merged as a minor bump once build-test passes).
+    offers each new DataIngestion preview (auto-merged as a minor bump once build-test passes). Since #268's package
+    (2026-12-07) the sample embeds through StanzaSharp.Embeddings' public API and is no longer in `InternalsVisibleTo`.
+  - `StanzaSharp.Embeddings` (#268; owner's decision 2026-12-06: a public sentence-embedding generator in an add-on package
+    here; the design's eight points decided 2026-12-07 with the question prompt, all the recommended options, recorded in
+    docs/embeddings-plan.md): `IEmbeddingGenerator<string, Embedding<float>>` on `ManagedTransformer`, managed backend
+    only. It depends on StanzaSharp (same version), Microsoft.Extensions.AI.Abstractions 10.11.0 and
+    Microsoft.ML.Tokenizers 1.0.1 (DataIngestion's version; the tests run it on 3.0.0 too), all stable, so the package is
+    a stable version. Those two are exposed in its API, so Dependabot leaves them to be moved by hand. Its catalogue
+    (`SentenceEmbeddingModel`) pins five models' commits and the SHA-256 of six files each (`model.safetensors`, never
+    pickle), downloaded from huggingface.co by `SentenceEmbeddingGenerator.DownloadAsync` through ModelDownloader's fetch;
+    `Load` never downloads. Moving a pin is an output change (new golden data, a changelog entry). Licences (the model
+    cards'): MiniLM and the Swedish model Apache 2.0, E5 MIT; model files are never redistributed.
   - On a Windows Arm64 machine Directory.Build.props gives the runnable projects (tests/, samples/)
     `libtorch-cpu-win-arm64` (`TorchSharp-cpu` lacks it), except those setting `StanzaSharpNoLibTorch`.
   - Supported platforms (README, PACKAGE.md): managed backend wherever .NET 10 runs; CI covers linux-x64, win-x64,

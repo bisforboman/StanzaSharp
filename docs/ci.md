@@ -59,6 +59,10 @@ How `.github/workflows/` test and publish StanzaSharp, and the decisions behind 
       a shard left out is absent, not skipped (a skipped shard would fail `golden`).
       Its first step frees disk (the image's Android SDK, GHC, Swift): with every model cache restored, the downloads
       filled an older runner image's disk (2026-11-03, 30 MB left).
+      Since #268 it also runs `EmbeddingGoldenTests` (`SHARD_FOUR`) and downloads their two sentence-embedding models
+      (`tools/ci-models.sh embeddings`: all-MiniLM-L6-v2 and multilingual-e5-small into models/embeddings, 560 MB, with
+      retries, no cache, like the transformers); a pull request runs it also for `src/StanzaSharp.Embeddings/`,
+      `tests/golden/embeddings/` and the `Embedding*` test classes.
     - 1: the complement of 2, 3 and 4 (ConcurrencyTests' cancellation cases and every other class, new ones too):
       123 tests, 14.6 min. So the union is always the whole suite, each test once (checked with `--list-tests`).
     - Expected wall per shard on full: ~12–15 min (was 38–44 for one job); light: ~4–6 min.
@@ -145,7 +149,9 @@ How `.github/workflows/` test and publish StanzaSharp, and the decisions behind 
     does is a float32 near-tie, reported but not failing, owner's decision 2026-10-24 after #213); `coref-models` (#210; owner's decision 2026-11-05: nightly only, as
     roberta-large's 1.4 GB and the three models' 0.4 GB would not fit golden shard 4's disk) downloads `tools/ci-models.sh
     coref-models` each night (no cache; en from the models-en cache) and runs `RobertaCorefTests` on both backends; ci.yml's
-    shards leave the class out (`SHARD_NIGHTLY`) and the no-skip checks exempt it; `benchmark` calls benchmark.yml `quick` without
+    shards leave the class out (`SHARD_NIGHTLY`) and the no-skip checks exempt it; `embedding-models` (#268, owner's
+    decision 2026-12-07) downloads `tools/ci-models.sh embedding-models` (multilingual-e5-base and -large, the Swedish
+    sentence BERT: 3.9 GB, no cache) and runs `EmbeddingNightlyTests`, also in `SHARD_NIGHTLY` and exempted; `benchmark` calls benchmark.yml `quick` without
     the avx512 jobs (`no_avx512`). Any failure comments on the open issue "Nightly run failed" (`report`, created if
     missing; closed by a person). Never required; release.yml waits for main's push run only, so it never sees these.
   - `benchmark.yml` (owner's decision 2026-10-10): `workflow_dispatch` (inputs `lang`, `package`, `quick`) and
