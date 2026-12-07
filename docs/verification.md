@@ -229,6 +229,24 @@ sentence) with a tolerance. Largest differences from Python Stanza measured on t
   (652,046 words, both packages, every processor) no output differed among the three either; the smallest ratio of a
   parser margin to the backends' margin difference is 11 (EWT: 15) ([german-divergence.md](german-divergence.md)).
 
+### Sentence embeddings (StanzaSharp.Embeddings)
+
+There is no Stanza output for sentence embeddings. The reference is sentence-transformers' `encode` in float32 at the
+pinned versions (`tools/requirements-embedding.txt`: sentence-transformers 6.2.0, transformers 5.20.1, torch 2.14.1).
+Each model loads from Hugging Face at its pinned commit, on 70 texts (`tools/make_golden.py --embeddings-only`,
+`tests/golden/embeddings/`). The token ids must be equal, and every value within 1e-4 (docs/embeddings-plan.md, section 7):
+
+| Model | Largest difference from sentence-transformers' float32 | Where |
+|---|---:|---|
+| all-MiniLM-L6-v2 | 4.6e-7 | golden shard 4 |
+| multilingual-e5-small (passages and queries) | 2.3e-7 | golden shard 4 |
+| multilingual-e5-base | 4.4e-7 | nightly |
+| multilingual-e5-large | 3.0e-7 | nightly |
+| KBLab/sentence-bert-swedish-cased | 3.7e-7 | nightly |
+
+`EmbeddingGoldenTests` also checks that a text's vector has the same bits alone or in any batch, with any batch size,
+on 1 or 4 threads and with concurrent callers.
+
 Per-processor details: [backends.md](backends.md#phase-2-progress). On a GPU the output is identical with TF32 turned
 off (`disableTf32: true`); with TF32 on, 3 of 845 golden sentences differed on an RTX 3080 ([gpu.md](gpu.md)).
 
@@ -257,13 +275,16 @@ default packages only. The transformer tests (`Transformer*`) run in golden shar
 files from Hugging Face and the transformer models from Stanza's repository on every run (no cache: the model caches are
 near GitHub's 10 GB limit). The other languages' tests (`LanguageGoldenTests`) run only in the nightly run,
 which downloads their models (about 31 GB, Odia's with its 2 GB transformer, Swedish's with its 0.5 GB one) eight languages at a time, tests and deletes them; every other job skips them. A pull request runs that shard only when it changes what those tests read (the shared
-kernels, the TorchSharp backend, the downloader, CI, the transformer's golden data or tests); every push to main runs it.
+kernels, the TorchSharp backend, the downloader, CI, the transformer's golden data or tests, StanzaSharp.Embeddings or
+its golden data or tests); every push to main runs it. Shard 4 also downloads the two sentence-embedding models
+`EmbeddingGoldenTests` reads (all-MiniLM-L6-v2 and multilingual-e5-small, 560 MB, no cache); the three larger ones
+(`EmbeddingNightlyTests`, 3.9 GB) run only in the nightly run.
 
 The [nightly workflow](../.github/workflows/nightly.yml) runs on main every night: golden shard 4 (all of CI instead when
 main's commit had no CI run of its own, as after a Dependabot auto-merge, whose push starts no workflow), the checkpoint fuzz
 over every Stanza checkpoint with ten times CI's iterations and a new seed, [text fuzzing](text-fuzzing.md) against
-Python Stanza (1,000 texts through tokenize and mwt, 60 through each default package), and the Benchmark workflow's
-quick run. A failed night comments on the open issue "Nightly run failed".
+Python Stanza (1,000 texts through tokenize and mwt, 60 through each default package), the larger sentence-embedding
+models' golden tests, and the Benchmark workflow's quick run. A failed night comments on the open issue "Nightly run failed".
 
 On x64 runners the test steps set `ATEN_CPU_CAPABILITY=default` and `MKL_CBWR=COMPATIBLE,STRICT`, so libtorch picks
 the same kernels on every CPU the runner draws (Intel or AMD) and the TorchSharp backend gives the same bits on all of

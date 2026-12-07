@@ -129,6 +129,10 @@ docs/embedding-spike.md); with `x86-64-v3` or `-v4` they are the JIT's bits. An 
   `Avx2.IsSupported`/`Avx512F.IsSupported` checks around separately written kernels (NativeAOT compiles those checks as
   real run-time tests). Not worth it for a study; the instruction-set property is enough.
 
+StanzaSharp.Embeddings (#268) is `IsAotCompatible` too. Its vectors under AOT `x86-64-v3` and `-v4` are the JIT's bits
+(measured on MiniLM and multilingual-e5-large, docs/embedding-spike.md). The default target is 2.8× slower there, since
+it has neither Vector256 nor FMA, which is why its PACKAGE.md also recommends `x86-64-v3`.
+
 `[MethodImpl(MethodImplOptions.AggressiveOptimization)]` (round 17) does nothing under AOT: every method is compiled
 once, fully optimized, so the tier-0 problem it solves doesn't exist. It is harmless. (In the trimmed build, which still
 JITs, it works as before.)
