@@ -141,6 +141,9 @@ Split relations, own / midpoint: `case` 84 / 273, `det` 62 / 251, `mark` 42 / 11
   the guides advise against, not parser errors.
 - Removing the speaker labels and the sound descriptions in brackets changes little: 10.2% own, 38.4% midpoint.
 
+After this measurement the owner decided (2026-12-06) that the check stays this sample, with no package, and is not
+offered to Subtitle Edit (docs/decisions/packaging-and-releases.md).
+
 ## Not yet
 
 - WebVTT, cue boundaries (a sentence split between cues at a bad place), NER for names the parser misses.
