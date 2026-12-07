@@ -104,6 +104,12 @@ Reads <out>/corpus.txt and writes:
                         the smaller languages' golden data (owner's decision, 2026-10-30: one hand-written text each, CoNLL-U
                         only): every package of LANGUAGES on languages/<lang>/text.txt, with the resources.json StanzaSharp
                         embeds (src/StanzaSharp/stanza_resources.json; `--languages-only`, some of them with `--languages`)
+  embeddings/<model>.safetensors + <model>.json
+                        StanzaSharp.Embeddings' reference (#268, docs/embeddings-plan.md): sentence-transformers' encode in
+                        float32 of each EMBEDDING_MODELS model, loaded from Hugging Face at its pinned commit, on
+                        embedding_texts(): s{i}.ids (input ids after truncation) and s{i}.emb with the passage prefix,
+                        q{i}.ids and q{i}.emb with the query prefix for the first EMBEDDING_QUERIES texts (E5 only)
+                        (`--embeddings-only [--embedding-models minilm,...]`; needs tools/requirements-embedding.txt)
   pt/tiny_{legacy,zip}.pt + their stanza_convert.py output (.json/.safetensors)
                         small checkpoints in both torch.save formats for the C# .pt loader tests;
                         `python tools/make_golden.py --pt-only` regenerates just these
@@ -2177,6 +2183,79 @@ def write_transformer_golden(models, out, transformer=None):
         write_transformer_hidden_golden(models, out, tokenizer, transformer, suffix)
 
 
+# StanzaSharp.Embeddings' pinned models (SentenceEmbeddingModel): name -> (repository, commit, query prefix, passage prefix).
+EMBEDDING_MODELS = {
+    "minilm": ("sentence-transformers/all-MiniLM-L6-v2", "1110a243fdf4706b3f48f1d95db1a4f5529b4d41", "", ""),
+    "e5-small": ("intfloat/multilingual-e5-small", "614241f622f53c4eeff9890bdc4f31cfecc418b3", "query: ", "passage: "),
+    "e5-base": ("intfloat/multilingual-e5-base", "d128750597153bb5987e10b1c3493a34e5a4502a", "query: ", "passage: "),
+    "e5-large": ("intfloat/multilingual-e5-large", "3d7cfbdacd47fdda877c5cd8a79fbcc4f2a574f3", "query: ", "passage: "),
+    "swedish": ("KBLab/sentence-bert-swedish-cased", "6b5e83cd29c03729cfdc33d13b1423399b0efb5c", "", ""),
+}
+EMBEDDING_QUERIES = 10
+EMBEDDING_LANGUAGES = ["fr", "es", "ru", "ar", "zh-hans", "ja", "fi", "hi", "uk", "sv"]
+# White space and special-token texts for the tokenizers' edges (tools/embedding_spike.py's EDGE_TEXTS).
+EMBEDDING_EDGE_TEXTS = ["", " ", "  ", " leading space", "trailing space ", "two  spaces   three", "tab\there", "line\nbreak",
+                        "no\u00a0break space", "ideographic\u3000space", "a \u2581 literal \u2581meta\u2581space", "\u2581",
+                        "with <mask> in it", "<s> and </s> and <pad> and <unk>", "[CLS] and [SEP] and [MASK] and [UNK]",
+                        "zero\u200bwidth and \u200b alone", "x \t\n y", "\ufeffbom", "caf\u0065\u0301 e\u0301"]
+
+
+def embedding_texts(golden):
+    """The texts every embedding model is checked on (about 70): pipeline.conllu's sentences and validation.conllu's first 20,
+    5 paragraphs of 12 validation sentences, every validation*.conllu sentence joined (past every model's max_seq_length,
+    so truncation is exercised) and one sentence per EMBEDDING_LANGUAGES language joined, a sentence of each of those
+    languages (all of Swedish's), and EMBEDDING_EDGE_TEXTS."""
+    def sentences_of(path):
+        return [line[len("# text = "):].rstrip("\n") for line in open(path, encoding="utf-8", newline="\n") if line.startswith("# text = ")]
+
+    validation = [s for path in sorted(Path(golden).glob("validation*.conllu")) for s in sentences_of(path)]
+    first = sentences_of(Path(golden) / "validation.conllu")
+    languages = {lang: sentences_of(Path(golden) / "languages" / lang / "default.conllu") for lang in EMBEDDING_LANGUAGES}
+    texts = sentences_of(Path(golden) / "pipeline.conllu") + first[:20]
+    texts += [" ".join(first[i:i + 12]) for i in range(20, 80, 12)]
+    texts += [" ".join(validation), " ".join(languages[lang][0] for lang in EMBEDDING_LANGUAGES)]
+    texts += [languages[lang][0] for lang in EMBEDDING_LANGUAGES if lang != "sv"] + languages["sv"]
+    return texts + EMBEDDING_EDGE_TEXTS
+
+
+def write_embeddings_golden(out, names=None):
+    import sentence_transformers
+    import tokenizers
+    import transformers
+    from safetensors.numpy import save_file
+    from sentence_transformers import SentenceTransformer
+
+    texts = embedding_texts(Path("tests/golden"))
+    (Path(out) / "embeddings").mkdir(parents=True, exist_ok=True)
+    for name in names or EMBEDDING_MODELS:
+        repository, revision, query, passage = EMBEDDING_MODELS[name]
+        model = SentenceTransformer(repository, revision=revision, device="cpu")
+        model.eval()
+        tensors = {}
+
+        def run(prefix, key, items):
+            data = [prefix + t for t in items]
+            features = model.preprocess(data)
+            for i, (ids, mask) in enumerate(zip(features["input_ids"], features["attention_mask"])):
+                tensors[f"{key}{i}.ids"] = ids[:int(mask.sum())].numpy().astype(np.int64)
+            emb = model.encode(data, batch_size=32, convert_to_numpy=True)
+            for i in range(len(data)):
+                tensors[f"{key}{i}.emb"] = np.ascontiguousarray(emb[i], dtype=np.float32)
+
+        run(passage, "s", texts)
+        if query:
+            run(query, "q", texts[:EMBEDDING_QUERIES])
+        save_file(tensors, str(Path(out) / "embeddings" / f"{name}.safetensors"))
+        versions = {"sentence-transformers": sentence_transformers.__version__, "transformers": transformers.__version__,
+                    "tokenizers": tokenizers.__version__, "torch": torch.__version__.split("+")[0]}
+        info = {"repository": repository, "revision": revision, "query_prefix": query, "passage_prefix": passage,
+                "max_seq_length": model.max_seq_length, "texts": texts, "queries": EMBEDDING_QUERIES if query else 0, "versions": versions}
+        with open(Path(out) / "embeddings" / f"{name}.json", "w", encoding="utf-8", newline="\n") as f:
+            json.dump(info, f, ensure_ascii=False, indent=1)
+            f.write("\n")
+        print(f"embeddings/{name}: {len(texts)} texts, max {max(len(tensors[f's{i}.ids']) for i in range(len(texts)))} pieces")
+
+
 def main():
     global LANG
     p = argparse.ArgumentParser()
@@ -2213,6 +2292,8 @@ def main():
     p.add_argument("--options-only", action="store_true", help="only regenerate options/ (OPTION_CASES: Stanza options with a PipelineOptions property)")
     p.add_argument("--languages-only", action="store_true", help="only regenerate languages/ (LANGUAGES: one text per language, every package)")
     p.add_argument("--languages", default=None, help="with --languages-only: only these languages (comma-separated)")
+    p.add_argument("--embeddings-only", action="store_true", help="only regenerate embeddings/ (needs tools/requirements-embedding.txt)")
+    p.add_argument("--embedding-models", default=None, help="with --embeddings-only: only these EMBEDDING_MODELS (comma-separated)")
     p.add_argument("--choices", default=None, help="with --models-only: only these MODEL_CHOICES names (comma-separated)")
     args = p.parse_args()
     LANG = args.lang
@@ -2221,6 +2302,9 @@ def main():
         globals().update(GERMAN)
     if args.upos64_only:
         write_upos64_golden(args.models, out)
+        return
+    if args.embeddings_only:
+        write_embeddings_golden(out, args.embedding_models and args.embedding_models.split(","))
         return
     if args.languages_only:
         write_languages_golden(args.models, Path(args.out or "tests/golden"), args.languages and args.languages.split(","))

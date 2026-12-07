@@ -33,11 +33,13 @@ env:
     .ConcurrencyTests.ConcurrentCalls_ .FastPackageTests. .GcPressureTests. .ManagedBackendTests. .TokenizerTests.
     .CompareCommandTests. .BenchmarkCommandTests.
   SHARD_THREE: .PipelineTests. .NerTests. .SentimentTests. .InputModeTests. .DepparseTests. .NoSsplitTests.
-  # The Transformer* classes (TransformerModelTests, ...): only golden-shard 4 downloads the transformer they read.
-  SHARD_FOUR: .Transformer
+  # The Transformer* classes (TransformerModelTests, ...) and EmbeddingGoldenTests: only golden-shard 4 downloads the
+  # transformers and sentence-embedding models they read.
+  SHARD_FOUR: .Transformer .EmbeddingGoldenTests.
   # Run by no shard: the languages whose models only nightly.yml's languages job downloads (LanguageGoldenTests), and the
-  # roberta-large coref models only its coref-models job downloads (RobertaCorefTests, #210).
-  SHARD_NIGHTLY: .LanguageGoldenTests. .RobertaCorefTests.
+  # roberta-large coref models only its coref-models job downloads (RobertaCorefTests, #210), and the larger sentence-embedding
+  # models only its embedding-models job downloads (EmbeddingNightlyTests, #268).
+  SHARD_NIGHTLY: .LanguageGoldenTests. .RobertaCorefTests. .EmbeddingNightlyTests.
 
 jobs:
   # Everything builds and tests in Release: the managed backend's kernels are many times slower in Debug, which once
@@ -82,7 +84,7 @@ jobs:
           # only when it touches what they read: the torch=full files above, the downloader and CI's model lists, the
           # transformer golden data and the Transformer* tests. A processor-only change skips it; the nightly run
           # (nightly.yml) and every push to main still run it (owner's decision, 2026-10-18). The last write wins.
-          if [ -s files.txt ] && ! grep -qE '^src/StanzaSharp\.Cuda/|^src/StanzaSharp\.Nn/|^src/StanzaSharp/(BackendModels|PipelineBackend|ModelDownloader)\.cs$|^Directory\.Build\.props$|^\.github/workflows/|^tools/ci-models\.sh$|^tests/golden/(.*/)?transformer/|^tests/StanzaSharp\.Tests/Transformer[^/]*\.cs$' files.txt; then echo 'shards=[1, 2, 3]' >> "$GITHUB_OUTPUT"; fi
+          if [ -s files.txt ] && ! grep -qE '^src/StanzaSharp\.Cuda/|^src/StanzaSharp\.Nn/|^src/StanzaSharp/(BackendModels|PipelineBackend|ModelDownloader)\.cs$|^Directory\.Build\.props$|^\.github/workflows/|^tools/ci-models\.sh$|^tests/golden/(.*/)?transformer/|^tests/StanzaSharp\.Tests/Transformer[^/]*\.cs$|^src/StanzaSharp\.Embeddings/|^tests/golden/embeddings/|^tests/StanzaSharp\.Tests/Embedding[^/]*\.cs$' files.txt; then echo 'shards=[1, 2, 3]' >> "$GITHUB_OUTPUT"; fi
 
   # Build and the tests that need no model files (the model tests skip).
   build-test:
@@ -336,6 +338,13 @@ jobs:
         if: needs.changes.outputs.code != 'false' && matrix.shard == 4
         run: tools/ci-models.sh transformer
 
+      # The two sentence-embedding models EmbeddingGoldenTests read (all-MiniLM-L6-v2 and multilingual-e5-small, 560 MB;
+      # #268, docs/embeddings-plan.md), from Hugging Face at their pinned commits: downloaded on every run like the
+      # transformers, never cached.
+      - name: Download the embedding models
+        if: needs.changes.outputs.code != 'false' && matrix.shard == 4
+        run: tools/ci-models.sh embeddings
+
       # The language identifier (9 MB, LanguageIdentifierTests in shard 1): downloaded on every run, like the transformers;
       # the other jobs' no-skip checks exempt its tests.
       - name: Download the language identifier
@@ -573,8 +582,9 @@ jobs:
           # (rows with lang "de", names with German) need the German models, and TreebankPackageTests', ModelChoiceTests' and OptionTests' English rows and CharlmInputTests the
           # English treebank and alternative models, which only golden-shard has, and the Transformer* classes the transformer files
           # golden-shard 4 downloads, and LanguageIdentifierTests and MultilingualPipelineTests the language identifier golden-shard 1 downloads;
-          # LanguageGoldenTests the other languages' models and RobertaCorefTests roberta-large's, which only nightly.yml downloads.
-          if grep -h 'outcome="NotExecuted"' TestResults/*.trx | grep -v 'Run_PythonStanza_' | grep -qvE 'lang: (&quot;|")de|German|TreebankPackageTests|ModelChoiceTests|OptionTests|CharlmInputTests|Transformer|LanguageIdentifierTests|MultilingualPipelineTests|LanguageGoldenTests|RobertaCorefTests'; then
+          # LanguageGoldenTests the other languages' models and RobertaCorefTests roberta-large's, which only nightly.yml downloads;
+          # EmbeddingGoldenTests and EmbeddingNightlyTests the sentence-embedding models golden-shard 4 and nightly.yml download.
+          if grep -h 'outcome="NotExecuted"' TestResults/*.trx | grep -v 'Run_PythonStanza_' | grep -qvE 'lang: (&quot;|")de|German|TreebankPackageTests|ModelChoiceTests|OptionTests|CharlmInputTests|Transformer|LanguageIdentifierTests|MultilingualPipelineTests|LanguageGoldenTests|RobertaCorefTests|EmbeddingGoldenTests|EmbeddingNightlyTests'; then
             echo "::error::Tests were skipped; the models in models/stanza/en were not found."
             exit 1
           fi
@@ -697,8 +707,9 @@ jobs:
           # (rows with lang "de", names with German) need the German models, and TreebankPackageTests', ModelChoiceTests' and OptionTests' English rows and CharlmInputTests the
           # English treebank and alternative models, which only golden-shard has, and the Transformer* classes the transformer files
           # golden-shard 4 downloads, and LanguageIdentifierTests and MultilingualPipelineTests the language identifier golden-shard 1 downloads;
-          # LanguageGoldenTests the other languages' models and RobertaCorefTests roberta-large's, which only nightly.yml downloads.
-          if grep -h 'outcome="NotExecuted"' TestResults/*.trx | grep -v 'Run_PythonStanza_' | grep -qvE 'lang: (&quot;|")de|German|TreebankPackageTests|ModelChoiceTests|OptionTests|CharlmInputTests|Transformer|LanguageIdentifierTests|MultilingualPipelineTests|LanguageGoldenTests|RobertaCorefTests'; then
+          # LanguageGoldenTests the other languages' models and RobertaCorefTests roberta-large's, which only nightly.yml downloads;
+          # EmbeddingGoldenTests and EmbeddingNightlyTests the sentence-embedding models golden-shard 4 and nightly.yml download.
+          if grep -h 'outcome="NotExecuted"' TestResults/*.trx | grep -v 'Run_PythonStanza_' | grep -qvE 'lang: (&quot;|")de|German|TreebankPackageTests|ModelChoiceTests|OptionTests|CharlmInputTests|Transformer|LanguageIdentifierTests|MultilingualPipelineTests|LanguageGoldenTests|RobertaCorefTests|EmbeddingGoldenTests|EmbeddingNightlyTests'; then
             echo "::error::Tests were skipped; the models in models/stanza/en were not found."
             exit 1
           fi

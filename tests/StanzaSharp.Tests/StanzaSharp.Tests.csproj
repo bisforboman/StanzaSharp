@@ -46,6 +46,7 @@
     <ProjectReference Include="..\..\samples\StanzaSharp.Masking\StanzaSharp.Masking.csproj" />
     <ProjectReference Include="..\..\samples\StanzaSharp.Subtitles\StanzaSharp.Subtitles.csproj" />
     <ProjectReference Include="..\..\src\StanzaSharp.DataIngestion\StanzaSharp.DataIngestion.csproj" />
+    <ProjectReference Include="..\..\src\StanzaSharp.Embeddings\StanzaSharp.Embeddings.csproj" />
     <ProjectReference Include="..\..\src\StanzaSharp.TasmanianDevil\StanzaSharp.TasmanianDevil.csproj" />
     <!-- Built first, run by ManagedCheckTests in a process of its own (no libtorch); not referenced as an assembly. -->
     <ProjectReference Include="..\StanzaSharp.ManagedCheck\StanzaSharp.ManagedCheck.csproj" ReferenceOutputAssembly="false" />

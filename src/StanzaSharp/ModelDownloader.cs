@@ -170,7 +170,7 @@ public static class ModelDownloader
     // which its LFS pointer at that commit fixes. Stanza publishes only MD5s; the tests cross-check the downloaded models
     // against them (#256, owner's decision 2026-11-06). Authenticity comes from HTTPS to huggingface.co at a pinned
     // commit, and every model file is read as untrusted input anyway (Checkpoint.Load).
-    private static readonly HttpClient Http = new() { DefaultRequestHeaders = { { "User-Agent", "StanzaSharp" } } };
+    internal static readonly HttpClient Http = new() { DefaultRequestHeaders = { { "User-Agent", "StanzaSharp" } } };
 
     /// <summary>
     /// Downloads the English <see langword="default"/> package's models (about 600 MB) into <paramref name="modelDir"/>, laid
@@ -383,7 +383,7 @@ public static class ModelDownloader
 
     // Downloads url to target unless target already has the expected SHA-256; a new file is checked before it is put
     // in place, so a failed or wrong download never replaces a good one.
-    private static async Task FetchAsync(string target, string name, string url, string expected, HttpClient http, IProgress<string>? progress,
+    internal static async Task FetchAsync(string target, string name, string url, string expected, HttpClient http, IProgress<string>? progress,
         CancellationToken cancellationToken)
     {
         if (File.Exists(target) && await Sha256Async(target, cancellationToken) == expected)
@@ -459,7 +459,7 @@ public static class ModelDownloader
         }
     }
 
-    private static string Sha256(string path)
+    internal static string Sha256(string path)
     {
         using var file = File.OpenRead(path);
         return Convert.ToHexStringLower(SHA256.HashData(file));
