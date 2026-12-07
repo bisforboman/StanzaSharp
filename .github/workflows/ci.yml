@@ -125,10 +125,11 @@ jobs:
 
       # Package validation (Directory.Build.props): the public API against the last release's packages on nuget.org.
       # After the tests, which run the Release build this rebuilds. A version of its own, since 0.x versions skip the
-      # check (an assembly version below the baseline's is an error).
+      # check (an assembly version below the baseline's is an error). StanzaSharp.Embeddings is validated without a
+      # baseline until a release has published it (EmbeddingsBaselineVersion).
       - name: API compatibility
         run: |
-          for project in StanzaSharp StanzaSharp.Cuda; do
+          for project in StanzaSharp StanzaSharp.Cuda StanzaSharp.Embeddings; do
             dotnet pack src/$project -c Release -p:Version=999.0.0-apicheck -o "$RUNNER_TEMP/apicheck"
           done
 

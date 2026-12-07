@@ -82,6 +82,9 @@ Packages, the public API, downloads, versions and the release process, with the 
   nuget.org and fails on a binary break. `tools/changelog.py release` sets the baseline to the newest version already
   released; build-test packs both with version `999.0.0-apicheck` (0.x versions skip the check: CP0003). An intentional
   break needs the owner's decision and a regenerated suppression file (`-p:ApiCompatGenerateSuppressionFile=true`).
+  StanzaSharp.Embeddings (#268, owner's decision 2026-12-07) is validated from its first pack too, build-test included,
+  but without a baseline until a release has published it: `tools/changelog.py release` fills `EmbeddingsBaselineVersion`
+  once CHANGELOG.md's released sections name the package, so the release after its first one is the first compared.
 - Public API (user's decision for 0.1.0, 2026-10-06: "pipeline only"). It is:
   - the facade: `Pipeline`, `PipelineOptions`, `CharlmCacheOptions`, `ModelDownloader`, `Processor` (0.4),
     `PipelineBackend` (0.5);

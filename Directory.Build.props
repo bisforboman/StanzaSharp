@@ -74,6 +74,14 @@
     <EnablePackageValidation>true</EnablePackageValidation>
     <PackageValidationBaselineVersion>1.17.0</PackageValidationBaselineVersion>
   </PropertyGroup>
+  <!-- StanzaSharp.Embeddings (#268): validated from its first pack, against a baseline only once a release has published
+       it. tools/changelog.py release fills EmbeddingsBaselineVersion like PackageValidationBaselineVersion, from the
+       first release after the one that added the package. -->
+  <PropertyGroup Condition="'$(MSBuildProjectName)' == 'StanzaSharp.Embeddings' And !$(Version.StartsWith('0.'))">
+    <EmbeddingsBaselineVersion></EmbeddingsBaselineVersion>
+    <EnablePackageValidation>true</EnablePackageValidation>
+    <PackageValidationBaselineVersion Condition="'$(EmbeddingsBaselineVersion)' != ''">$(EmbeddingsBaselineVersion)</PackageValidationBaselineVersion>
+  </PropertyGroup>
   <ItemGroup Condition="'$([System.IO.Path]::GetFileName($([System.IO.Path]::GetDirectoryName($(MSBuildProjectDirectory)))))' == 'src'">
     <InternalsVisibleTo Include="StanzaSharp;StanzaSharp.Cuda;StanzaSharp.Nn;StanzaSharp.Tokenize;StanzaSharp.Mwt;StanzaSharp.Pos;StanzaSharp.Lemma;StanzaSharp.Constituency;StanzaSharp.Depparse;StanzaSharp.Ner;StanzaSharp.Sentiment;StanzaSharp.Coref;StanzaSharp.Tool;StanzaSharp.DataIngestion;StanzaSharp.TasmanianDevil;StanzaSharp.Embeddings"
                         Exclude="$(AssemblyName)" />
