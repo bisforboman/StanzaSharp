@@ -8,8 +8,8 @@ Runtime's time, with less memory, the same bits on x64, Arm64 and Native AOT `x8
 repository, like StanzaSharp.DataIngestion, and exposes Microsoft.Extensions.AI's
 `IEmbeddingGenerator<string, Embedding<float>>` on the managed encoder.
 
-This page is the design for that package. Each section ends with a recommendation; the open points are asked of the
-owner with the question prompt, and their answers are recorded at the end. Nothing is built before they answer.
+This page is the design for that package. Each section ends with a recommendation; the owner's answers (all the
+recommended options) are under "Decisions" at the end.
 
 ## 1. Package and dependencies
 
@@ -279,4 +279,19 @@ Stacked draft PRs, after the owner's answers:
 
 ## Decisions
 
-(Filled in from the owner's answers.)
+The owner's decisions (2026-12-07, asked with the question prompt, one question per point; every answer was the
+recommended option):
+
+1. Package: `StanzaSharp.Embeddings`, stable, on StanzaSharp, Microsoft.Extensions.AI.Abstractions and
+   Microsoft.ML.Tokenizers; managed backend only (section 1).
+2. Public API: the three types of section 2 (`SentenceEmbeddingGenerator`, `SentenceEmbeddingOptions`,
+   `SentenceEmbeddingModel`).
+3. Loading: mean pooling only, optional `Normalize`, everything else refused; the catalogue pins `model.safetensors`
+   (section 3).
+4. Roles: two generators over one model, the generator for passages and `Queries` for queries (section 4, A).
+5. Token counter: the `Tokenizer` property typed as ML.Tokenizers' `Tokenizer`, no new public type (section 5, A).
+6. Downloads: all five measured models, pinned to their commits and SHA-256s on huggingface.co (section 6).
+7. Exactness: golden data from a new `embeddings` step of `tools/make_golden.py`, 1e-4 of sentence-transformers'
+   float32, plus the invariance, counter, refusal, download and ManagedCheck/AOT tests (section 7).
+8. CI: MiniLM and E5-small in golden shard 4, the other three nightly; no new required job; package validation from
+   the first pack, its baseline from the first release (sections 8 and 10).
