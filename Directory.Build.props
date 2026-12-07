@@ -75,7 +75,7 @@
     <PackageValidationBaselineVersion>1.17.0</PackageValidationBaselineVersion>
   </PropertyGroup>
   <ItemGroup Condition="'$([System.IO.Path]::GetFileName($([System.IO.Path]::GetDirectoryName($(MSBuildProjectDirectory)))))' == 'src'">
-    <InternalsVisibleTo Include="StanzaSharp;StanzaSharp.Cuda;StanzaSharp.Nn;StanzaSharp.Tokenize;StanzaSharp.Mwt;StanzaSharp.Pos;StanzaSharp.Lemma;StanzaSharp.Constituency;StanzaSharp.Depparse;StanzaSharp.Ner;StanzaSharp.Sentiment;StanzaSharp.Coref;StanzaSharp.Tool;StanzaSharp.DataIngestion;StanzaSharp.TasmanianDevil"
+    <InternalsVisibleTo Include="StanzaSharp;StanzaSharp.Cuda;StanzaSharp.Nn;StanzaSharp.Tokenize;StanzaSharp.Mwt;StanzaSharp.Pos;StanzaSharp.Lemma;StanzaSharp.Constituency;StanzaSharp.Depparse;StanzaSharp.Ner;StanzaSharp.Sentiment;StanzaSharp.Coref;StanzaSharp.Tool;StanzaSharp.DataIngestion;StanzaSharp.TasmanianDevil;StanzaSharp.Embeddings"
                         Exclude="$(AssemblyName)" />
     <!-- The Cli sample compiles the Tool's DownloadCommand.cs, so it gets the Tool's access. The Rag sample embeds
          with the managed transformer encoder, which is not public (#268). -->

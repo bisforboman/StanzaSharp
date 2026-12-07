@@ -12,6 +12,12 @@
 #   tools/ci-models.sh coref-models     downloads the English-only coref models (#210: gum-nospeakers, gum-speakers and
 #                                       ontonotes-singletons_roberta-large-lora) and roberta-large (1.4 GB) for RobertaCorefTests,
 #                                       with retries; never cached, run only by nightly.yml (owner's decision, 2026-11-05)
+#   tools/ci-models.sh embeddings       downloads the sentence-embedding models EmbeddingGoldenTests read (#268:
+#                                       all-MiniLM-L6-v2 and multilingual-e5-small, 560 MB, into models/embeddings/), with
+#                                       retries; never cached
+#   tools/ci-models.sh embedding-models downloads the larger ones EmbeddingNightlyTests read (multilingual-e5-base and -large,
+#                                       KBLab/sentence-bert-swedish-cased, 3.9 GB), with retries; never cached, run only by
+#                                       nightly.yml
 #   tools/ci-models.sh langid           downloads the language identifier (models/stanza/multilingual/langid/ud.pt, 9 MB), with
 #                                       retries; never cached
 #   tools/ci-models.sh keys             writes en, en_treebanks, de, treebank_choices, en_treebanks_paths and treebank_choices_paths
@@ -155,6 +161,24 @@ case ${1:-} in
     done
     exit 1
     ;;
+  embeddings | embedding-models)
+    if [ "$1" = embeddings ]; then
+      repositories="sentence-transformers/all-MiniLM-L6-v2 intfloat/multilingual-e5-small"
+    else
+      repositories="intfloat/multilingual-e5-base intfloat/multilingual-e5-large KBLab/sentence-bert-swedish-cased"
+    fi
+    embeddings() {
+      for repository in $repositories; do
+        "${cli[@]}" download-embedding models/embeddings "$repository" < /dev/null || return 1
+      done
+    }
+    for attempt in 1 2 3; do
+      embeddings && exit 0
+      echo "download failed (attempt $attempt)" >&2
+      sleep $((attempt * 15))
+    done
+    exit 1
+    ;;
   langid)
     for attempt in 1 2 3; do
       "${cli[@]}" download models/stanza/multilingual --lang multilingual < /dev/null && exit 0
@@ -180,7 +204,7 @@ case ${1:-} in
     } >> "$out"
     ;;
   *)
-    echo "usage: $0 download GROUP | files GROUP | transformer | langid | keys" >&2
+    echo "usage: $0 download GROUP | files GROUP | transformer | coref-models | embeddings | embedding-models | langid | keys" >&2
     exit 2
     ;;
 esac
