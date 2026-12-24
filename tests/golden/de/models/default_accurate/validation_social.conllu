@@ -44,7 +44,7 @@
 5	ist	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	7	cop	_	start_char=94|end_char=97|ner=O
 6	sooo	so	ADV	ADV	_	7	advmod	_	start_char=98|end_char=102|ner=O
 7	gut	gut	ADJ	ADJD	Degree=Pos	0	root	_	start_char=103|end_char=106|ner=O
-8	😍😍	dal	PUNCT	$(	_	10	punct	_	start_char=107|end_char=109|ner=O
+8	😍😍	bu	PUNCT	$(	_	10	punct	_	start_char=107|end_char=109|ner=O
 9	unbedingt	unbedingt	ADV	ADV	_	10	advmod	_	start_char=110|end_char=119|ner=O
 10	anschauen	anschauen	VERB	VVINF	VerbForm=Inf	7	parataxis	_	SpaceAfter=No|start_char=120|end_char=129|ner=O
 11	!	!	PUNCT	$.	_	7	punct	_	SpaceAfter=No|start_char=129|end_char=130|ner=O
@@ -136,7 +136,7 @@
 8	!	!	PUNCT	$.	_	4	punct	_	SpaceAfter=No|start_char=404|end_char=405|ner=O
 9	!	!	PUNCT	$.	_	4	punct	_	SpaceAfter=No|start_char=405|end_char=406|ner=O
 10	!	!	PUNCT	$.	_	4	punct	_	start_char=406|end_char=407|ner=O
-11	💪🏃‍♀	rh	X	NE	Case=Nom|Number=Sing	4	punct	_	SpaceAfter=No|start_char=408|end_char=412|ner=O
+11	💪🏃‍♀	💪🏃‍♀	X	NE	Case=Nom|Number=Sing	4	punct	_	SpaceAfter=No|start_char=408|end_char=412|ner=O
 12	️	"	PUNCT	$(	_	4	punct	_	SpacesAfter=\n\n|start_char=412|end_char=413|ner=O
 
 # text = wer hat lust auf grillen am sonntag?
@@ -227,7 +227,7 @@
 15	Infos	Info	NOUN	NN	Case=Nom|Gender=Fem|Number=Plur	6	conj	_	start_char=664|end_char=669|ner=O
 16	hier	hier	ADV	ADV	_	15	advmod	_	SpaceAfter=No|start_char=670|end_char=674|ner=O
 17	:	:	PUNCT	$.	_	18	punct	_	start_char=674|end_char=675|ner=O
-18	https://t.co/abc123	lisdilg	PROPN	NE	Case=Nom|Number=Sing	15	appos	_	SpacesAfter=\n\n|start_char=676|end_char=695|ner=O
+18	https://t.co/abc123	https://t.co/abc123	PROPN	NE	Case=Nom|Number=Sing	15	appos	_	SpacesAfter=\n\n|start_char=676|end_char=695|ner=O
 
 # text = Hab grad meinen Kaffee über die Tastatur gekippt.
 # sent_id = 14

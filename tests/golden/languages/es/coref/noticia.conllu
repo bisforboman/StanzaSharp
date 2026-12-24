@@ -1,0 +1,123 @@
+# text = El Ayuntamiento de Valencia aprobó ayer un nuevo plan de transporte.
+# sent_id = 0
+1	El	_	DET	da0ms0	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	0	_	_	start_char=0|end_char=2
+2	Ayuntamiento	_	PROPN	np00000	_	1	_	_	start_char=3|end_char=15
+3	de	_	ADP	_	_	2	_	_	start_char=16|end_char=18
+4	Valencia	_	PROPN	_	_	3	_	_	start_char=19|end_char=27
+5	aprobó	_	VERB	vmis3s0	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	4	_	_	start_char=28|end_char=34
+6	ayer	_	ADV	rg	_	5	_	_	start_char=35|end_char=39
+7	un	_	DET	di0ms0	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	6	_	_	start_char=40|end_char=42|coref_chains=start-repr-id0
+8	nuevo	_	ADJ	aq0ms0	Gender=Masc|Number=Sing	7	_	_	start_char=43|end_char=48|coref_chains=middle-repr-id0
+9	plan	_	NOUN	ncms000	Gender=Masc|Number=Sing	8	_	_	start_char=49|end_char=53|coref_chains=middle-repr-id0
+10	de	_	ADP	sps00	_	9	_	_	start_char=54|end_char=56|coref_chains=middle-repr-id0
+11	transporte	_	NOUN	ncms000	Gender=Masc|Number=Sing	10	_	_	SpaceAfter=No|start_char=57|end_char=67|coref_chains=end-repr-id0
+12	.	_	PUNCT	fp	PunctType=Peri	11	_	_	start_char=67|end_char=68
+
+# text = Según la alcaldesa, el proyecto reducirá el tráfico en el centro de la ciudad.
+# sent_id = 1
+1	Según	_	ADP	sps00	_	0	_	_	start_char=69|end_char=74
+2	la	_	DET	da0fs0	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	1	_	_	start_char=75|end_char=77|coref_chains=start-repr-id1
+3	alcaldesa	_	NOUN	ncfs000	Gender=Fem|Number=Sing	2	_	_	SpaceAfter=No|start_char=78|end_char=87|coref_chains=end-repr-id1
+4	,	_	PUNCT	fc	PunctType=Comm	3	_	_	start_char=87|end_char=88
+5	el	_	DET	da0ms0	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	4	_	_	start_char=89|end_char=91|coref_chains=start-id0
+6	proyecto	_	NOUN	ncms000	Gender=Masc|Number=Sing	5	_	_	start_char=92|end_char=100|coref_chains=end-id0
+7	reducirá	_	VERB	vmif3s0	Mood=Ind|Number=Sing|Person=3|Tense=Fut|VerbForm=Fin	6	_	_	start_char=101|end_char=109
+8	el	_	DET	da0ms0	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	7	_	_	start_char=110|end_char=112
+9	tráfico	_	NOUN	ncms000	Gender=Masc|Number=Sing	8	_	_	start_char=113|end_char=120
+10	en	_	ADP	sps00	_	9	_	_	start_char=121|end_char=123
+11	el	_	DET	da0ms0	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	10	_	_	start_char=124|end_char=126
+12	centro	_	NOUN	ncms000	Gender=Masc|Number=Sing	11	_	_	start_char=127|end_char=133
+13	de	_	ADP	sps00	_	12	_	_	start_char=134|end_char=136
+14	la	_	DET	da0fs0	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	13	_	_	start_char=137|end_char=139|coref_chains=start-repr-id2
+15	ciudad	_	NOUN	ncfs000	Gender=Fem|Number=Sing	14	_	_	SpaceAfter=No|start_char=140|end_char=146|coref_chains=end-repr-id2
+16	.	_	PUNCT	fp	PunctType=Peri	15	_	_	start_char=146|end_char=147
+
+# text = Ella explicó que el plan incluye tres líneas de autobús y un carril para bicicletas.
+# sent_id = 2
+1	Ella	_	PRON	pp3fs000	Case=Acc,Nom|Gender=Fem|Number=Sing|Person=3|PronType=Prs	0	_	_	start_char=148|end_char=152|coref_chains=unit-id1
+2	explicó	_	VERB	vmis3s0	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	1	_	_	start_char=153|end_char=160
+3	que	_	SCONJ	cs	_	2	_	_	start_char=161|end_char=164
+4	el	_	DET	da0ms0	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	3	_	_	start_char=165|end_char=167|coref_chains=start-id0
+5	plan	_	NOUN	ncms000	Gender=Masc|Number=Sing	4	_	_	start_char=168|end_char=172|coref_chains=end-id0
+6	incluye	_	VERB	vmip3s0	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	5	_	_	start_char=173|end_char=180
+7	tres	_	NUM	dn0cp0	Number=Plur|NumForm=Word|NumType=Card	6	_	_	start_char=181|end_char=185
+8	líneas	_	NOUN	ncfp000	Gender=Fem|Number=Plur	7	_	_	start_char=186|end_char=192
+9	de	_	ADP	sps00	_	8	_	_	start_char=193|end_char=195
+10	autobús	_	NOUN	ncms000	Gender=Masc|Number=Sing	9	_	_	start_char=196|end_char=203
+11	y	_	CCONJ	cc	_	10	_	_	start_char=204|end_char=205
+12	un	_	DET	di0ms0	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	11	_	_	start_char=206|end_char=208
+13	carril	_	NOUN	ncms000	Gender=Masc|Number=Sing	12	_	_	start_char=209|end_char=215
+14	para	_	ADP	sps00	_	13	_	_	start_char=216|end_char=220
+15	bicicletas	_	NOUN	ncfp000	Gender=Fem|Number=Plur	14	_	_	SpaceAfter=No|start_char=221|end_char=231
+16	.	_	PUNCT	fp	PunctType=Peri	15	_	_	start_char=231|end_char=232
+
+# text = Los vecinos del barrio del Carmen lo recibieron con entusiasmo, aunque algunos comerciantes se quejaron de él.
+# sent_id = 3
+1	Los	_	DET	da0mp0	Definite=Def|Gender=Masc|Number=Plur|PronType=Art	0	_	_	start_char=233|end_char=236
+2	vecinos	_	NOUN	ncmp000	Gender=Masc|Number=Plur	1	_	_	start_char=237|end_char=244
+3-4	del	_	_	_	_	_	_	_	start_char=245|end_char=248
+3	de	_	ADP	spcms	_	2	_	_	_
+4	el	_	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	3	_	_	_
+5	barrio	_	NOUN	ncms000	Gender=Masc|Number=Sing	4	_	_	start_char=249|end_char=255
+6-7	del	_	_	_	_	_	_	_	start_char=256|end_char=259
+6	de	_	ADP	spcms	_	5	_	_	_
+7	el	_	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	6	_	_	_
+8	Carmen	_	PROPN	np00000	_	7	_	_	start_char=260|end_char=266
+9	lo	_	PRON	pp3msa00	Case=Acc|Gender=Masc|Number=Sing|Person=3|PrepCase=Npr|PronType=Prs	8	_	_	start_char=267|end_char=269|coref_chains=unit-id0
+10	recibieron	_	VERB	vmis3p0	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	9	_	_	start_char=270|end_char=280
+11	con	_	ADP	sps00	_	10	_	_	start_char=281|end_char=284
+12	entusiasmo	_	NOUN	ncms000	Gender=Masc|Number=Sing	11	_	_	SpaceAfter=No|start_char=285|end_char=295
+13	,	_	PUNCT	fc	PunctType=Comm	12	_	_	start_char=295|end_char=296
+14	aunque	_	SCONJ	cs	_	13	_	_	start_char=297|end_char=303
+15	algunos	_	DET	di0mp0	Gender=Masc|Number=Plur|PronType=Ind	14	_	_	start_char=304|end_char=311|coref_chains=start-repr-id3
+16	comerciantes	_	NOUN	nccp000	Number=Plur	15	_	_	start_char=312|end_char=324|coref_chains=end-repr-id3
+17	se	_	PRON	p0300000	Case=Acc|Person=3|PrepCase=Npr|PronType=Prs|Reflex=Yes	16	_	_	start_char=325|end_char=327
+18	quejaron	_	VERB	vmis3p0	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	17	_	_	start_char=328|end_char=336
+19	de	_	ADP	sps00	_	18	_	_	start_char=337|end_char=339
+20	él	_	PRON	pp3ms000	Case=Acc,Nom|Gender=Masc|Number=Sing|Person=3|PronType=Prs	19	_	_	SpaceAfter=No|start_char=340|end_char=342|coref_chains=unit-id0
+21	.	_	PUNCT	fp	PunctType=Peri	20	_	_	start_char=342|end_char=343
+
+# text = Uno de ellos, Javier Ruiz, dijo que sus clientes ya no podrán aparcar cerca de su tienda.
+# sent_id = 4
+1	Uno	_	PRON	pi0ms000	Gender=Masc|Number=Sing|PronType=Ind	0	_	_	start_char=344|end_char=347|coref_chains=start-repr-id4
+2	de	_	ADP	sps00	_	1	_	_	start_char=348|end_char=350|coref_chains=middle-repr-id4
+3	ellos	_	PRON	pp3mp000	Case=Acc,Nom|Gender=Masc|Number=Plur|Person=3|PronType=Prs	2	_	_	SpaceAfter=No|start_char=351|end_char=356|coref_chains=unit-id3,middle-repr-id4
+4	,	_	PUNCT	fc	PunctType=Comm	3	_	_	start_char=356|end_char=357|coref_chains=middle-repr-id4,start-id4
+5	Javier	_	PROPN	np00000	_	4	_	_	start_char=358|end_char=364|coref_chains=middle-repr-id4,middle-id4
+6	Ruiz	_	PROPN	_	_	5	_	_	SpaceAfter=No|start_char=365|end_char=369|coref_chains=middle-repr-id4,middle-id4
+7	,	_	PUNCT	fc	PunctType=Comm	6	_	_	start_char=369|end_char=370|coref_chains=end-repr-id4,end-id4
+8	dijo	_	VERB	vmis3s0	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	7	_	_	start_char=371|end_char=375
+9	que	_	SCONJ	cs	_	8	_	_	start_char=376|end_char=379
+10	sus	_	DET	dp3cp0	Number=Plur|Person=3|Poss=Yes|PronType=Prs	9	_	_	start_char=380|end_char=383|coref_chains=unit-id4
+11	clientes	_	NOUN	nccp000	Number=Plur	10	_	_	start_char=384|end_char=392
+12	ya	_	ADV	rg	_	11	_	_	start_char=393|end_char=395
+13	no	_	ADV	rn	Polarity=Neg	12	_	_	start_char=396|end_char=398
+14	podrán	_	AUX	vmif3p0	Mood=Ind|Number=Plur|Person=3|Tense=Fut|VerbForm=Fin	13	_	_	start_char=399|end_char=405
+15	aparcar	_	VERB	vmn0000	VerbForm=Inf	14	_	_	start_char=406|end_char=413
+16	cerca	_	ADV	rg	_	15	_	_	start_char=414|end_char=419
+17	de	_	ADP	sps00	_	16	_	_	start_char=420|end_char=422
+18	su	_	DET	dp3cs0	Number=Sing|Person=3|Poss=Yes|PronType=Prs	17	_	_	start_char=423|end_char=425|coref_chains=unit-id4
+19	tienda	_	NOUN	ncfs000	Gender=Fem|Number=Sing	18	_	_	SpaceAfter=No|start_char=426|end_char=432
+20	.	_	PUNCT	fp	PunctType=Peri	19	_	_	start_char=432|end_char=433
+
+# text = La alcaldesa le respondió que la ciudad construirá un aparcamiento al lado del mercado.
+# sent_id = 5
+1	La	_	DET	da0fs0	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	0	_	_	start_char=434|end_char=436|coref_chains=start-id1
+2	alcaldesa	_	NOUN	ncfs000	Gender=Fem|Number=Sing	1	_	_	start_char=437|end_char=446|coref_chains=end-id1
+3	le	_	PRON	pp3csd00	Case=Dat|Number=Sing|Person=3|PronType=Prs	2	_	_	start_char=447|end_char=449|coref_chains=unit-id4
+4	respondió	_	VERB	vmis3s0	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	3	_	_	start_char=450|end_char=459
+5	que	_	SCONJ	cs	_	4	_	_	start_char=460|end_char=463
+6	la	_	DET	da0fs0	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	5	_	_	start_char=464|end_char=466|coref_chains=start-id2
+7	ciudad	_	NOUN	ncfs000	Gender=Fem|Number=Sing	6	_	_	start_char=467|end_char=473|coref_chains=end-id2
+8	construirá	_	VERB	vmif3s0	Mood=Ind|Number=Sing|Person=3|Tense=Fut|VerbForm=Fin	7	_	_	start_char=474|end_char=484
+9	un	_	DET	di0ms0	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	8	_	_	start_char=485|end_char=487
+10	aparcamiento	_	NOUN	ncms000	Gender=Masc|Number=Sing	9	_	_	start_char=488|end_char=500
+11-12	al	_	_	_	_	_	_	_	start_char=501|end_char=503
+11	a	_	ADP	spcms	ExtPos=ADP	10	_	_	_
+12	el	_	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	11	_	_	_
+13	lado	_	NOUN	_	_	12	_	_	start_char=504|end_char=508
+14-15	del	_	_	_	_	_	_	_	start_char=509|end_char=512
+14	de	_	ADP	_	_	13	_	_	_
+15	el	_	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	14	_	_	_
+16	mercado	_	NOUN	ncms000	Gender=Masc|Number=Sing	15	_	_	SpaceAfter=No|start_char=513|end_char=520
+17	.	_	PUNCT	fp	PunctType=Peri	16	_	_	SpacesAfter=\n|start_char=520|end_char=521

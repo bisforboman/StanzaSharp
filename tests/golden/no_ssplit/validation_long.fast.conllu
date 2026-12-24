@@ -237,7 +237,7 @@
 91	the	the	DET	DT	Definite=Def|PronType=Art	92	det	_	start_char=1240|end_char=1243|ner=O
 92	authors	author	NOUN	NNS	Number=Plur	94	obl	_	SpaceAfter=No|start_char=1244|end_char=1251|ner=O
 93	,	,	PUNCT	,	_	92	punct	_	start_char=1251|end_char=1252|ner=O
-94	provide	provide	VERB	VB	VerbForm=Inf	80	conj	_	start_char=1253|end_char=1260|ner=O
+94	provide	provide	VERB	VB	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	80	conj	_	start_char=1253|end_char=1260|ner=O
 95	long	long	ADJ	JJ	Degree=Pos	97	amod	_	SpaceAfter=No|start_char=1261|end_char=1265|ner=O
 96	-	-	PUNCT	HYPH	_	95	punct	_	SpaceAfter=No|start_char=1265|end_char=1266|ner=O
 97	term	term	NOUN	NN	Number=Sing	99	compound	_	start_char=1266|end_char=1270|ner=O
@@ -290,7 +290,7 @@
 16	summer	summer	NOUN	NN	Number=Sing	12	obl	_	start_char=1499|end_char=1505|ner=O
 17	the	the	DET	DT	Definite=Def|PronType=Art	18	det	_	start_char=1506|end_char=1509|ner=O
 18	river	river	NOUN	NN	Number=Sing	19	nsubj	_	start_char=1510|end_char=1515|ner=O
-19	flooded	flood	VERB	VBD	Mood=Ind|Tense=Past|VerbForm=Fin	16	acl:relcl	_	SpaceAfter=No|start_char=1516|end_char=1523|ner=O
+19	flooded	flood	VERB	VBD	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	16	acl:relcl	_	SpaceAfter=No|start_char=1516|end_char=1523|ner=O
 20	,	,	PUNCT	,	_	25	punct	_	start_char=1523|end_char=1524|ner=O
 21	the	the	DET	DT	Definite=Def|PronType=Art	22	det	_	start_char=1525|end_char=1528|ner=O
 22	summer	summer	NOUN	NN	Number=Sing	25	obl:unmarked	_	start_char=1529|end_char=1535|ner=O
@@ -351,7 +351,7 @@
 77	conversation	conversation	NOUN	NN	Number=Sing	74	nmod	_	start_char=1812|end_char=1824|ner=O
 78	that	that	PRON	WDT	PronType=Rel	81	nsubj	_	start_char=1825|end_char=1829|ner=O
 79	never	never	ADV	RB	PronType=Neg	81	advmod	_	start_char=1830|end_char=1835|ner=O
-80	quite	quite	DET	PDT	PronType=Ind	81	advmod	_	start_char=1836|end_char=1841|ner=O
+80	quite	quite	ADV	RB	_	81	advmod	_	start_char=1836|end_char=1841|ner=O
 81	ends	end	VERB	VBZ	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	77	acl:relcl	_	SpaceAfter=No|start_char=1842|end_char=1846|ner=O
 82	.	.	PUNCT	.	_	1	punct	_	SpacesAfter=\n\n|start_char=1846|end_char=1847|ner=O
 
@@ -469,12 +469,12 @@
 1	She	she	PRON	PRP	Case=Nom|Gender=Fem|Number=Sing|Person=3|PronType=Prs	2	nsubj	_	start_char=2223|end_char=2226|ner=O
 2	has	have	VERB	VBZ	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	0	root	_	start_char=2227|end_char=2230|ner=O
 3	a	a	DET	DT	Definite=Ind|PronType=Art	4	det	_	start_char=2231|end_char=2232|ner=O
-4	Ph.D	Ph.D	NOUN	NN	Number=Sing	2	obj	_	SpaceAfter=No|start_char=2233|end_char=2237|ner=O
+4	Ph.D	ph.d	NOUN	NN	Number=Sing	2	obj	_	SpaceAfter=No|start_char=2233|end_char=2237|ner=O
 5	.	.	PUNCT	.	_	7	punct	_	start_char=2237|end_char=2238|ner=O
 6	He	he	PRON	PRP	Case=Nom|Gender=Masc|Number=Sing|Person=3|PronType=Prs	7	nsubj	_	start_char=2239|end_char=2241|ner=O
 7	has	have	VERB	VBZ	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	2	parataxis	_	start_char=2242|end_char=2245|ner=O
 8	an	a	DET	DT	Definite=Ind|PronType=Art	9	det	_	start_char=2246|end_char=2248|ner=O
-9	M.B.A.	M.B.A.	NOUN	NN	Number=Sing	7	obj	_	start_char=2249|end_char=2255|ner=O
+9	M.B.A.	m.b.a.	NOUN	NN	Number=Sing	7	obj	_	start_char=2249|end_char=2255|ner=O
 10	Neither	neither	CCONJ	CC	Polarity=Neg	11	cc:preconj	_	start_char=2256|end_char=2263|ner=O
 11	has	have	VERB	VBZ	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	7	conj	_	start_char=2264|end_char=2267|ner=O
 12	a	a	DET	DT	Definite=Ind|PronType=Art	13	det	_	start_char=2268|end_char=2269|ner=O
@@ -484,7 +484,7 @@
 # text = Bring snacks, drinks, napkins, etc. Don't forget the ice.
 # sent_id = 9
 # sentiment = 0
-1	Bring	bring	VERB	VB	Mood=Imp|Person=2|VerbForm=Fin	0	root	_	start_char=2276|end_char=2281|ner=O
+1	Bring	bring	VERB	VB	Mood=Imp|VerbForm=Fin	0	root	_	start_char=2276|end_char=2281|ner=O
 2	snacks	snack	NOUN	NNS	Number=Plur	1	obj	_	SpaceAfter=No|start_char=2282|end_char=2288|ner=O
 3	,	,	PUNCT	,	_	4	punct	_	start_char=2288|end_char=2289|ner=O
 4	drinks	drink	NOUN	NNS	Number=Plur	2	conj	_	SpaceAfter=No|start_char=2290|end_char=2296|ner=O
@@ -518,7 +518,7 @@
 12	we	we	PRON	PRP	Case=Nom|Number=Plur|Person=1|PronType=Prs	13	nsubj	_	start_char=2381|end_char=2383|ner=O
 13	go	go	VERB	VBP	Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin	5	parataxis	_	start_char=2384|end_char=2386|ner=O
 14	to	to	ADP	IN	_	16	case	_	start_char=2387|end_char=2389|ner=O
-15	St.	St.	PROPN	NNP	Number=Sing	16	nmod:desc	_	start_char=2390|end_char=2393|ner=B-GPE
+15	St.	St.	PROPN	NNP	Abbr=Yes|Number=Sing	16	nmod:desc	_	start_char=2390|end_char=2393|ner=B-GPE
 16	Louis	Louis	PROPN	NNP	Number=Sing	13	obl	_	SpaceAfter=No|start_char=2394|end_char=2399|ner=E-GPE
 17	.	.	PUNCT	.	_	5	punct	_	SpacesAfter=\n\n|start_char=2399|end_char=2400|ner=O
 
@@ -584,9 +584,9 @@
 2	sample	sample	NOUN	NN	Number=Sing	3	compound	_	start_char=2582|end_char=2588|ner=O
 3	size	size	NOUN	NN	Number=Sing	5	nsubj	_	start_char=2589|end_char=2593|ner=O
 4	was	be	AUX	VBD	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	5	cop	_	start_char=2594|end_char=2597|ner=O
-5	approx	approx	ADJ	JJ	Degree=Pos	0	root	_	SpaceAfter=No|start_char=2598|end_char=2604|ner=O
-6	.	.	PUNCT	.	_	7	punct	_	start_char=2604|end_char=2605|ner=O
-7	300	300	NUM	CD	NumForm=Digit|NumType=Card	5	parataxis	_	SpaceAfter=No|start_char=2606|end_char=2609|ner=S-CARDINAL
+5	approx	approx	ADV	RB	_	0	root	_	SpaceAfter=No|start_char=2598|end_char=2604|ner=O
+6	.	.	PUNCT	.	_	5	punct	_	start_char=2604|end_char=2605|ner=O
+7	300	300	NUM	CD	NumForm=Digit|NumType=Card	5	obl:unmarked	_	SpaceAfter=No|start_char=2606|end_char=2609|ner=S-CARDINAL
 8	.	.	PUNCT	.	_	11	punct	_	start_char=2609|end_char=2610|ner=O
 9	It	it	PRON	PRP	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	11	nsubj	_	start_char=2611|end_char=2613|ner=O
 10	was	be	AUX	VBD	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	11	cop	_	start_char=2614|end_char=2617|ner=O
@@ -800,11 +800,11 @@
 24	an	a	DET	DT	Definite=Ind|PronType=Art	25	det	_	start_char=3237|end_char=3239|ner=O
 25	office	office	NOUN	NN	Number=Sing	22	obl	_	SpaceAfter=No|start_char=3240|end_char=3246|ner=O
 26	,	,	PUNCT	,	_	27	punct	_	start_char=3246|end_char=3247|ner=O
-27	wear	wear	VERB	VB	Mood=Imp|VerbForm=Inf	22	conj	_	start_char=3248|end_char=3252|ner=O
+27	wear	wear	VERB	VB	VerbForm=Inf	22	conj	_	start_char=3248|end_char=3252|ner=O
 28	a	a	DET	DT	Definite=Ind|PronType=Art	29	det	_	start_char=3253|end_char=3254|ner=O
 29	tie	tie	NOUN	NN	Number=Sing	27	obj	_	SpaceAfter=No|start_char=3255|end_char=3258|ner=O
 30	,	,	PUNCT	,	_	31	punct	_	start_char=3258|end_char=3259|ner=O
-31	drink	drink	VERB	VB	Mood=Imp|VerbForm=Inf	27	conj	_	start_char=3260|end_char=3265|ner=O
+31	drink	drink	VERB	VB	VerbForm=Inf	27	conj	_	start_char=3260|end_char=3265|ner=O
 32	black	black	ADJ	JJ	Degree=Pos	33	amod	_	start_char=3266|end_char=3271|ner=O
 33	coffee	coffee	NOUN	NN	Number=Sing	31	obj	_	SpaceAfter=No|start_char=3272|end_char=3278|ner=O
 34	,	,	PUNCT	,	_	36	punct	_	start_char=3278|end_char=3279|ner=O
@@ -817,7 +817,7 @@
 41	have	have	AUX	VB	VerbForm=Inf	42	aux	_	start_char=3304|end_char=3308|ner=O
 42	laughed	laugh	VERB	VBN	Tense=Past|VerbForm=Part	0	root	_	start_char=3309|end_char=3316|ner=O
 43	at	at	ADP	IN	_	46	case	_	start_char=3317|end_char=3319|ner=O
-44	every	every	DET	DT	PronType=Ind	46	det	_	start_char=3320|end_char=3325|ner=O
+44	every	every	DET	DT	PronType=Tot	46	det	_	start_char=3320|end_char=3325|ner=O
 45	single	single	ADJ	JJ	Degree=Pos	46	amod	_	start_char=3326|end_char=3332|ner=O
 46	one	one	NUM	CD	NumForm=Word|NumType=Card	42	obl	_	start_char=3333|end_char=3336|ner=S-CARDINAL
 47	of	of	ADP	IN	_	49	case	_	start_char=3337|end_char=3339|ner=O
@@ -877,7 +877,7 @@
 101	recognize	recognize	VERB	VB	VerbForm=Inf	92	conj	_	SpaceAfter=No|start_char=3574|end_char=3583|ner=O
 102	,	,	PUNCT	,	_	103	punct	_	start_char=3583|end_char=3584|ner=O
 103	let	let	VERB	VB	Mood=Imp|VerbForm=Fin	92	conj	_	start_char=3585|end_char=3588|ner=O
-104	alone	alone	ADV	RB	_	103	advmod	_	start_char=3589|end_char=3594|ner=O
+104	alone	alone	ADJ	JJ	Degree=Pos	103	fixed	_	start_char=3589|end_char=3594|ner=O
 105	approve	approve	VERB	VB	VerbForm=Inf	103	xcomp	_	start_char=3595|end_char=3602|ner=O
 106	of	of	ADP	IN	_	109	case	_	SpaceAfter=No|start_char=3603|end_char=3605|ner=O
 107	,	,	PUNCT	,	_	109	punct	_	start_char=3605|end_char=3606|ner=O
@@ -910,9 +910,9 @@
 17	too	too	ADV	RB	_	18	advmod	_	start_char=3714|end_char=3717|ner=O
 18	expensive	expensive	ADJ	JJ	Degree=Pos	11	advcl	_	SpaceAfter=No|start_char=3718|end_char=3727|ner=O
 19	,	,	PUNCT	,	_	25	punct	_	start_char=3727|end_char=3728|ner=O
-20	and	and	CCONJ	CC	_	31	cc	_	start_char=3729|end_char=3732|ner=O
+20	and	and	CCONJ	CC	_	25	cc	_	start_char=3729|end_char=3732|ner=O
 21	because	because	SCONJ	IN	_	25	mark	_	start_char=3733|end_char=3740|ner=O
-22	walking	walking	NOUN	NN	Number=Sing	25	nsubj	_	start_char=3741|end_char=3748|ner=O
+22	walking	walk	VERB	VBG	Tense=Pres|VerbForm=Part	25	csubj	_	start_char=3741|end_char=3748|ner=O
 23	would	would	AUX	MD	VerbForm=Fin	25	aux	_	start_char=3749|end_char=3754|ner=O
 24	have	have	AUX	VB	VerbForm=Inf	25	aux	_	start_char=3755|end_char=3759|ner=O
 25	taken	take	VERB	VBN	Tense=Past|VerbForm=Part	18	conj	_	start_char=3760|end_char=3765|ner=O
@@ -922,7 +922,7 @@
 29	,	,	PUNCT	,	_	25	punct	_	start_char=3782|end_char=3783|ner=O
 30	we	we	PRON	PRP	Case=Nom|Number=Plur|Person=1|PronType=Prs	31	nsubj	_	start_char=3784|end_char=3786|ner=O
 31	did	do	VERB	VBD	Mood=Ind|Number=Plur|Person=1|Tense=Past|VerbForm=Fin	0	root	_	start_char=3787|end_char=3790|ner=O
-32	what	what	PRON	WP	Case=Acc|PronType=Rel	31	obj	_	start_char=3791|end_char=3795|ner=O
+32	what	what	PRON	WP	PronType=Rel	31	obj	_	start_char=3791|end_char=3795|ner=O
 33	any	any	DET	DT	PronType=Ind	35	det	_	start_char=3796|end_char=3799|ner=O
 34	reasonable	reasonable	ADJ	JJ	Degree=Pos	35	amod	_	start_char=3800|end_char=3810|ner=O
 35	group	group	NOUN	NN	Number=Sing	39	nsubj	_	start_char=3811|end_char=3816|ner=O
@@ -1007,7 +1007,7 @@
 36	painted	paint	VERB	VBN	Tense=Past|VerbForm=Part|Voice=Pass	37	amod	_	start_char=4161|end_char=4168|ner=O
 37	plaster	plaster	NOUN	NN	Number=Sing	34	nmod	_	start_char=4169|end_char=4176|ner=O
 38	showing	show	VERB	VBG	VerbForm=Ger	34	acl	_	start_char=4177|end_char=4184|ner=O
-39	what	what	PRON	WP	Case=Acc|PronType=Rel	38	obj	_	start_char=4185|end_char=4189|ner=O
+39	what	what	PRON	WP	PronType=Rel	38	obj	_	start_char=4185|end_char=4189|ner=O
 40	may	may	AUX	MD	VerbForm=Fin	43	aux	_	start_char=4190|end_char=4193|ner=O
 41	be	be	AUX	VB	VerbForm=Inf	43	cop	_	start_char=4194|end_char=4196|ner=O
 42	a	a	DET	DT	Definite=Ind|PronType=Art	43	det	_	start_char=4197|end_char=4198|ner=O

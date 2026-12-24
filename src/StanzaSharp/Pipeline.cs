@@ -34,7 +34,7 @@ public sealed class Pipeline : IDisposable
     // Every processor in Stanza's order, coref (optional, never in a package's default list) included.
     internal const string StanzaOrder = $"{Processor.Tokenize},{Processor.Mwt},{Processor.Pos},{Processor.Lemma},{Processor.Constituency},{Processor.Coref},{Processor.Depparse},{Processor.Sentiment},{Processor.Ner}";
 
-    // The multilingual coref model, English's and German's (docs/coref-plan.md).
+    // The multilingual coref model, English's, German's, Spanish's and French's (docs/coref-plan.md, #282).
     internal const string CorefModel = "udcoref_xlm-roberta-lora";
 
     /// <summary>The package <see cref="PipelineOptions.Package"/> selects by default: Stanza's English <see langword="default"/>.</summary>
@@ -131,6 +131,8 @@ public sealed class Pipeline : IDisposable
             ["sentiment"] = ["sb10k_dbmdz-bert-german-cased"],
             ["coref"] = [CorefModel],
         },
+        ["es"] = new() { ["coref"] = [CorefModel] }, // #282: the same multilingual model as en and de
+        ["fr"] = new() { ["coref"] = [CorefModel] },
         ["sv"] = new()
         {
             ["tokenize"] = ["lines_charlm", "talbanken_charlm"],
@@ -161,7 +163,7 @@ public sealed class Pipeline : IDisposable
 
     // Stanza's optional processors (resources.json's packages' "optional"): a package's model for them, run only when
     // Processors or Models names the processor (owner's decision, 2026-10-20: coref is opt-in). Only those Alternatives
-    // lists (ported and tested for the language: Spanish and French packages list coref too).
+    // lists (ported and tested for the language).
     internal static readonly Dictionary<string, Dictionary<string, Dictionary<string, string>>> Optional =
         SupportedPackages.ToDictionary(l => l.Key, l => l.Value
             .Select(p => (Package: p, Models: StanzaResources.Optional(l.Key, p)
@@ -253,6 +255,8 @@ public sealed class Pipeline : IDisposable
             ["sentiment/sb10k_dbmdz-bert-german-cased"] = "dbmdz/bert-base-german-cased", // LoRA adapters
             ["coref/" + CorefModel] = XlmRoberta, // with its LoRA adapters
         },
+        ["es"] = new() { ["coref/" + CorefModel] = XlmRoberta },
+        ["fr"] = new() { ["coref/" + CorefModel] = XlmRoberta },
         ["sv"] = new()
         {
             ["pos/talbanken_kb-swedish-bert"] = KbBert,

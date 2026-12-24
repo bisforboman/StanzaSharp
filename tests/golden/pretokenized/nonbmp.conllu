@@ -1,10 +1,10 @@
 # text = I love 😀 !
 # sent_id = 0
-# constituency = (ROOT (S (NP (PRP I)) (VP (VBP love) (INTJ (UH 😀))) (. !)))
+# constituency = (ROOT (S (NP (PRP I)) (VP (VBP love) (INTJ (NFP 😀))) (. !)))
 # sentiment = 2
 1	I	I	PRON	PRP	Case=Nom|Number=Sing|Person=1|PronType=Prs	2	nsubj	_	start_char=0|end_char=1|ner=O
 2	love	love	VERB	VBP	Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin	0	root	_	start_char=2|end_char=6|ner=O
-3	😀	😀	INTJ	UH	_	2	discourse	_	start_char=7|end_char=8|ner=O
+3	😀	😀	SYM	NFP	_	2	discourse	_	start_char=7|end_char=8|ner=O
 4	!	!	PUNCT	.	_	2	punct	_	start_char=9|end_char=10|ner=O
 
 # text = 𝒳 marks the spot .

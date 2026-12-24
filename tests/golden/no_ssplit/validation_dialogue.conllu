@@ -1,6 +1,6 @@
 # text = “Did she really say ‘I’ll never come back’?” asked Ellen. “Those were her exact words,” Martin replied. “Then she slammed the door.”
 # sent_id = 0
-# constituency = (ROOT (SBARQ (WHADVP (`` “)) (SQ (VBD Did) (NP (PRP she)) (ADVP (RB really)) (VP (VB say) (SBAR (`` ‘) (S (NP (PRP I)) (VP (MD ’ll) (ADVP (RB never)) (VP (VB come) (ADVP (RB back)) (NP ('' ’) (. ?) ('' ”) (VP (VBD asked) (NP (NNP Ellen) (. .) (`` “)) (SBAR (S (NP (DT Those)) (VP (VBD were) (NP (PRP$ her) (JJ exact) (NNS words))))))))))))) (, ,) ('' ”) (S (NP (NNP Martin)) (VP (VBD replied))) (. .) (`` “) (S (ADVP (RB Then)) (NP (PRP she)) (VP (VBD slammed) (NP (DT the) (NN door)))) (. .) ('' ”)))
+# constituency = (ROOT (SBARQ (WHADVP (`` “)) (SQ (VBD Did) (NP (PRP she)) (ADVP (RB really)) (VP (VB say) (SBAR (`` ‘) (S (NP (PRP I)) (VP (MD ’ll) (ADVP (RB never)) (VP (VB come) (ADVP (RB back)) (NP ('' ’) (. ?) ('' ”) (VP (VBD asked) (NP (NNP Ellen) (. .) (`` “)) (SBAR (S (NP (DT Those)) (VP (VBD were) (NP (PRP$ her) (JJ exact) (NNS words))))))))))))) (, ,) ('' ”) (S (NP (NNP Martin)) (VP (VBD replied))) (. .) ('' “) (S (ADVP (RB Then)) (NP (PRP she)) (VP (VBD slammed) (NP (DT the) (NN door)))) (. .) ('' ”)))
 # sentiment = 1
 1	“	"	PUNCT	``	_	5	punct	_	SpaceAfter=No|start_char=0|end_char=1|ner=O
 2	Did	do	AUX	VBD	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	5	aux	_	start_char=1|end_char=4|ner=O
@@ -30,8 +30,8 @@
 25	”	"	PUNCT	''	_	23	punct	_	start_char=86|end_char=87|ner=O
 26	Martin	Martin	PROPN	NNP	Number=Sing	27	nsubj	_	start_char=88|end_char=94|ner=S-PERSON
 27	replied	reply	VERB	VBD	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	15	parataxis	_	SpaceAfter=No|start_char=95|end_char=102|ner=O
-28	.	.	PUNCT	.	_	27	punct	_	start_char=102|end_char=103|ner=O
-29	“	"	PUNCT	``	_	32	punct	_	SpaceAfter=No|start_char=104|end_char=105|ner=O
+28	.	.	PUNCT	.	_	23	punct	_	start_char=102|end_char=103|ner=O
+29	“	"	PUNCT	''	_	23	punct	_	SpaceAfter=No|start_char=104|end_char=105|ner=O
 30	Then	then	ADV	RB	PronType=Dem	32	advmod	_	start_char=105|end_char=109|ner=O
 31	she	she	PRON	PRP	Case=Nom|Gender=Fem|Number=Sing|Person=3|PronType=Prs	32	nsubj	_	start_char=110|end_char=113|ner=O
 32	slammed	slam	VERB	VBD	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	27	ccomp	_	start_char=114|end_char=121|ner=O
@@ -176,26 +176,26 @@
 
 # text = Jamal paused. “You know what my grandfather used to say? ‘Measure twice, cut once.’ I never understood it until now.”
 # sent_id = 5
-# constituency = (ROOT (S (NP (NNP Jamal)) (VP (VBD paused) (. .) (`` “) (S (NP (PRP You)) (VP (VBP know) (SBAR (WHNP (WP what)) (S (NP (PRP$ my) (NN grandfather)) (VP (VBD used) (S (VP (TO to) (VP (VB say))))))) (. ?) (`` ‘) (S (VP (VB Measure) (ADVP (RB twice)) (, ,) (S (S (VP (VBN cut) (ADVP (RB once)))) (. .) ('' ’) (S (NP (PRP I)) (ADVP (RB never)) (VP (VBD understood) (NP (PRP it)) (PP (IN until) (ADVP (RB now))))))))))) (. .) ('' ”)))
+# constituency = (ROOT (S (NP (NNP Jamal)) (VP (VBD paused) (. .) (`` “) (S (NP (PRP You)) (VP (VBP know) (SBAR (WHNP (WP what)) (S (NP (PRP$ my) (NN grandfather)) (VP (VBD used) (S (VP (TO to) (VP (VB say) (. ?) (`` ‘) (VP (VP (VB Measure) (ADVP (RB twice))) (, ,) (VP (VB cut) (ADVP (RB once))) (. .) ('' ’) (S (NP (PRP I)) (ADVP (RB never)) (VP (VBD understood) (NP (PRP it)) (PP (IN until) (ADVP (RB now))))))))))))))) (. .) ('' ”)))
 # sentiment = 1
 1	Jamal	Jamal	PROPN	NNP	Number=Sing	2	nsubj	_	start_char=488|end_char=493|ner=S-PERSON
 2	paused	pause	VERB	VBD	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	_	SpaceAfter=No|start_char=494|end_char=500|ner=O
 3	.	.	PUNCT	.	_	2	punct	_	start_char=500|end_char=501|ner=O
 4	“	"	PUNCT	``	_	6	punct	_	SpaceAfter=No|start_char=502|end_char=503|ner=O
-5	You	you	PRON	PRP	Case=Nom|Number=Sing|Person=2|PronType=Prs	6	nsubj	_	start_char=503|end_char=506|ner=O
-6	know	know	VERB	VBP	Mood=Ind|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin	2	ccomp	_	start_char=507|end_char=511|ner=O
+5	You	you	PRON	PRP	Case=Nom|Person=2|PronType=Prs	6	nsubj	_	start_char=503|end_char=506|ner=O
+6	know	know	VERB	VBP	Mood=Ind|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin	24	ccomp	_	start_char=507|end_char=511|ner=O
 7	what	what	PRON	WP	PronType=Rel	6	obj	_	start_char=512|end_char=516|ner=O
 8	my	my	PRON	PRP$	Case=Gen|Number=Sing|Person=1|Poss=Yes|PronType=Prs	9	nmod:poss	_	start_char=517|end_char=519|ner=O
 9	grandfather	grandfather	NOUN	NN	Number=Sing	10	nsubj	_	start_char=520|end_char=531|ner=O
 10	used	use	VERB	VBD	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	7	acl:relcl	_	start_char=532|end_char=536|ner=O
 11	to	to	PART	TO	_	12	mark	_	start_char=537|end_char=539|ner=O
 12	say	say	VERB	VB	VerbForm=Inf	10	xcomp	_	SpaceAfter=No|start_char=540|end_char=543|ner=O
-13	?	?	PUNCT	.	_	15	punct	_	start_char=543|end_char=544|ner=O
+13	?	?	PUNCT	.	_	6	punct	_	start_char=543|end_char=544|ner=O
 14	‘	'	PUNCT	``	_	15	punct	_	SpaceAfter=No|start_char=545|end_char=546|ner=O
-15	Measure	measure	VERB	VB	VerbForm=Inf	6	parataxis	_	start_char=546|end_char=553|ner=O
+15	Measure	measure	VERB	VB	Mood=Imp|VerbForm=Fin	6	parataxis	_	start_char=546|end_char=553|ner=O
 16	twice	twice	ADV	RB	NumForm=Word|NumType=Mult	15	advmod	_	SpaceAfter=No|start_char=554|end_char=559|ner=O
 17	,	,	PUNCT	,	_	18	punct	_	start_char=559|end_char=560|ner=O
-18	cut	cut	VERB	VBN	Tense=Past|VerbForm=Part|Voice=Pass	15	conj	_	start_char=561|end_char=564|ner=O
+18	cut	cut	VERB	VB	Mood=Imp|VerbForm=Fin	15	conj	_	start_char=561|end_char=564|ner=O
 19	once	once	ADV	RB	NumForm=Word|NumType=Mult	18	advmod	_	SpaceAfter=No|start_char=565|end_char=569|ner=O
 20	.	.	PUNCT	.	_	6	punct	_	SpaceAfter=No|start_char=569|end_char=570|ner=O
 21	’	'	PUNCT	''	_	6	punct	_	start_char=570|end_char=571|ner=O
@@ -236,7 +236,7 @@
 
 # text = —Where are you going? —Out. —Out where? —Just out.
 # sent_id = 7
-# constituency = (ROOT (SBARQ (: —) (WHADVP (WRB Where)) (SQ (VBP are) (NP (PRP you)) (VP (VBG going) (. ?) (NP (: —) (IN Out) (. .) (: —) (IN Out) (WHADVP (WRB where)) (. ?) (: —) (ADVP (RB Just) (RB out))))) (. .)))
+# constituency = (ROOT (SBARQ (: —) (WHADVP (WRB Where)) (SQ (VBP are) (NP (PRP you)) (VP (VBG going) (. ?) (NP (: —) (RP Out) (. .) (: —) (IN Out) (WHADVP (WRB where)) (. ?) (: —) (ADVP (RB Just) (RB out))))) (. .)))
 # sentiment = 1
 1	—	—	PUNCT	:	_	5	punct	_	SpaceAfter=No|start_char=655|end_char=656|ner=O
 2	Where	where	ADV	WRB	PronType=Int	5	advmod	_	start_char=656|end_char=661|ner=O
@@ -245,7 +245,7 @@
 5	going	go	VERB	VBG	Tense=Pres|VerbForm=Part	16	reparandum	_	SpaceAfter=No|start_char=670|end_char=675|ner=O
 6	?	?	PUNCT	.	_	5	punct	_	SpacesAfter=\n|start_char=675|end_char=676|ner=O
 7	—	—	PUNCT	:	_	8	punct	_	SpaceAfter=No|start_char=677|end_char=678|ner=O
-8	Out	out	ADP	IN	_	12	case	_	SpaceAfter=No|start_char=678|end_char=681|ner=O
+8	Out	out	ADP	RP	_	5	discourse	_	SpaceAfter=No|start_char=678|end_char=681|ner=O
 9	.	.	PUNCT	.	_	5	punct	_	SpacesAfter=\n|start_char=681|end_char=682|ner=O
 10	—	—	PUNCT	:	_	12	punct	_	SpaceAfter=No|start_char=683|end_char=684|ner=O
 11	Out	out	ADP	IN	_	12	case	_	start_char=684|end_char=687|ner=O
@@ -285,9 +285,9 @@
 3	read	read	VERB	VBD	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	14	ccomp	_	start_char=753|end_char=757|ner=O
 4	“	"	PUNCT	``	_	6	punct	_	SpaceAfter=No|start_char=758|end_char=759|ner=O
 5	NO	no	DET	DT	PronType=Neg	6	det	_	start_char=759|end_char=761|ner=O
-6	ENTRY	entry	NOUN	NN	Number=Sing	3	obj	_	start_char=762|end_char=767|ner=O
+6	ENTRY	entry	NOUN	NN	Number=Sing	3	ccomp	_	start_char=762|end_char=767|ner=O
 7	—	—	PUNCT	:	_	9	punct	_	start_char=768|end_char=769|ner=O
-8	AUTHORIZED	author	VERB	VBN	Tense=Past|VerbForm=Part|Voice=Pass	9	amod	_	start_char=770|end_char=780|ner=O
+8	AUTHORIZED	authorize	VERB	VBN	Tense=Past|VerbForm=Part|Voice=Pass	9	amod	_	start_char=770|end_char=780|ner=O
 9	PERSONNEL	personnel	NOUN	NNS	Number=Plur	6	appos	_	start_char=781|end_char=790|ner=O
 10	ONLY	only	ADV	RB	_	9	advmod	_	SpaceAfter=No|start_char=791|end_char=795|ner=O
 11	.	.	PUNCT	.	_	6	punct	_	SpaceAfter=No|start_char=795|end_char=796|ner=O
@@ -401,7 +401,7 @@
 7	rain	rain	NOUN	NN	Number=Sing	3	obl	_	SpaceAfter=No|start_char=1089|end_char=1093|ner=O
 8	,	,	PUNCT	,	_	12	punct	_	SpacesAfter=\n|start_char=1093|end_char=1094|ner=O
 9	and	and	CCONJ	CC	_	12	cc	_	start_char=1095|end_char=1098|ner=O
-10	every	every	DET	DT	PronType=Tot	11	det	_	start_char=1099|end_char=1104|ner=O
+10	every	every	DET	DT	PronType=Ind	11	det	_	start_char=1099|end_char=1104|ner=O
 11	road	road	NOUN	NN	Number=Sing	12	nsubj	_	start_char=1105|end_char=1109|ner=O
 12	leads	lead	VERB	VBZ	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	3	conj	_	start_char=1110|end_char=1115|ner=O
 13	home	home	ADV	RB	_	12	advmod	_	start_char=1116|end_char=1120|ner=O
@@ -468,7 +468,7 @@
 14	counted	count	VERB	VBD	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	12	conj	_	start_char=1339|end_char=1346|ner=O
 15	stones	stone	NOUN	NNS	Number=Plur	14	obj	_	SpacesAfter=\n|start_char=1347|end_char=1353|ner=O
 16	and	and	CCONJ	CC	_	17	cc	_	start_char=1354|end_char=1357|ner=O
-17	counted	count	VERB	VBD	Mood=Ind|Person=3|Tense=Past|VerbForm=Fin|Voice=Pass	12	conj	_	start_char=1358|end_char=1365|ner=O
+17	counted	count	VERB	VBD	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	12	conj	_	start_char=1358|end_char=1365|ner=O
 18	bones	bone	NOUN	NNS	Number=Plur	17	obj	_	SpacesAfter=\n|start_char=1366|end_char=1371|ner=O
 19	of	of	ADP	IN	_	20	case	_	start_char=1372|end_char=1374|ner=O
 20	summers	summer	NOUN	NNS	Number=Plur	18	nmod	_	start_char=1375|end_char=1382|ner=O
@@ -523,7 +523,7 @@
 
 # text = The clock struck twelve. Nobody moved. Then, slowly, the door creaked open… and in walked the cat.
 # sent_id = 19
-# constituency = (ROOT (S (NP (DT The) (NN clock)) (VP (VBD struck) (NP (CD twelve) (. .)) (S (NP (NN Nobody)) (VP (VBD moved) (. .) (ADVP (RB Then)) (, ,) (ADVP (RB slowly)) (, ,) (NP (DT the) (NN door)) (VP (VP (VBD creaked) (ADJP (JJ open) (: …))) (CC and) (PP (IN in) (VP (VBD walked)) (NP (DT the) (NN cat))))))) (. .)))
+# constituency = (ROOT (S (NP (DT The) (NN clock)) (VP (VBD struck) (NP (CD twelve) (. .)) (SBAR (S (NP (NN Nobody)) (VP (VBD moved) (. .) (ADVP (RB Then)) (, ,) (ADVP (RB slowly)) (, ,) (S (NP (DT the) (NN door)) (VP (VP (VBD creaked) (ADJP (JJ open) (: …))) (CC and) (RB in) (VP (VBD walked) (NP (DT the) (NN cat))))))))) (. .)))
 # sentiment = 1
 1	The	the	DET	DT	Definite=Def|PronType=Art	2	det	_	start_char=1552|end_char=1555|ner=O
 2	clock	clock	NOUN	NN	Number=Sing	3	nsubj	_	start_char=1556|end_char=1561|ner=O
@@ -543,7 +543,7 @@
 16	open	open	ADJ	JJ	Degree=Pos	15	xcomp	_	SpaceAfter=No|start_char=1622|end_char=1626|ner=O
 17	…	…	PUNCT	:	_	20	punct	_	start_char=1626|end_char=1627|ner=O
 18	and	and	CCONJ	CC	_	20	cc	_	start_char=1628|end_char=1631|ner=O
-19	in	in	ADP	IN	_	20	advmod	_	start_char=1632|end_char=1634|ner=O
+19	in	in	ADV	RB	_	20	advmod	_	start_char=1632|end_char=1634|ner=O
 20	walked	walk	VERB	VBD	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	15	conj	_	start_char=1635|end_char=1641|ner=O
 21	the	the	DET	DT	Definite=Def|PronType=Art	22	det	_	start_char=1642|end_char=1645|ner=O
 22	cat	cat	NOUN	NN	Number=Sing	20	obj	_	SpaceAfter=No|start_char=1646|end_char=1649|ner=O
@@ -579,7 +579,7 @@
 7	?	?	PUNCT	.	_	4	punct	_	SpaceAfter=No|start_char=1712|end_char=1713|ner=O
 8	”	"	PUNCT	''	_	4	punct	_	start_char=1713|end_char=1714|ner=O
 9	“	"	PUNCT	``	_	14	punct	_	SpaceAfter=No|start_char=1715|end_char=1716|ner=O
-10	Who	who	PRON	WP	Case=Nom|PronType=Int	14	obj	_	start_char=1716|end_char=1719|ner=O
+10	Who	who	PRON	WP	PronType=Int	14	obj	_	start_char=1716|end_char=1719|ner=O
 11	else	else	ADV	RB	_	10	advmod	_	start_char=1720|end_char=1724|ner=O
 12	would	would	AUX	MD	VerbForm=Fin	14	aux	_	start_char=1725|end_char=1730|ner=O
 13	it	it	PRON	PRP	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	14	nsubj	_	start_char=1731|end_char=1733|ner=O

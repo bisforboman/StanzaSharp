@@ -5,7 +5,7 @@
 2	Bist	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin	5	cop	_	start_char=1|end_char=5|ner=O
 3	du	du	PRON	PPER	Case=Nom|Number=Sing|Person=2|PronType=Prs	5	nsubj	_	start_char=6|end_char=8|ner=O
 4	schon	schon	ADV	ADV	_	5	advmod	_	start_char=9|end_char=14|ner=O
-5	wach?	wach?	ADJ	ADJD	Degree=Pos	0	root	_	SpaceAfter=No|start_char=15|end_char=20|ner=O
+5	wach?	wach?s	ADJ	ADJD	Degree=Pos	0	root	_	SpaceAfter=No|start_char=15|end_char=20|ner=O
 6	“	"	PUNCT	$(	_	5	punct	_	SpaceAfter=No|start_char=20|end_char=21|ner=O
 7	,	,	PUNCT	$,	_	8	punct	_	start_char=21|end_char=22|ner=O
 8	fragte	fragen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	5	parataxis	_	start_char=23|end_char=29|ner=O
@@ -43,25 +43,25 @@
 # text = – Hast du die Schlüssel gesehen? – Welche Schlüssel? – Na, die fürs Auto! – Ach so. Die liegen doch auf dem Küchentisch, wie immer.
 # sent_id = 1
 # sentiment = 1
-1	–	–	PUNCT	$(	_	6	punct	_	start_char=158|end_char=159|ner=O
+1	–	"	PUNCT	$(	_	6	punct	_	start_char=158|end_char=159|ner=O
 2	Hast	haben	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	6	aux	_	start_char=160|end_char=164|ner=O
 3	du	du	PRON	PPER	Case=Nom|Number=Sing|Person=2|PronType=Prs	6	nsubj	_	start_char=165|end_char=167|ner=O
 4	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	5	det	_	start_char=168|end_char=171|ner=O
 5	Schlüssel	Schlüssel	NOUN	NN	Case=Acc|Gender=Masc|Number=Sing	6	obj	_	start_char=172|end_char=181|ner=O
 6	gesehen	sehen	VERB	VVPP	VerbForm=Part	0	root	_	SpaceAfter=No|start_char=182|end_char=189|ner=O
 7	?	?	PUNCT	$.	_	24	punct	_	SpacesAfter=\n|start_char=189|end_char=190|ner=O
-8	–	–	PUNCT	$(	_	10	punct	_	start_char=191|end_char=192|ner=O
+8	–	"	PUNCT	$(	_	24	punct	_	start_char=191|end_char=192|ner=O
 9	Welche	welcher	DET	PWAT	Case=Nom|Gender=Fem|Number=Sing|PronType=Int,Rel	10	det	_	start_char=193|end_char=199|ner=O
-10	Schlüssel	Schlüssel	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	6	parataxis	_	SpaceAfter=No|start_char=200|end_char=209|ner=O
+10	Schlüssel	Schlüssel	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	13	nsubj	_	SpaceAfter=No|start_char=200|end_char=209|ner=O
 11	?	?	PUNCT	$.	_	13	punct	_	SpacesAfter=\n|start_char=209|end_char=210|ner=O
-12	–	–	PUNCT	$(	_	13	punct	_	start_char=211|end_char=212|ner=O
-13	Na	na	NOUN	NN	Case=Nom|Number=Sing	10	appos	_	SpaceAfter=No|start_char=213|end_char=215|ner=O
+12	–	"	PUNCT	$(	_	13	punct	_	start_char=211|end_char=212|ner=O
+13	Na	na	NOUN	NN	Case=Nom|Number=Sing	6	parataxis	_	SpaceAfter=No|start_char=213|end_char=215|ner=O
 14	,	,	PUNCT	$,	_	17	punct	_	start_char=215|end_char=216|ner=O
 15	die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	17	det	_	start_char=217|end_char=220|ner=O
 16	fürs	fürs	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Neut|Number=Sing	17	amod	_	start_char=221|end_char=225|ner=O
 17	Auto	Auto	NOUN	NN	Case=Nom|Gender=Neut|Number=Sing	13	conj	_	SpaceAfter=No|start_char=226|end_char=230|ner=O
-18	!	!	PUNCT	$.	_	17	punct	_	SpacesAfter=\n|start_char=230|end_char=231|ner=O
-19	–	–	PUNCT	$(	_	24	punct	_	start_char=232|end_char=233|ner=O
+18	!	!	PUNCT	$.	_	13	punct	_	SpacesAfter=\n|start_char=230|end_char=231|ner=O
+19	–	"	PUNCT	$(	_	24	punct	_	start_char=232|end_char=233|ner=O
 20	Ach	ach	ADV	ADV	_	21	advmod	_	start_char=234|end_char=237|ner=O
 21	so	so	ADV	ADV	_	24	advmod	_	SpaceAfter=No|start_char=238|end_char=240|ner=O
 22	.	.	PUNCT	$.	_	24	punct	_	start_char=240|end_char=241|ner=O
