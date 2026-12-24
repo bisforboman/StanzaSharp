@@ -77,7 +77,7 @@ var recognizer = new StanzaNerRecognizer(sv, "sv") { LinkNames = true };
 using var engine = new PiiEngine(new PiiOptions { Language = "sv" }, extraRecognizers: [recognizer, /* ... */]);
 var results = engine.Analyze(text);
 var anonymized = new AnonymizerEngine().Anonymize(text, results, StanzaNerRecognizer.PersonPlaceholders(text, results),
-    ConflictResolutionStrategy.MergeSimilarOrContained, false);
+    mergeEntitiesWithSpaces: false);
 // "LINDQVIST, KARIN … Karins ansökan … K. Lindqvist" → "<PERSON_1>, <PERSON_1> … <PERSON_1> ansökan … <PERSON_1>"
 ```
 

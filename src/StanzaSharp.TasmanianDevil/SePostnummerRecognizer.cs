@@ -30,10 +30,12 @@ public sealed class SePostnummerRecognizer : PatternRecognizer
         new Pattern("Postnummer (5 digits, context required)", NotAfter + @"\b" + Code + NotBefore, 0.05),
     ];
 
+    // TasmanianDevil finds a context word inside a longer one only from five letters, so compounds of "ort" are listed; not
+    // "orten", which "transporten" and "rapporten" contain.
     private static readonly IReadOnlyList<string> DefaultContext =
     [
         "postnummer", "postnr", "postadress", "adress", "utdelningsadress", "besöksadress", "gatuadress", "bostadsadress",
-        "folkbokföringsadress", "postort", "ort", "box", "postbox", "postal code", "zip",
+        "folkbokföringsadress", "postort", "ort", "bostadsort", "vistelseort", "hemort", "box", "boxen", "postbox", "postal code", "zip",
     ];
 
     /// <summary>The entity type it detects, <c>SE_POSTNUMMER</c>.</summary>

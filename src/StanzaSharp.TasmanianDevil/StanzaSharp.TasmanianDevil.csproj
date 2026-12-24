@@ -22,7 +22,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="TasmanianDevil" Version="0.3.0" />
+    <PackageReference Include="TasmanianDevil" Version="0.4.0" />
   </ItemGroup>
 
   <ItemGroup>

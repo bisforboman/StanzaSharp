@@ -1,6 +1,7 @@
 using StanzaSharp.TasmanianDevil;
 using TasmanianDevil;
 using TasmanianDevil.Analyzer;
+using TasmanianDevil.Analyzer.Context;
 
 namespace StanzaSharp.Tests;
 
@@ -48,13 +49,39 @@ public class TasmanianDevilTests(SharedPipelines pipelines) : IClassFixture<Shar
         const string text = "The children were playing with their dogs, weren't they?";
         var tokens = normalizer.Tokenize(text);
         Assert.All(tokens, t => Assert.Equal(t.Token, text[t.Start..t.End]));
-        Assert.Equal(["The", "children", "were", "playing", "with", "their", "dogs", ",", "weren't", "they", "?"], tokens.Select(t => t.Token));
+        Assert.Equal(["The", "children", "were", "playing", "with", "their", "dogs", "weren't", "they"], tokens.Select(t => t.Token));
 
-        Assert.Equal(["the", "child", "be", "play", "with", "their", "dog", ",", "be not", "they", "?"], tokens.Select(t => normalizer.Normalize(t.Token)));
+        Assert.Equal(["the", "child", "be", "play", "with", "their", "dog", "be not", "they"], tokens.Select(t => normalizer.Normalize(t.Token)));
         Assert.Equal(
             ["The", "were", "with", "their", "weren't", "they"],
             tokens.Where(t => normalizer.IsStopWord(t.Token)).Select(t => t.Token));
-        Assert.Equal([",", "?"], tokens.Where(t => normalizer.IsPunctuation(t.Token)).Select(t => t.Token));
+        Assert.DoesNotContain(tokens, t => normalizer.IsPunctuation(t.Token));
+        Assert.True(normalizer.IsPunctuation("?"));
+    }
+
+    // TasmanianDevil's contract: punctuation and a change of letter case separate words, whatever Stanza makes one token.
+    [ModelFact]
+    public void Normalizer_SplitsTokensIntoWords()
+    {
+        var normalizer = new StanzaTokenNormalizer(pipelines.Get(processors: "tokenize,mwt,pos,lemma"));
+        const string text = "The customerSsn and the well-known pass_code, e.g. here.";
+        var tokens = normalizer.Tokenize(text);
+        Assert.Equal(["The", "customer", "Ssn", "and", "the", "well", "known", "pass", "code", "e", "g", "here"], tokens.Select(t => t.Token));
+        Assert.All(tokens, t => Assert.Equal(t.Token, text[t.Start..t.End]));
+        Assert.Equal("fodelsenummer", normalizer.Fold("FÖDELSENUMMER"));
+    }
+
+    // Its lemmas boost a match next to an irregular inflection of a context word, which Porter stems miss.
+    [ModelFact]
+    public void Normalizer_InTasmanianDevilsContextEnhancer()
+    {
+        const string text = "The children were given 12345 yesterday.";
+        var recognizer = new PatternRecognizer("CODE", patterns: [new Pattern("code", @"\d{5}", 0.1)], context: ["child"]);
+        var normalizer = new StanzaTokenNormalizer(pipelines.Get(processors: "tokenize,mwt,pos,lemma"));
+        double Score(ITokenNormalizer? n) => Assert.Single(new LemmaContextAwareEnhancer(
+            contextMatchingMode: ContextMatchingMode.WholeWord, normalizer: n).EnhanceUsingContext(text, recognizer.Analyze(text, []), [recognizer])).Score;
+        Assert.Equal(0.1, Score(null), 6);
+        Assert.Equal(0.45, Score(normalizer), 6);
     }
 
     // A word normalizes the same whether or not a text that contains it was tokenized first.
@@ -154,6 +181,14 @@ public class SwedishIdRecognizerTests
         Assert.Contains(engine.Analyze("Personnummer 7804012388 enligt ansökan."), r => r.EntityType == SePersonnummerRecognizer.EntityType);
     }
 
+    // TasmanianDevil 0.4.0 matches typeset separators like their ASCII forms.
+    [Fact]
+    public void PiiEngine_MasksAPersonnummerWithAnEnDash()
+    {
+        using var engine = Engine();
+        Assert.Equal("Barn: <SE_PERSONNUMMER>", engine.Anonymize("Barn: 19780401–2388").Text);
+    }
+
     // The Luhn check passes for one number in ten: bare ten-digit order numbers must not be masked without context.
     [Fact]
     public void PiiEngine_LeavesArbitraryTenDigitNumbers()
@@ -211,6 +246,7 @@ public class SwedishAddressRecognizerTests
 
     [Theory]
     [InlineData("Ordernummer 753 20 skickades.")]
+    [InlineData("Transport 75320 gick i rapporten.")]
     [InlineData("Det kostade 125 000 kronor.")]
     [InlineData("Ring 08-123 45 67 i dag.")]
     [InlineData("Talet 1 234 567 är stort.")]
@@ -221,11 +257,13 @@ public class SwedishAddressRecognizerTests
         Assert.DoesNotContain(engine.Analyze(text), r => r.EntityType == SePostnummerRecognizer.EntityType);
     }
 
-    [Fact]
-    public void Postnummer_BareWithContextWord_IsMasked()
+    [Theory]
+    [InlineData("Postnummer 75320 enligt blanketten.")]
+    [InlineData("Bostadsort: 75320")]
+    public void Postnummer_BareWithContextWord_IsMasked(string text)
     {
         using var engine = Engine();
-        Assert.Contains(engine.Analyze("Postnummer 75320 enligt blanketten."), r => r.EntityType == SePostnummerRecognizer.EntityType);
+        Assert.Contains(engine.Analyze(text), r => r.EntityType == SePostnummerRecognizer.EntityType);
     }
 
     // Five-digit order numbers in ordinary text stay unmasked without a context word or town.

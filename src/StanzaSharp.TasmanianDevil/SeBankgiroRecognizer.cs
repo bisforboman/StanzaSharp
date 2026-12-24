@@ -24,7 +24,7 @@ public sealed class SeBankgiroRecognizer : PatternRecognizer
 
     private static readonly IReadOnlyList<string> DefaultContext =
     [
-        "bankgiro", "bankgironummer", "bankgironr", "bankgirot", "bg", "bg-nr", "bg-nummer", "bank giro",
+        "bankgiro", "bankgironummer", "bankgironr", "bankgirot", "bg", "bgnr", "bg-nr", "bg-nummer", "bank giro",
     ];
 
     /// <summary>The entity type it detects, <c>SE_BANKGIRO</c>.</summary>
