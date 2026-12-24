@@ -27,6 +27,44 @@ Packages, the public API, downloads, versions and the release process, with the 
   included) and de lemma models byte for byte like Stanza 1.15.1. TorchSharp 0.107.0 / libtorch 2.10.0 are still the
   latest and dotnet/TorchSharp#1583 is still open, so the `Scalars` workaround stays. The report is on #279.
 
+- Stanza 1.15.1 (owner's decisions, 2026-12-06, on #279's re-check; its own PR): `tools/requirements.txt` pins stanza
+  1.15.1 (torch stays 2.14.1), `ModelDownloader.StanzaVersion` is `1.15.1` (`compare`/`benchmark` ask for it) and every
+  golden set was regenerated with it (`make_golden.py`, every mode, en, de and `languages/`). Its resources version is
+  still 1.15.0 (`__resources_version__`; `ModelDownloader.ResourcesVersion`, the embedded resources.json and the
+  `stanza-<lang>` tags), so the pinned models, resources.json and SHA-256s do not change. Ported: (1) the lemmatizer
+  blanks a seq2seq prediction as long as `max_dec_len`, so it falls back to the word (b3613a49; status.md, "Lemma");
+  (2) coref's representative text is joined by each token's `spaces_after` (8772e02f: `$4.50`, `HARBORVIEW, Ore.`; we
+  had reproduced 1.15.0's single spaces on purpose; scope.md); (4) the contextual lemma classifier maps a UPOS it never
+  saw to `<UNK>`, or the padding id in an older classifier, instead of throwing (1.15.0 raised a `KeyError`), and reads
+  the `VOCAB_PREFIX` word ids of newly trained classifiers. Not in the re-check but in the same release and ported with
+  it: the classifier's biLSTM is packed at each row's sentence length (1.15.0 ran every row over the padded width), so a
+  row's logits no longer depend on its batch (checkpoint-findings.md). What moved in the golden data: coref's
+  representative texts (English, German, the roberta-large models; Spanish and French, #282, merged in and
+  regenerated with `--language-coref-only`: `retrasado,`, `L'un d'eux`), two lemmas (`atis_charlm` on a URL, German's
+  65-letter compound in `lemma/words.json`) and the classifier's logits (by up to 0.057; none of its 33 decisions, 39 on
+  `default_accurate`). Everything else was bit for bit the same apart from the version stamps, but for float noise from
+  the machine in a few score files, all within the tolerances (English and German sentiment logits, up to 4.5e-5;
+  German's `intermediates.safetensors`, up to 3e-5). Not ported (3): the lemma result cache (on by
+  default in 1.15.1, per Pipeline): mutable processor state, which the thread-safety rule forbids; a deliberate
+  difference (status.md, "Lemma"). Dutch keeps `alpino` as its default and does not follow 1.15.1's switch to
+  `combined` (scope.md). No public API change. `stanzasharp compare` against 1.15.1 on the en, de and sv defaults
+  (`docs/spot-check/default.txt`, `de.txt`, four Swedish news sentences): identical CoNLL-U. The re-uploaded models (en
+  pos/lemma, de lemma) are a separate decision and PR, stacked on this one.
+
+- Re-uploaded en/de models (owner's decision, 2026-12-06, on #279's re-check; its own PR, after Stanza 1.15.1's): adopt
+  Stanford's re-uploads of English pos (`combined_charlm`, `combined_nocharlm`, `combined_electra-large`) and lemma
+  (`combined_charlm`, `combined_nocharlm`; new contextual classifiers, `VOCAB_PREFIX` words and a `<UNK>` UPOS) and of
+  German lemma (`combined_charlm`, `combined_nocharlm`), as with #215: `ModelDownloader.Revisions` en `03960e98`
+  (2026-11-13, the `v1.15.0` tag) and de `e7acb8e5` (2026-11-02), their entries from that day's resources_1.15.0.json
+  (`tools/stanza_resources.py add en de`: only those models' MD5s moved) and SHA-256s (`sha256 en de`). Every other
+  language stays pinned. The CI model caches rotate by themselves (their keys hash the files' SHA-256s). Every en and
+  de golden set was regenerated with `make_golden.py`; no code change: StanzaSharp runs them byte for byte. On the
+  golden texts about 2.2% of English default's UPOS, 1.4% of lemmas and 1.7% of heads changed (default_fast about 3%);
+  German 1.3% of lemmas (1.9% fast) and a few heads (its parser reads lemmas), no UPOS. NER and sentiment unchanged;
+  coref finds the same mentions (four chains choose another representative, through PROPN ties). The contextual
+  classifiers: one of 35 decisions changed (`'s` be → have). `stanzasharp compare` against 1.15.1 with the new models:
+  identical CoNLL-U on en default and default_fast, de and sv default.
+
 - Vulnerable packages (owner's decision, 2026-11-06, asked with the question prompt, for all of the owner's repositories.
   Q1 "A vulnerable NuGet package (direct or transitive) should fail which builds?", options "Every build (Recommended)",
   "CI and release only", "Release only"; answer "Every build". Q2 "Add the weekly check that opens an issue when main
@@ -123,17 +161,19 @@ Packages, the public API, downloads, versions and the release process, with the 
     `libtorch-cpu-win-x64` alone). Deprecating them on nuget.org is the owner's manual step.
   - `release.yml` packs `StanzaSharp`, `StanzaSharp.Cuda` (from `src/StanzaSharp.Cuda`), `StanzaSharp.DataIngestion`, `StanzaSharp.Embeddings` (#268),
     `StanzaSharp.TasmanianDevil` and `StanzaSharp.Tool`.
-  - Subtitle line breaks (#267; owner's decisions 2026-11-09, asked on PR #269): `samples/StanzaSharp.Subtitles` stays a
-    sample for now, with no package, until its rules have been measured on professionally made subtitles. It is offered
-    to Subtitle Edit only after that measurement, and once the shot-change proposal (shotdetector#633) has gone
-    somewhere.
+  - Subtitle line breaks (#267): `samples/StanzaSharp.Subtitles` stays an unpackaged sample and is not offered to
+    Subtitle Edit (owner's decision 2026-12-06, closing #283). The earlier decision (2026-11-09, asked on PR #269) kept
+    it unpackaged until its rules had been measured on professionally made subtitles. That measurement, on the ITV
+    broadcast subtitles of the IWSLT 2023 subtitling track, flags 10.1% of the human breaks against 38.4% of midpoint
+    breaks, close to the volunteer-made Amara subtitles' 10.4% / 41.4% (the sample's README, #291).
   - `StanzaSharp.TasmanianDevil` (#234; owner's decisions 2026-10-31: TasmanianDevil adapters as a package, Deidentify.NET
     only if asked, ManagedCode.Presidio deferred; kept after learning of TasmanianDevil.Onnx, its zero-shot GLiNER NER): depends
-    on StanzaSharp (same version) and TasmanianDevil 0.3.0 (stable, so no `-preview`). `StanzaNerRecognizer` = an
+    on StanzaSharp (same version) and TasmanianDevil 0.4.0 (stable, so no `-preview`). `StanzaNerRecognizer` = an
     `EntityRecognizer` per language (`supportedLanguage`), `DefaultTypeMap` over both NER conventions (OntoNotes PERSON/ORG/
     GPE/LOC/FAC/DATE/TIME, and PER/LOC/ORG/TME) to PERSON/ORGANIZATION/LOCATION/DATE_TIME, a fixed score (0.85, Presidio's
     spaCy recognizer's), `stanzaType` metadata; throws without ner. `StanzaTokenNormalizer` = an `ITokenNormalizer` for
-    `LemmaContextAwareEnhancer`: Stanza's tokens; each word's lemma and UPOS from the word tagged alone (deterministic,
+    `LemmaContextAwareEnhancer`: Stanza's tokens, split into words by its `EnglishTokenNormalizer` (0.4.0's contract; `Fold` is
+    also that class's); each word's lemma and UPOS from the word tagged alone (deterministic,
     cached up to 100,000 words, warmed per `Tokenize` with one bulk call); stop words = function UPOS (DET, ADP, PRON, AUX,
     CCONJ, SCONJ, PART), punctuation = PUNCT/SYM or no letter/digit; throws without lemma (`Pipeline.HasLemma`, internal).
     `SePersonnummerRecognizer`/`SeOrganisationsnummerRecognizer` (owner's decision 2026-10-31: ship them here, not wait for
@@ -188,6 +228,12 @@ Packages, the public API, downloads, versions and the release process, with the 
     other recognizers' matches it cuts person spans at characters no name has (`<>()[]{}@|/\`, digits) and skips
     occurrences inside e-mail addresses; places and organisations are repeated, dates not. Same scores as the sample's
     on both labelled sets (test: 95% one placeholder per person, no wrong merges, 11 leaks, 20 over-masks).
+    TasmanianDevil 0.4.0 (2026-12-24, replaces #307): `Fold` added, `Tokenize` without punctuation; `IsPunctuation`, gone
+    from the interface, stays as a public method so the class loses no member. Context words under five letters no
+    longer match inside longer words. Compared on 0.3.0 and 0.4.0 over the Masking sample's labelled texts (no Swedish
+    recognizer's result changed) and a grid of context words × numbers: `bild`, `mobil`, `sport`, ... stop being
+    context, and the real compounds that were lost (`tjänstebil`, `bostadsort`, `bgnr`, ...) are listed in the
+    recognizers. `orten` isn't: `transporten` and `rapporten` contain it.
     Public specifications (owner's decisions 2026-11-15/16): the Swedish identifier recognizers stay in this package,
     not upstream as a TasmanianDevil `se` country pack, and are written from the public specifications only, each rule
     cited in its doc comment: folkbokföringslagen (1991:481) 18 § and lagen (2022:1697) om samordningsnummer 8 § (date,
@@ -346,7 +392,7 @@ Packages, the public API, downloads, versions and the release process, with the 
     the derived tables against it, `StanzaResources_CoverEverySupportedLanguage` the languages and commits;
     `FilesFor_AreEnoughToLoadThePipeline`, `FileTableCoversEveryModelThePipelineLoads` and `LanguageTests` the file sets. CI downloads the packages per `tools/ci-models.sh` group (see "Model cache keys").
   - It fetches the `.pt` files from `huggingface.co/stanfordnlp/stanza-<lang>/resolve/<commit>/models/`
-    (`ModelDownloader.Revisions`: en `d323be19`, de `a8ecd6c8`, multilingual `e9360ddf`) and checks each against its
+    (`ModelDownloader.Revisions`: en `03960e98`, de `e7acb8e5`, multilingual `e9360ddf`) and checks each against its
     SHA-256 at that commit (`ModelDownloader.Files`; see "Model checksums"). A
     commit, not the `v1.15.0` tag: on 2026-10-20 Stanford re-uploaded English's conll03 NER models (now on conll17,
     stanza#1698) and German's NER models (germeval2014 removed, germeval2014_charlm added, the dbmdz NER removed) and moved
@@ -356,7 +402,9 @@ Packages, the public API, downloads, versions and the release process, with the 
     (`combined_nocharlm`, `combined_charlm`) models and moved the tag to `d323be19`; owner's decision 2026-10-30: adopt
     (en's entry from that day's resources_1.15.0.json, every English golden set reading pos or lemma regenerated; no code
     change: StanzaSharp ran them byte for byte as they were). About 2% of default's UPOS, 1.6% of lemmas and 1.9% of heads
-    changed on the golden texts (default_fast about 3%); sentiment, NER, coref chains unchanged.
+    changed on the golden texts (default_fast about 3%); sentiment, NER, coref chains unchanged. Stanford re-uploaded
+    them again (en pos and lemma by 2026-11-13, `03960e98`; de lemma on 2026-11-02, `e7acb8e5`); owner's decision
+    2026-12-06 (#279): adopt, as above (see "Re-uploaded en/de models").
   - It keeps files that already match. `Pipeline.Load` never downloads.
   - Model checksums (#256; owner's decisions 2026-11-06: pin SHA-256s, and check only them): downloads,
     `PipelineOptions.VerifyChecksums` and `LanguageIdentifierOptions.VerifyChecksums` check each `.pt` file against its

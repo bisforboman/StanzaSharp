@@ -1,13 +1,13 @@
 # Verification
 
-StanzaSharp claims that it gives the same output as Python Stanza 1.15.0 with the same English and German models. This page
+StanzaSharp claims that it gives the same output as Python Stanza 1.15.1 with the same English and German models. This page
 shows how that is checked, on which platforms, and how you can check it on your own text.
 
 ## Same output as Python Stanza
 
-The reference output in [`tests/golden/`](../tests/golden) was made by Python Stanza 1.15.0 (torch 2.14.1, CPU;
+The reference output in [`tests/golden/`](../tests/golden) was made by Python Stanza 1.15.1 (torch 2.14.1, CPU;
 versions pinned in `tools/requirements.txt`) with `tools/make_golden.py`, from the same model files that
-`stanzasharp download` fetches. The downloader checks each file against its SHA-256 at the pinned commit (and the tests check the downloaded files against the MD5s in Stanza 1.15.0's `resources.json`).
+`stanzasharp download` fetches. The downloader checks each file against its SHA-256 at the pinned commit (and the tests check the downloaded files against the MD5s in Stanza's `resources.json`, version 1.15.0, which Stanza 1.15.1 still reads). Every golden set was regenerated with Stanza 1.15.1 on 2026-12-06 (#279; before, 1.15.0). The en and de sets again the same day, for the re-uploaded en pos/lemma and de lemma models (en `03960e98`, de `e7acb8e5`).
 
 The tests compare StanzaSharp's output with it **byte for byte**, with no tolerance:
 
@@ -15,10 +15,11 @@ The tests compare StanzaSharp's output with it **byte for byte**, with no tolera
 |---|---|---|
 | Full pipeline, `default` package (all eight processors) | `corpus.txt` and 12 hand-written `validation*.txt` texts: 13 files, 845 sentences, 8,401 words | the whole CoNLL-U: tokens, sentences, offsets, multi-word tokens, lemmas, UPOS/XPOS/features, heads and relations, constituency trees, sentiment, NER tags |
 | Full pipeline, `default_fast` package (seven processors) | the same 13 files | the whole CoNLL-U |
-| Each processor on its own | the same 13 files; sentiment also on `sentiment/reviews.txt` (14 files, 886 sentences) | lemmas (650 words through the seq2seq model), dependency parses, entities (706), sentiment labels |
+| Each processor on its own | the same 13 files; sentiment also on `sentiment/reviews.txt` (14 files, 886 sentences) | lemmas (612 words through the seq2seq model), dependency parses, entities (706), sentiment labels |
 | Input modes, both packages | bulk processing (Stanza's `bulk_process`), pretokenized text, one sentence per paragraph (`tokenize_no_ssplit`), very long tokens | the CoNLL-U |
 | JSON output (`Json.Write`), both packages and `tokenize,mwt,pos` | a short text with every JSON field (multi-word tokens with and without spacing, leading spaces, tabs, CRLF, NBSP, a control character, quotes, backslashes, entities): 4 sentences, 35 words | Stanza's `str(doc)`; `Json.Read` round-trips it |
 | Coreference (`Processor.Coref`, `udcoref_xlm-roberta-lora` on XLM-RoBERTa large), both backends | `tokenize,mwt,pos,coref` on `corpus.txt` and every validation text, English (1,674 chains) and German (272 chains); `CorefModel.run`'s steps on two English texts; `torch.topk`'s order on crafted rows (ties, masks, both of its algorithms); two English texts with zero mentions forced (a shift added to the zero scores on both sides; 10 empty words) | the CoNLL-U byte for byte; the windows' subwords, top-k candidates, clusters and spans exactly, the word vectors and scores within 1e-3 (measured 4.3e-4); the top-k order is torch's on all but 2 of 689 rows, which near-ties between rough scores rearrange without changing a decision; with zeros, the empty words, the zero mentions' places in their chains, the CoNLL-U and the JSON exactly |
+| Coreference in Spanish and French (the same `udcoref_xlm-roberta-lora`), both backends | `tokenize,mwt,pos,coref` on each language's `default` models, three hand-written coref-heavy texts each (pronouns, possessives, clitics, dialogue, `del`/`al`/`du`/`au`): Spanish 16 chains, French 46 (`tests/golden/languages/{es,fr}/coref/`) | the CoNLL-U byte for byte and the chains exactly |
 | Coreference with Stanza's English roberta-large models (`Models[coref]` = `gum-nospeakers_roberta-large-lora`, `gum-speakers_roberta-large-lora`, `ontonotes-singletons_roberta-large-lora`), both backends, nightly only | `tokenize,mwt,pos,coref` on `corpus.txt` and every validation text per model; `CorefModel.run`'s steps on `corpus.txt` | the chains exactly, but three reviewed near-ties on TorchSharp (gum-nospeakers on `validation_tech`, gum-speakers on `validation_contractions`, ontonotes-singletons on `validation_whitespace`: roberta-large's near-identical vectors for "." make the candidates' order float noise), whose chains through the tied sentences are left out; windows, top-k candidates and clusters exactly, word vectors within 1.1e-5 and scores within 5.7e-4 |
 | Coreference in the document model (`Document.Coref`, empty words) | Stanza's coref on `corpus.txt` and every validation text (1,674 chains, 2,208 mentions), a crafted document with zero mentions on empty words, and Stanza's run with zero mentions forced | `Conllu` round-trips Stanza's CoNLL-U byte for byte and rebuilds its chains exactly; `Json.Write` equals Stanza's `str(doc)` |
 | Annotating a document (`Process(Document)`, Stanza's `process_conllu`), both packages | `corpus.txt` after tokenize and mwt, read from CoNLL-U with every annotation wrong (tags, lemmas, features, heads, relations, NER, a tree): 10 sentences | the CoNLL-U |
@@ -295,12 +296,12 @@ above. Releases are built from a commit that passed all of it.
 
 ## Check it yourself
 
-`stanzasharp compare` runs Python Stanza 1.15.0 and StanzaSharp on your own text with the same model files and says
+`stanzasharp compare` runs Python Stanza 1.15.1 and StanzaSharp on your own text with the same model files and says
 whether the CoNLL-U is identical, or shows the first difference:
 
 ```
 dotnet tool install -g StanzaSharp.Tool
-pip install stanza==1.15.0
+pip install stanza==1.15.1
 stanzasharp download models/stanza/en
 stanzasharp compare my-text.txt          # --package default_fast, --processors LIST
 stanzasharp download --lang de           # German, into models/stanza/de

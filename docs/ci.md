@@ -58,7 +58,11 @@ How `.github/workflows/` test and publish StanzaSharp, and the decisions behind 
       pull request only with the transformer's paths (above); the matrix is `fromJSON(needs.changes.outputs.shards)`, so
       a shard left out is absent, not skipped (a skipped shard would fail `golden`).
       Its first step frees disk (the image's Android SDK, GHC, Swift): with every model cache restored, the downloads
-      filled an older runner image's disk (2026-11-03, 30 MB left).
+      filled an older runner image's disk (2026-11-03, 30 MB left). `tools/ci-models.sh transformer` also fetches
+      Spanish and French coref's tagger models (#282; owner's decision, 2026-12-06: shard 4, not nightly only): their
+      `default` tokenize, mwt and pos (about 370 MB), with XLM-R and the coref `.pt` linked from en's, so no second copy;
+      `TransformerCorefTests` runs them on both backends (about 30 s). Their golden data
+      (`tests/golden/languages/*/coref/`) is one of the paths that bring the shard into a pull request.
       Since #268 it also runs `EmbeddingGoldenTests` (`SHARD_FOUR`) and downloads their two sentence-embedding models
       (`tools/ci-models.sh embeddings`: all-MiniLM-L6-v2 and multilingual-e5-small into models/embeddings, 560 MB, with
       retries, no cache, like the transformers); a pull request runs it also for `src/StanzaSharp.Embeddings/`,

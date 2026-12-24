@@ -1,4 +1,4 @@
-{"transformer": "dbmdz/bert-base-german-cased", "transformers": "5.20.1", "tokenizers": "0.23.3", "stanza": "1.15.0", "cases": [
+{"transformer": "dbmdz/bert-base-german-cased", "transformers": "5.20.1", "tokenizers": "0.23.3", "stanza": "1.15.1", "cases": [
 {"words":["Angela","Merkel","wurde","in","Hamburg","geboren","."],"ids":[102,10700,6488,325,153,3831,3675,566,103],"word_ids":[-1,0,1,2,3,4,5,6,-1]},
 {"words":["Sie","war","von","2005","bis","2021","Bundeskanzlerin","."],"ids":[102,286,285,195,2454,378,19378,21412,566,103],"word_ids":[-1,0,1,2,3,4,5,6,7,-1]},
 {"words":["Ich","glaube","nicht",",","dass","es","heute","regnet",",","aber","wir","werden","sehen","."],"ids":[102,395,4260,255,818,377,288,1181,2193,690,818,494,268,338,1542,566,103],"word_ids":[-1,0,1,2,3,4,5,6,7,7,8,9,10,11,12,13,-1],"positions":[0,1,2,3,4,5,6,7,9,10,11,12,13,14,15,16]},

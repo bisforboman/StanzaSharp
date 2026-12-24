@@ -167,7 +167,11 @@ internal sealed class Lemmatizer : IDisposable
         return (upos == null ? null : _dict.Lookup(upos, word)) ?? _dict.Lookup("*", word);
     }
 
-    /// <summary>trainer.postprocess over the seq2seq output: apply the edit, and fall back to the word on empty or &lt;UNK&gt;.</summary>
+    /// <summary>
+    /// trainer.postprocess over the seq2seq output: blank a prediction as long as <c>max_dec_len</c> (the decoder never
+    /// ended it: <c>19,250,000</c> became <c>1925</c> and 46 zeros; Stanza 1.15.1), apply the edit, and fall back to the
+    /// word on empty or &lt;UNK&gt;.
+    /// </summary>
     internal List<string> Postprocess(IReadOnlyList<Word> words, CancellationToken cancellationToken = default)
     {
         var (decoded, edits) = Predict(words, cancellationToken);
@@ -175,7 +179,8 @@ internal sealed class Lemmatizer : IDisposable
         for (int i = 0; i < words.Count; i++)
         {
             var word = words[i].Text;
-            var lemma = edits[i] switch { 1 => word, 2 => PyString.Lower(word), _ => decoded[i] };
+            var prediction = PyString.Length(decoded[i]) >= _maxDecLen ? "" : decoded[i]; // len() counts code points
+            var lemma = edits[i] switch { 1 => word, 2 => PyString.Lower(word), _ => prediction };
             result.Add(lemma.Length == 0 || lemma.Contains(Unk, StringComparison.Ordinal) ? word : lemma);
         }
 

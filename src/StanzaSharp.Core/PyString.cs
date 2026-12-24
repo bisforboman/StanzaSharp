@@ -7,6 +7,15 @@ namespace StanzaSharp;
 /// <summary>Python <c>str</c> semantics where .NET's differ. Stanza's behavior depends on these.</summary>
 internal static class PyString
 {
+    /// <summary><c>len(str)</c>: the number of code points (a surrogate pair is one, a lone surrogate one too).</summary>
+    public static int Length(string s)
+    {
+        int n = 0;
+        foreach (var _ in s.EnumerateRunes())
+            n++;
+        return n;
+    }
+
     /// <summary>
     /// <c>str.lower()</c>: per code point, with Python's full mapping of U+0130 (İ → i̇) and the
     /// Final_Sigma rule (Σ → ς at the end of a word), which <c>ToLowerInvariant</c> lacks.

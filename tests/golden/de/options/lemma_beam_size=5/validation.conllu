@@ -18,7 +18,7 @@
 # text = Bitte beachten Sie die geänderte Wagenreihung.
 # sent_id = 1
 1	Bitte	bitten	ADV	ADV	_	0	_	_	start_char=62|end_char=67
-2	beachten	beachen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	1	_	_	start_char=68|end_char=76
+2	beachten	beachten	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	1	_	_	start_char=68|end_char=76
 3	Sie	sie	PRON	PPER	Case=Nom|Number=Plur|Person=2|Polite=Form|PronType=Prs	2	_	_	start_char=77|end_char=80
 4	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	3	_	_	start_char=81|end_char=84
 5	geänderte	geändert	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	4	_	_	start_char=85|end_char=94

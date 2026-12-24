@@ -23,7 +23,7 @@ public sealed class SePlusgiroRecognizer : PatternRecognizer
 
     private static readonly IReadOnlyList<string> DefaultContext =
     [
-        "plusgiro", "plusgironummer", "plusgironr", "plusgirot", "postgiro", "pg", "pg-nr", "pg-nummer",
+        "plusgiro", "plusgironummer", "plusgironr", "plusgirot", "postgiro", "pg", "pgnr", "pg-nr", "pg-nummer",
     ];
 
     /// <summary>The entity type it detects, <c>SE_PLUSGIRO</c>.</summary>

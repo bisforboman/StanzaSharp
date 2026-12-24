@@ -1,4 +1,4 @@
-{"transformer": "FacebookAI/xlm-roberta-large", "transformers": "5.20.1", "tokenizers": "0.23.3", "stanza": "1.15.0", "cases": [
+{"transformer": "FacebookAI/xlm-roberta-large", "transformers": "5.20.1", "tokenizers": "0.23.3", "stanza": "1.15.1", "cases": [
 {"words":["Barack","Obama","was","born","in","Hawaii","."],"ids":[0,76140,16042,509,103122,23,138393,6,5,2],"word_ids":[-1,0,1,2,3,4,5,6,6,-1],"positions":[0,1,2,3,4,5,6,8,9]},
 {"words":["He","was","elected","president","in","2008","."],"ids":[0,1529,509,3163,89829,13918,23,2021,6,5,2],"word_ids":[-1,0,1,2,2,3,4,5,6,6,-1],"positions":[0,1,2,4,5,6,7,9,10]},
 {"words":["I","do","n't","think","it","'s","going","to","rain","today",",","but","we","'ll","see","."],"ids":[0,87,54,653,25,18,5351,442,242,7,7730,47,102044,18925,6,4,1284,642,242,1181,1957,6,5,2],"word_ids":[-1,0,1,2,2,2,3,4,5,5,6,7,8,9,10,10,11,12,13,13,14,15,15,-1],"positions":[0,1,2,5,6,7,9,10,11,12,13,15,16,17,19,20,22,23]},
