@@ -12,6 +12,8 @@ name: Nightly
 #   at a time (about 31 GB, no cache; Odia's 2.3 GB with its transformer the largest); a dispatch with languages_only runs just this job;
 # - coref-models: the English-only coref models with roberta-large (#210; owner's decision, 2026-11-05: nightly only, as
 #   their 1.8 GB would not fit golden shard 4's disk): RobertaCorefTests on both backends, downloaded each night (no cache);
+# - embedding-models: the larger pinned sentence-embedding models (#268, docs/embeddings-plan.md: multilingual-e5-base and
+#   -large, the Swedish sentence BERT, 3.9 GB, downloaded each night, no cache): EmbeddingNightlyTests;
 # - benchmark: benchmark.yml's runner matrix in quick mode (no avx512 jobs), for the numbers' trend.
 # A failure comments on the open issue "Nightly run failed" (made if there is none); a person closes it once fixed.
 # Never a required check; it runs on main's latest commit, so release.yml (which waits for main's push run) never sees it.
@@ -234,6 +236,43 @@ jobs:
           path: TestResults/**/*.trx
           if-no-files-found: ignore
 
+  embedding-models:
+    if: ${{ !inputs.languages_only }}
+    timeout-minutes: 90
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+
+      - uses: actions/cache/restore@v6
+        with:
+          path: ~/.nuget/packages
+          key: nuget-${{ runner.os }}-${{ hashFiles('**/*.csproj', 'Directory.Build.props') }}
+
+      - name: Build
+        run: dotnet build StanzaSharp.slnx -c Release
+
+      - name: Download the models
+        run: |
+          tools/ci-models.sh embedding-models
+          df -h .
+
+      - name: Test
+        run: |
+          dotnet test tests/StanzaSharp.Tests -c Release --no-build --blame-hang-timeout 30m --blame-hang-dump-type none --logger trx --results-directory TestResults --filter "FullyQualifiedName~EmbeddingNightlyTests"
+          if grep -q 'outcome="NotExecuted"' TestResults/*.trx; then echo "::error::EmbeddingNightlyTests were skipped: the models were not found."; exit 1; fi
+          if ! grep -q '<UnitTestResult ' TestResults/*.trx; then echo "::error::No test ran."; exit 1; fi
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: test-results-embedding-models
+          path: TestResults/**/*.trx
+          if-no-files-found: ignore
+
   benchmark:
     if: ${{ !inputs.languages_only }}
     uses: ./.github/workflows/benchmark.yml
@@ -243,7 +282,7 @@ jobs:
 
   # One open issue collects the failures: a comment per failed night with the run and its failed jobs.
   report:
-    needs: [main-ci, ci, fuzz, languages, coref-models, benchmark]
+    needs: [main-ci, ci, fuzz, languages, coref-models, embedding-models, benchmark]
     if: ${{ always() && contains(needs.*.result, 'failure') }}
     runs-on: ubuntu-26.04
     permissions:
@@ -253,7 +292,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-          RESULTS: "main-ci: ${{ needs.main-ci.result }}, ci: ${{ needs.ci.result }}, fuzz: ${{ needs.fuzz.result }}, languages: ${{ needs.languages.result }}, coref-models: ${{ needs.coref-models.result }}, benchmark: ${{ needs.benchmark.result }}"
+          RESULTS: "main-ci: ${{ needs.main-ci.result }}, ci: ${{ needs.ci.result }}, fuzz: ${{ needs.fuzz.result }}, languages: ${{ needs.languages.result }}, coref-models: ${{ needs.coref-models.result }}, embedding-models: ${{ needs.embedding-models.result }}, benchmark: ${{ needs.benchmark.result }}"
         run: |
           title="Nightly run failed"
           body=$(printf 'The nightly run of %s (%s) failed.\n\n%s\n\n%s\n' "${GITHUB_SHA::7}" "$(date -u +%F)" "$RESULTS" "$RUN")

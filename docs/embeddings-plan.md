@@ -122,8 +122,8 @@ setting) anything it would compute differently:
 | `modules.json` | the module list: `Transformer` (path ""), `Pooling`, optionally `Normalize` | any other module (`Dense`, `LayerNorm`, `WordEmbeddings`, ...) or another order |
 | `config.json` | `TransformerConfig.Load`: bert, roberta, xlm-roberta, electra (exact GELU, absolute positions) | everything `TransformerConfig.Load` refuses today |
 | `model.safetensors` or `pytorch_model.bin` | the bare encoder's state dict (no prefix) through Core's hardened readers; safetensors first when both exist | as `Checkpoint.Load`: bounded in time, memory and stack by the file's size |
-| `tokenizer.json` | `WordPiece`, `Unigram` (incl. the older converted layout) or `ByteLevelBpe`, picked from its `model.type` | what those loaders refuse |
-| `sentence_bert_config.json` | `max_seq_length` (else the tokenizer's `model_max_length`, else the config's `max_position_embeddings`, capped at the latter); `do_lower_case` must be false or absent | `do_lower_case: true` (not measured; the tokenizer's own normalizer lowercases where the model does) |
+| `tokenizer.json` | `WordPiece` or `Unigram` (incl. the older converted layout), picked from its `model.type` | byte-level BPE (`ByteLevelBpe` forces Stanza's `add_prefix_space`, and no measured model uses it), and what the two loaders refuse |
+| `sentence_bert_config.json` | `max_seq_length` (required: every pinned model has it), at least 2 and at most the encoder's positions; `do_lower_case` must be false or absent | `do_lower_case: true` (not measured; the tokenizer's own normalizer lowercases where the model does) |
 | `1_Pooling/config.json` | `pooling_mode_mean_tokens` | any other mode (CLS, max, weighted, last token, `include_prompt: false`) |
 
 - **Truncation** is sentence-transformers': the whole text is one input; when its pieces with the two special tokens
@@ -202,12 +202,13 @@ only (the two CI tests, section 7), adding others when asked.
   sentence-transformers 6.2.0, transformers 5.20.1, tokenizers 0.23.3, torch 2.14.1), within the transformer
   tolerance 1e-4 (the spike's largest difference is 5.4e-7), and the ids equal transformers' for every text.
 - **The golden data:** from `tools/make_golden.py` (CLAUDE.md: golden data only from it), a new `embeddings` step that
-  moves `tools/embedding_spike.py`'s reference code there and keeps the spike script for timing only. Texts per model,
-  about 60: 30 sentences of tests/golden/pipeline.conllu, 5 paragraphs, 2 texts past `MaxTokens`, the 19 `EDGE_TEXTS`
-  and, for the multilingual and Swedish models, one sentence each from 10 languages' `default.conllu` (Swedish for the
-  Swedish model). Written as `tests/golden/embeddings/<model>.safetensors` (ids, float32 vectors) + `.json` (texts,
-  the versions): about 0.2 MB per 768-dimension model, about 0.9 MB for all five.
-- **Tests** (`EmbeddingTests`, `EmbeddingLoadTests`):
+  moves `tools/embedding_spike.py`'s reference code there and keeps the spike script for timing only. The same 70
+  texts for every model (`embedding_texts`): pipeline.conllu's 10 sentences and validation.conllu's first 20, 5
+  paragraphs, 2 texts past every `MaxTokens`, a sentence of each of 10 languages (all 5 Swedish ones) and the 19 edge
+  texts; E5 also its first 10 as queries. The reference loads each repository at its pinned commit from Hugging Face
+  (as a sentence-transformers user would). Written as `tests/golden/embeddings/<model>.safetensors` (ids, float32
+  vectors) + `.json` (texts, prefixes, the versions): 0.15–0.35 MB per model.
+- **Tests** (`EmbeddingGoldenTests`, `EmbeddingNightlyTests`, `EmbeddingLoadTests`):
   - golden theories per catalogue model: ids equal, every value within 1e-4, `Queries` with the query prefix;
   - invariance: a text's vector has the same bits alone, in a batch of 32, with `BatchSize` 1 and on 1 vs 4 threads;
     concurrent callers (`ConcurrencyTests`' pattern);
@@ -229,13 +230,15 @@ only (the two CI tests, section 7), adding others when asked.
 | multilingual-e5-small | 470 MB | required CI, golden shard 4 |
 | multilingual-e5-base, -large, Swedish | 1.1 GB, 2.24 GB, 500 MB | nightly only (a new `embedding-models` job, its own cache) |
 
-- A new `tools/ci-models.sh` group `embeddings` (MiniLM + E5-small, ~560 MB) in its own cache, restored by golden shard
-  4; `Embedding*` classes join `SHARD_FOUR`, and shard 4 also runs on PRs touching `src/StanzaSharp.Embeddings/**`.
-  The tests take a few seconds (60 texts per model, load 0.2–0.4 s); a cache miss downloads ~560 MB.
+- `tools/ci-models.sh embeddings` downloads MiniLM + E5-small (~560 MB) in golden shard 4 on every run, with retries,
+  like the transformers it already downloads there: not cached, since the model caches are near GitHub's 10 GB (the
+  owner's decision of 2026-10-17 for the transformers; implementation detail, 2026-12-07). `EmbeddingGoldenTests` joins
+  `SHARD_FOUR`, and shard 4 also runs on PRs touching `src/StanzaSharp.Embeddings/**`, `tests/golden/embeddings/**` or
+  the `Embedding*` test classes. The tests take about 15 s (70 texts per model, load 0.2–0.4 s).
 - The no-models tests (Load refusals, download, counter on a tiny crafted tokenizer) run wherever their class lands;
   the cross-os shards exempt the golden class by name (bits are identical across OSes, measured on three runners).
-- The nightly job downloads the three larger models (~3.9 GB) into its own cache, which stays inside the 10 GB budget
-  only if it replaces nothing else; if it doesn't fit, it downloads without a cache (a few minutes from huggingface.co).
+- nightly.yml's `embedding-models` job downloads the three larger models (~3.9 GB, `tools/ci-models.sh
+  embedding-models`, no cache) and runs `EmbeddingNightlyTests` (in `SHARD_NIGHTLY`, so no ci.yml shard runs it).
 - No new required job; build-test packs the new package (and validates it, section 10).
 
 **Recommendation:** MiniLM + E5-small in required CI, the other three nightly.

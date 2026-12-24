@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Sentence embeddings on StanzaSharp's managed transformer encoder (#268, docs/embeddings-plan.md):
+       Microsoft.Extensions.AI's IEmbeddingGenerator for sentence-transformers models, with no native library. Packed as
+       StanzaSharp.Embeddings, which depends on StanzaSharp. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <IsPackable>true</IsPackable>
+    <Description>Local sentence embeddings for .NET with no native library: sentence-transformers models (all-MiniLM-L6-v2, multilingual E5, a Swedish sentence BERT) as a Microsoft.Extensions.AI IEmbeddingGenerator on StanzaSharp's managed transformer encoder, with sentence-transformers' vectors, Native AOT-compatible.</Description>
+    <PackageTags>embeddings;sentence-embeddings;sentence-transformers;e5;minilm;rag;semantic-search;microsoft-extensions-ai;aot</PackageTags>
+    <PackageReadmeFile>PACKAGE.md</PackageReadmeFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- The package dependency: StanzaSharp carries Nn (the encoder, the tokenizers) and Core. -->
+    <ProjectReference Include="..\StanzaSharp\StanzaSharp.csproj" />
+    <!-- Compile-time only (the facade's references are private): they come with the StanzaSharp package. -->
+    <ProjectReference Include="..\StanzaSharp.Core\StanzaSharp.Core.csproj" PrivateAssets="all" />
+    <ProjectReference Include="..\StanzaSharp.Nn\StanzaSharp.Nn.csproj" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Exposed in the public API (IEmbeddingGenerator, Tokenizer): moved by hand, not by Dependabot. -->
+    <PackageReference Include="Microsoft.Extensions.AI.Abstractions" Version="10.11.0" />
+    <PackageReference Include="Microsoft.ML.Tokenizers" Version="1.0.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="PACKAGE.md" Pack="true" PackagePath="/" />
+    <None Include="..\..\NOTICE" Pack="true" PackagePath="/" />
+  </ItemGroup>
+</Project>

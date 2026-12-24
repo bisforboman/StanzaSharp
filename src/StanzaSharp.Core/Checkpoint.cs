@@ -61,6 +61,20 @@ internal sealed class Checkpoint
         return new Checkpoint(json, SafeTensorFile.Load(basePath + ".safetensors"));
     }
 
+    /// <summary>
+    /// Loads a bare safetensors file (a Hugging Face <c>model.safetensors</c>): its root maps each tensor's name to a
+    /// <c>$tensor</c> node, as a <c>pytorch_model.bin</c> state dict loads.
+    /// </summary>
+    /// <exception cref="InvalidDataException">The file is malformed, truncated or hostile, as <see cref="Load"/>.</exception>
+    public static Checkpoint LoadSafetensors(string path)
+    {
+        var tensors = SafeTensorFile.Load(path);
+        var root = new JsonObject();
+        foreach (var name in tensors.Tensors.Keys)
+            root[name] = new JsonObject { ["$tensor"] = name };
+        return new Checkpoint(root, tensors);
+    }
+
     /// <summary>Reads the tensor a <c>$tensor</c> node in the JSON points to.</summary>
     public T[] Tensor<T>(JsonNode? node) where T : unmanaged => Tensors.Read<T>(TensorKey(node));
 
