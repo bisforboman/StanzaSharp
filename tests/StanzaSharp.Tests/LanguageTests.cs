@@ -71,10 +71,6 @@ public class LanguageTests
         // Spanish's default_fast parser is broken upstream (truncated), so only its default package is supported.
         Assert.Throws<ArgumentException>(() => ModelDownloader.FilesFor(null, "default_fast", "options", "es"));
 
-        // Spanish and French packages list coref as optional, but it isn't offered there (not in Alternatives: untested).
-        Assert.Throws<ArgumentException>(() => ModelDownloader.FilesFor("tokenize,coref", "default", "options", "es"));
-        Assert.Throws<ArgumentException>(() => ModelDownloader.FilesFor("tokenize,coref", "default", "options", "fr"));
-
         ex = Assert.Throws<ArgumentException>(() => ModelDownloader.FilesFor(null, "ewt", "options", "de"));
         Assert.Contains("default, default_fast, default_accurate, combined, gsd, hdt", ex.Message);
 
@@ -82,6 +78,18 @@ public class LanguageTests
         Assert.Throws<ArgumentException>(() => ModelDownloader.FilesFor(null, "gsd"));
         ex = Assert.Throws<ArgumentException>(() => ModelDownloader.FilesFor("ner", "gsd", "options", "de"));
         Assert.Contains("\"default\" or \"default_fast\"", ex.Message);
+    }
+
+    // Spanish and French coref (#282): English's multilingual model and XLM-R, after the default package's tokenize, mwt and pos.
+    [Theory]
+    [InlineData("es")]
+    [InlineData("fr")]
+    public void FilesFor_SpanishAndFrenchCoref_IsTheMultilingualModel(string lang)
+    {
+        var files = ModelDownloader.FilesFor("tokenize,mwt,pos,coref", "default", "options", lang).Select(f => f.Path).ToList();
+        Assert.Contains("coref/udcoref_xlm-roberta-lora.pt", files);
+        Assert.Contains("pos/combined_charlm.pt", files);
+        Assert.Equal(["FacebookAI/xlm-roberta-large"], Pipeline.TransformersOf(Pipeline.SelectModels("default", "tokenize,coref", addRequired: true, "options", lang), lang));
     }
 
     [Fact]

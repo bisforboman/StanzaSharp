@@ -29,8 +29,8 @@
 5	it	_	PRON	PRP	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	4	_	_	start_char=82|end_char=84
 6	's	_	AUX	VBZ	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	5	_	_	start_char=84|end_char=86
 7	going	_	VERB	VBG	Tense=Pres|VerbForm=Part	6	_	_	start_char=87|end_char=92
-8	to	_	ADP	IN	_	7	_	_	start_char=93|end_char=95
-9	rain	_	NOUN	NN	Number=Sing	8	_	_	start_char=96|end_char=100
+8	to	_	PART	TO	_	7	_	_	start_char=93|end_char=95
+9	rain	_	VERB	VB	VerbForm=Inf	8	_	_	start_char=96|end_char=100
 10	today	_	NOUN	NN	Number=Sing	9	_	_	SpaceAfter=No|start_char=101|end_char=106
 11	,	_	PUNCT	,	_	10	_	_	start_char=106|end_char=107
 12	but	_	CCONJ	CC	_	11	_	_	start_char=108|end_char=111

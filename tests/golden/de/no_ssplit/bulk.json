@@ -17,7 +17,7 @@
  },
  {
   "text": "Kurzer Satz. Zwei Sätze!",
-  "conllu": "# text = Kurzer Satz. Zwei Sätze!\n# sent_id = 1\n# constituency = (ROOT (VROOT (S (NP (ADJ Kurzer) (NOUN Satz))) (PUNCT .) (NP (NUM Zwei) (NOUN Sätze)) (PUNCT !)))\n# sentiment = 2\n1\tKurzer\tKurzer\tADJ\tADJA\tCase=Nom|Degree=Pos|Gender=Masc|Number=Sing\t2\tamod\t_\tstart_char=0|end_char=6|ner=O\n2\tSatz\tSatz\tNOUN\tNN\tCase=Nom|Gender=Masc|Number=Sing\t0\troot\t_\tSpaceAfter=No|start_char=7|end_char=11|ner=O\n3\t.\t.\tPUNCT\t$.\t_\t5\tpunct\t_\tstart_char=11|end_char=12|ner=O\n4\tZwei\tzwei\tNUM\tCARD\tNumType=Card\t5\tnummod\t_\tstart_char=13|end_char=17|ner=O\n5\tSätze\tSatz\tNOUN\tNN\tCase=Nom|Gender=Masc|Number=Plur\t2\tconj\t_\tSpaceAfter=No|start_char=18|end_char=23|ner=O\n6\t!\t!\tPUNCT\t$.\t_\t2\tpunct\t_\tSpaceAfter=No|start_char=23|end_char=24|ner=O"
+  "conllu": "# text = Kurzer Satz. Zwei Sätze!\n# sent_id = 1\n# constituency = (ROOT (VROOT (S (NP (ADJ Kurzer) (NOUN Satz))) (PUNCT .) (NP (NUM Zwei) (NOUN Sätze)) (PUNCT !)))\n# sentiment = 2\n1\tKurzer\tKurze\tADJ\tADJA\tCase=Nom|Degree=Pos|Gender=Masc|Number=Sing\t2\tamod\t_\tstart_char=0|end_char=6|ner=O\n2\tSatz\tSatz\tNOUN\tNN\tCase=Nom|Gender=Masc|Number=Sing\t0\troot\t_\tSpaceAfter=No|start_char=7|end_char=11|ner=O\n3\t.\t.\tPUNCT\t$.\t_\t5\tpunct\t_\tstart_char=11|end_char=12|ner=O\n4\tZwei\tzwei\tNUM\tCARD\tNumType=Card\t5\tnummod\t_\tstart_char=13|end_char=17|ner=O\n5\tSätze\tSatz\tNOUN\tNN\tCase=Nom|Gender=Masc|Number=Plur\t2\tconj\t_\tSpaceAfter=No|start_char=18|end_char=23|ner=O\n6\t!\t!\tPUNCT\t$.\t_\t2\tpunct\t_\tSpaceAfter=No|start_char=23|end_char=24|ner=O"
  },
  {
   "text": " gepolsterter Text \n",

@@ -1,4 +1,4 @@
-{"transformer": "german-nlp-group/electra-base-german-uncased", "transformers": "5.20.1", "tokenizers": "0.23.3", "stanza": "1.15.0", "cases": [
+{"transformer": "german-nlp-group/electra-base-german-uncased", "transformers": "5.20.1", "tokenizers": "0.23.3", "stanza": "1.15.1", "cases": [
 {"words":["Angela","Merkel","wurde","in","Hamburg","geboren","."],"ids":[2,12740,9413,2794,2544,5145,6694,780,3],"word_ids":[-1,0,1,2,3,4,5,6,-1]},
 {"words":["Sie","war","von","2005","bis","2021","Bundeskanzlerin","."],"ids":[2,2618,2781,2589,5827,2771,19683,19173,780,3],"word_ids":[-1,0,1,2,3,4,5,6,7,-1]},
 {"words":["Ich","glaube","nicht",",","dass","es","heute","regnet",",","aber","wir","werden","sehen","."],"ids":[2,2824,9291,2644,778,2715,2647,3347,3016,2938,778,2821,2623,2666,3933,780,3],"word_ids":[-1,0,1,2,3,4,5,6,7,7,8,9,10,11,12,13,-1],"positions":[0,1,2,3,4,5,6,7,9,10,11,12,13,14,15,16]},

@@ -83,10 +83,10 @@
 1	I	I	PRON	PRP	Case=Nom|Number=Sing|Person=1|PronType=Prs	3	nsubj	_	start_char=176|end_char=177
 2	'M	be	AUX	VBP	Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin	3	cop	_	start_char=177|end_char=179
 3	HERE	here	ADV	RB	PronType=Dem	0	root	_	SpaceAfter=No|start_char=180|end_char=184|ner=O
-4	.	.	PUNCT	.	_	3	punct	_	start_char=184|end_char=185|ner=O
+4	.	.	PUNCT	.	_	6	punct	_	start_char=184|end_char=185|ner=O
 5	YOU'RE	you're	INTJ	UH	_	6	discourse	_	start_char=186|end_char=192|ner=O
-6	LATE	late	ADV	RB	_	3	advmod	_	SpaceAfter=No|start_char=193|end_char=197|ner=O
-7	.	.	PUNCT	.	_	6	punct	_	start_char=197|end_char=198|ner=O
+6	LATE	late	ADJ	JJ	Degree=Pos	3	parataxis	_	SpaceAfter=No|start_char=193|end_char=197|ner=O
+7	.	.	PUNCT	.	_	10	punct	_	start_char=197|end_char=198|ner=O
 8-9	HE'S	_	_	_	_	_	_	_	start_char=199|end_char=203|ner=O
 8	HE	he	PRON	PRP	Case=Nom|Gender=Masc|Number=Sing|Person=3|PronType=Prs	10	nsubj	_	start_char=199|end_char=201
 9	'S	be	AUX	VBZ	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	10	cop	_	start_char=201|end_char=203
@@ -103,7 +103,7 @@
 18	COMING	come	VERB	VBG	Tense=Pres|VerbForm=Part	14	parataxis	_	SpaceAfter=No|start_char=232|end_char=238|ner=O
 19	.	.	PUNCT	.	_	22	punct	_	start_char=238|end_char=239|ner=O
 20-21	DON'T	_	_	_	_	_	_	_	start_char=240|end_char=245|ner=O
-20	DO	do	AUX	VB	Mood=Imp|VerbForm=Fin	22	aux	_	start_char=240|end_char=242
+20	DO	do	AUX	VB	Mood=Imp|Number=Sing|VerbForm=Fin	22	aux	_	start_char=240|end_char=242
 21	N'T	not	PART	RB	Polarity=Neg	22	advmod	_	start_char=242|end_char=245
 22	GO	go	VERB	VB	VerbForm=Inf	3	parataxis	_	SpaceAfter=No|start_char=246|end_char=248|ner=O
 23	.	.	PUNCT	.	_	22	punct	_	start_char=248|end_char=249|ner=O
@@ -262,7 +262,7 @@
 11	n't	not	PART	RB	Polarity=Neg	10	advmod	_	start_char=571|end_char=574
 12	.	.	PUNCT	.	_	10	punct	_	start_char=574|end_char=575|ner=I-ORG
 13-14	Aren't	_	_	_	_	_	_	_	SpaceAfter=No|start_char=576|end_char=582|ner=I-ORG
-13	Are	be	AUX	VBP	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	16	cop	_	start_char=576|end_char=579
+13	Are	be	AUX	VBP	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	16	cop	_	start_char=576|end_char=579
 14	n't	not	PART	RB	Polarity=Neg	13	advmod	_	start_char=579|end_char=582
 15	.	.	PUNCT	.	_	13	punct	_	start_char=582|end_char=583|ner=I-ORG
 16-17	Wasn't	_	_	_	_	_	_	_	SpaceAfter=No|start_char=584|end_char=590|ner=I-ORG
@@ -270,7 +270,7 @@
 17	n't	not	PART	RB	Polarity=Neg	16	advmod	_	start_char=587|end_char=590
 18	.	.	PUNCT	.	_	16	punct	_	start_char=590|end_char=591|ner=I-ORG
 19-20	Weren't	_	_	_	_	_	_	_	SpaceAfter=No|start_char=592|end_char=599|ner=I-ORG
-19	Were	be	AUX	VBD	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	22	cop	_	start_char=592|end_char=596
+19	Were	be	AUX	VBD	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	22	cop	_	start_char=592|end_char=596
 20	n't	not	PART	RB	Polarity=Neg	22	advmod	_	start_char=596|end_char=599
 21	.	.	PUNCT	.	_	19	punct	_	start_char=599|end_char=600|ner=I-ORG
 22-23	Hasn't	_	_	_	_	_	_	_	SpaceAfter=No|start_char=601|end_char=607|ner=I-ORG
@@ -278,7 +278,7 @@
 23	n't	not	PART	RB	Polarity=Neg	25	advmod	_	start_char=604|end_char=607
 24	.	.	PUNCT	.	_	22	punct	_	start_char=607|end_char=608|ner=I-ORG
 25-26	Haven't	_	_	_	_	_	_	_	SpaceAfter=No|start_char=609|end_char=616|ner=I-ORG
-25	Have	have	AUX	VB	VerbForm=Inf	28	reparandum	_	start_char=609|end_char=613
+25	Have	have	AUX	VB	Mood=Ind|Number=Sing|Tense=Pres|VerbForm=Fin	28	reparandum	_	start_char=609|end_char=613
 26	n't	not	PART	RB	Polarity=Neg	25	advmod	_	start_char=613|end_char=616
 27	.	.	PUNCT	.	_	28	punct	_	start_char=616|end_char=617|ner=I-ORG
 28-29	Hadn't	_	_	_	_	_	_	_	SpaceAfter=No|start_char=618|end_char=624|ner=I-ORG
@@ -322,7 +322,7 @@
 # sent_id = 7
 # sentiment = 1
 1-2	Don’t	_	_	_	_	_	_	_	SpaceAfter=No|start_char=700|end_char=705|ner=O
-1	Do	do	AUX	VB	Mood=Imp|VerbForm=Fin	4	aux	_	start_char=700|end_char=702
+1	Do	do	AUX	VB	Mood=Imp|Number=Sing|VerbForm=Fin	4	aux	_	start_char=700|end_char=702
 2	n’t	not	PART	RB	Polarity=Neg	1	advmod	_	start_char=702|end_char=705
 3	.	.	PUNCT	.	_	1	punct	_	start_char=705|end_char=706|ner=O
 4-5	Doesn’t	_	_	_	_	_	_	_	SpaceAfter=No|start_char=707|end_char=714|ner=O
@@ -338,7 +338,7 @@
 11	n’t	not	PART	RB	Polarity=Neg	10	advmod	_	start_char=726|end_char=729
 12	.	.	PUNCT	.	_	10	punct	_	start_char=729|end_char=730|ner=O
 13-14	Aren’t	_	_	_	_	_	_	_	SpaceAfter=No|start_char=731|end_char=737|ner=O
-13	Are	be	AUX	VBP	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	16	cop	_	start_char=731|end_char=734
+13	Are	be	AUX	VBP	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	16	cop	_	start_char=731|end_char=734
 14	n’t	not	PART	RB	Polarity=Neg	13	advmod	_	start_char=734|end_char=737
 15	.	.	PUNCT	.	_	16	punct	_	start_char=737|end_char=738|ner=O
 16-17	Wasn’t	_	_	_	_	_	_	_	SpaceAfter=No|start_char=739|end_char=745|ner=O
@@ -346,7 +346,7 @@
 17	n’t	not	PART	RB	Polarity=Neg	16	advmod	_	start_char=742|end_char=745
 18	.	.	PUNCT	.	_	16	punct	_	start_char=745|end_char=746|ner=O
 19-20	Weren’t	_	_	_	_	_	_	_	SpaceAfter=No|start_char=747|end_char=754|ner=O
-19	Were	be	AUX	VBD	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	22	cop	_	start_char=747|end_char=751
+19	Were	be	AUX	VBD	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	22	cop	_	start_char=747|end_char=751
 20	n’t	not	PART	RB	Polarity=Neg	22	advmod	_	start_char=751|end_char=754
 21	.	.	PUNCT	.	_	22	punct	_	start_char=754|end_char=755|ner=O
 22-23	Won’t	_	_	_	_	_	_	_	SpaceAfter=No|start_char=756|end_char=761|ner=O
@@ -485,16 +485,16 @@
 9	n't	not	PART	RB	Polarity=Neg	11	advmod	_	start_char=1082|end_char=1085
 10	've	have	AUX	VB	VerbForm=Inf	11	aux	_	start_char=1085|end_char=1088
 11	said	say	VERB	VBN	Tense=Past|VerbForm=Part	4	parataxis	_	start_char=1089|end_char=1093|ner=O
-12	that	that	PRON	DT	Number=Sing|PronType=Dem	11	obj	_	SpaceAfter=No|start_char=1094|end_char=1098|ner=O
-13	.	.	PUNCT	.	_	11	punct	_	start_char=1098|end_char=1099|ner=O
+12	that	that	SCONJ	IN	_	19	mark	_	SpaceAfter=No|start_char=1094|end_char=1098|ner=O
+13	.	.	PUNCT	.	_	12	punct	_	start_char=1098|end_char=1099|ner=O
 14	It	it	PRON	PRP	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	19	nsubj	_	start_char=1100|end_char=1102|ner=O
 15-17	couldn't've	_	_	_	_	_	_	_	start_char=1103|end_char=1114|ner=O
 15	could	could	AUX	MD	VerbForm=Fin	19	aux	_	start_char=1103|end_char=1108
 16	n't	not	PART	RB	Polarity=Neg	19	advmod	_	start_char=1108|end_char=1111
 17	've	have	AUX	VB	VerbForm=Inf	19	aux	_	start_char=1111|end_char=1114
 18	been	be	AUX	VBN	Tense=Past|VerbForm=Part	19	cop	_	start_char=1115|end_char=1119|ner=O
-19	worse	bad	ADJ	JJR	Degree=Cmp	11	parataxis	_	SpaceAfter=No|start_char=1120|end_char=1125|ner=O
-20	.	.	PUNCT	.	_	24	punct	_	start_char=1125|end_char=1126|ner=O
+19	worse	bad	ADJ	JJR	Degree=Cmp	11	ccomp	_	SpaceAfter=No|start_char=1120|end_char=1125|ner=O
+20	.	.	PUNCT	.	_	11	punct	_	start_char=1125|end_char=1126|ner=O
 21	She	she	PRON	PRP	Case=Nom|Gender=Fem|Number=Sing|Person=3|PronType=Prs	24	nsubj	_	start_char=1127|end_char=1130|ner=O
 22-23	must've	_	_	_	_	_	_	_	start_char=1131|end_char=1138|ner=O
 22	must	must	AUX	MD	VerbForm=Fin	24	aux	_	start_char=1131|end_char=1135
@@ -531,15 +531,15 @@
 4	's	be	AUX	VBZ	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	5	cop	_	start_char=1187|end_char=1189
 5	five	five	NUM	CD	NumForm=Word|NumType=Card	0	root	_	start_char=1190|end_char=1194|ner=B-TIME
 6	o'clock	o'clock	ADV	RB	_	5	advmod	_	SpaceAfter=No|start_char=1195|end_char=1202|ner=E-TIME
-7	.	.	PUNCT	.	_	14	punct	_	start_char=1202|end_char=1203|ner=O
+7	.	.	PUNCT	.	_	15	punct	_	start_char=1202|end_char=1203|ner=O
 8	The	the	DET	DT	Definite=Def|PronType=Art	14	det	_	start_char=1204|end_char=1207|ner=O
 9	rock	rock	NOUN	NN	Number=Sing	14	compound	_	start_char=1208|end_char=1212|ner=O
 10	'	'	PUNCT	``	_	11	punct	_	SpaceAfter=No|start_char=1213|end_char=1214|ner=O
 11	n	n	NOUN	NN	Number=Sing	13	compound	_	SpaceAfter=No|start_char=1214|end_char=1215|ner=O
 12	'	'	PUNCT	''	_	11	punct	_	start_char=1215|end_char=1216|ner=O
 13	roll	roll	NOUN	NN	Number=Sing	14	compound	_	start_char=1217|end_char=1221|ner=O
-14	band	band	NOUN	NN	Number=Sing	5	parataxis	_	start_char=1222|end_char=1226|ner=O
-15	played	play	VERB	VBN	Mood=Ind|Person=3|Tense=Past|VerbForm=Part|Voice=Pass	14	acl	_	start_char=1227|end_char=1233|ner=O
+14	band	band	NOUN	NN	Number=Sing	15	nsubj	_	start_char=1222|end_char=1226|ner=O
+15	played	play	VERB	VBD	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	5	parataxis	_	start_char=1227|end_char=1233|ner=O
 16	till	till	ADP	IN	_	19	case	_	start_char=1234|end_char=1238|ner=O
 17	'	'	PUNCT	``	_	19	punct	_	SpaceAfter=No|start_char=1239|end_char=1240|ner=O
 18	round	round	ADJ	JJ	Degree=Pos	19	amod	_	start_char=1240|end_char=1245|ner=O
@@ -645,7 +645,7 @@
 2-3	else's	_	_	_	_	_	_	_	start_char=1521|end_char=1527|ner=O
 2	else	else	ADV	RB	_	1	advmod	_	start_char=1521|end_char=1525
 3	's	's	PART	POS	_	1	case	_	start_char=1525|end_char=1527
-4	problem	problem	NOUN	NN	Number=Sing	17	nsubj	_	SpaceAfter=No|start_char=1528|end_char=1535|ner=O
+4	problem	problem	NOUN	NN	Number=Sing	0	root	_	SpaceAfter=No|start_char=1528|end_char=1535|ner=O
 5	.	.	PUNCT	.	_	4	punct	_	start_char=1535|end_char=1536|ner=O
 6-7	Anyone's	_	_	_	_	_	_	_	start_char=1537|end_char=1545|ner=O
 6	Anyone	anyone	PRON	NN	Number=Sing|PronType=Ind	8	nmod:poss	_	start_char=1537|end_char=1543
@@ -656,13 +656,13 @@
 11-12	one's	_	_	_	_	_	_	_	start_char=1556|end_char=1561|ner=O
 11	one	one	PRON	NN	Number=Sing|PronType=Neg	13	nmod:poss	_	start_char=1556|end_char=1559
 12	's	's	PART	POS	_	11	case	_	start_char=1559|end_char=1561
-13	fault	fault	NOUN	NN	Number=Sing	17	nsubj	_	SpaceAfter=No|start_char=1562|end_char=1567|ner=O
-14	.	.	PUNCT	.	_	13	punct	_	start_char=1567|end_char=1568|ner=O
+13	fault	fault	NOUN	NN	Number=Sing	4	appos	_	SpaceAfter=No|start_char=1562|end_char=1567|ner=O
+14	.	.	PUNCT	.	_	17	punct	_	start_char=1567|end_char=1568|ner=O
 15-16	Everybody's	_	_	_	_	_	_	_	start_char=1569|end_char=1580|ner=O
 15	Everybody	everybody	PRON	NN	Number=Sing|PronType=Tot	17	nmod:poss	_	start_char=1569|end_char=1578
 16	's	's	PART	POS	_	15	case	_	start_char=1578|end_char=1580
-17	favorite	favorite	ADJ	JJ	Degree=Pos	0	root	_	SpaceAfter=No|start_char=1581|end_char=1589|ner=O
-18	.	.	PUNCT	.	_	17	punct	_	SpacesAfter=\n\n|start_char=1589|end_char=1590|ner=O
+17	favorite	favorite	NOUN	NN	Number=Sing	13	appos	_	SpaceAfter=No|start_char=1581|end_char=1589|ner=O
+18	.	.	PUNCT	.	_	13	punct	_	SpacesAfter=\n\n|start_char=1589|end_char=1590|ner=O
 
 # text = The U.N.'s report, NASA's rover, the CEO's memo, the 1990s' excess, the '90s' music, the IBM PC's keyboard.
 # sent_id = 18
@@ -674,13 +674,13 @@
 4	report	report	NOUN	NN	Number=Sing	0	root	_	SpaceAfter=No|start_char=1603|end_char=1609|ner=O
 5	,	,	PUNCT	,	_	8	punct	_	start_char=1609|end_char=1610|ner=O
 6-7	NASA's	_	_	_	_	_	_	_	start_char=1611|end_char=1617|ner=S-ORG
-6	NASA	NASA	PROPN	NNP	Number=Sing	8	nmod:poss	_	start_char=1611|end_char=1615
+6	NASA	NASA	PROPN	NNP	Abbr=Yes|Number=Sing	8	nmod:poss	_	start_char=1611|end_char=1615
 7	's	's	PART	POS	_	6	case	_	start_char=1615|end_char=1617
 8	rover	rover	NOUN	NN	Number=Sing	4	appos	_	SpaceAfter=No|start_char=1618|end_char=1623|ner=O
 9	,	,	PUNCT	,	_	13	punct	_	start_char=1623|end_char=1624|ner=O
 10	the	the	DET	DT	Definite=Def|PronType=Art	11	det	_	start_char=1625|end_char=1628|ner=O
 11-12	CEO's	_	_	_	_	_	_	_	start_char=1629|end_char=1634|ner=O
-11	CEO	ceo	NOUN	NN	Number=Sing	13	nmod:poss	_	start_char=1629|end_char=1632
+11	CEO	CEO	PROPN	NNP	Number=Sing	13	nmod:poss	_	start_char=1629|end_char=1632
 12	's	's	PART	POS	_	11	case	_	start_char=1632|end_char=1634
 13	memo	memo	NOUN	NN	Number=Sing	8	conj	_	SpaceAfter=No|start_char=1635|end_char=1639|ner=O
 14	,	,	PUNCT	,	_	18	punct	_	start_char=1639|end_char=1640|ner=O
@@ -689,12 +689,12 @@
 16	1990s	1990s	NOUN	NNS	Number=Ptan|NumForm=Combi|NumType=Card	18	nmod:poss	_	start_char=1645|end_char=1650
 17	'	's	PART	POS	_	16	case	_	start_char=1650|end_char=1651
 18	excess	excess	NOUN	NN	Number=Sing	4	conj	_	SpaceAfter=No|start_char=1652|end_char=1658|ner=O
-19	,	,	PUNCT	,	_	24	punct	_	start_char=1658|end_char=1659|ner=O
-20	the	the	DET	DT	Definite=Def|PronType=Art	22	det	_	start_char=1660|end_char=1663|ner=O
-21	'	'	PUNCT	``	_	24	punct	_	SpaceAfter=No|start_char=1664|end_char=1665|ner=O
-22	90s	90s	NOUN	NNS	Number=Ptan|NumForm=Combi|NumType=Card	24	nmod:poss	_	SpaceAfter=No|start_char=1665|end_char=1668|ner=S-DATE
-23	'	's	PART	POS	_	22	case	_	start_char=1668|end_char=1669|ner=O
-24	music	music	NOUN	NN	Number=Sing	4	conj	_	SpaceAfter=No|start_char=1670|end_char=1675|ner=O
+19	,	,	PUNCT	,	_	22	punct	_	start_char=1658|end_char=1659|ner=O
+20	the	the	DET	DT	Definite=Def|PronType=Art	24	det	_	start_char=1660|end_char=1663|ner=O
+21	'	'	PUNCT	``	_	22	punct	_	SpaceAfter=No|start_char=1664|end_char=1665|ner=O
+22	90s	90s	NOUN	NNS	Number=Ptan|NumForm=Combi|NumType=Card	24	compound	_	SpaceAfter=No|start_char=1665|end_char=1668|ner=S-DATE
+23	'	'	PUNCT	''	_	22	punct	_	start_char=1668|end_char=1669|ner=O
+24	music	music	NOUN	NN	Number=Sing	8	conj	_	SpaceAfter=No|start_char=1670|end_char=1675|ner=O
 25	,	,	PUNCT	,	_	30	punct	_	start_char=1675|end_char=1676|ner=O
 26	the	the	DET	DT	Definite=Def|PronType=Art	28	det	_	start_char=1677|end_char=1680|ner=O
 27	IBM	IBM	PROPN	NNP	Number=Sing	28	compound	_	start_char=1681|end_char=1684|ner=S-ORG
@@ -727,7 +727,7 @@
 16	fine	fine	ADJ	JJ	Degree=Pos	13	xcomp	_	SpaceAfter=No|start_char=1763|end_char=1767|ner=O
 17	.	.	PUNCT	.	_	18	punct	_	start_char=1767|end_char=1768|ner=O
 18-19	Wanna	_	_	_	_	_	_	_	start_char=1769|end_char=1774|ner=O
-18	Wan	Wan	VERB	VBP	Mood=Ind|Number=Sing|Person=2|Style=Vrnc|Tense=Pres|VerbForm=Fin	4	parataxis	_	start_char=1769|end_char=1772
+18	Wan	Wan	VERB	VB	VerbForm=Inf	4	parataxis	_	start_char=1769|end_char=1772
 19	na	to	PART	TO	_	20	mark	_	start_char=1772|end_char=1774
 20	come	come	VERB	VB	VerbForm=Inf	18	xcomp	_	SpaceAfter=No|start_char=1775|end_char=1779|ner=O
 21	?	?	PUNCT	.	_	18	punct	_	start_char=1779|end_char=1780|ner=O
@@ -739,31 +739,31 @@
 # sent_id = 20
 # sentiment = 1
 1	'	'	PUNCT	``	_	4	punct	_	SpaceAfter=No|start_char=1792|end_char=1793|ner=O
-2	Cause	cause	SCONJ	IN	_	4	mark	_	start_char=1793|end_char=1798|ner=O
+2	Cause	cause	SCONJ	IN	Style=Vrnc	4	mark	_	start_char=1793|end_char=1798|ner=O
 3	I	I	PRON	PRP	Case=Nom|Number=Sing|Person=1|PronType=Prs	4	nsubj	_	start_char=1799|end_char=1800|ner=O
 4	said	say	VERB	VBD	Mood=Ind|Number=Sing|Person=1|Tense=Past|VerbForm=Fin	0	root	_	start_char=1801|end_char=1805|ner=O
 5	so	so	ADV	RB	_	4	advmod	_	SpaceAfter=No|start_char=1806|end_char=1808|ner=O
 6	.	.	PUNCT	.	_	4	punct	_	start_char=1808|end_char=1809|ner=O
-7	'	'	PUNCT	''	_	4	punct	_	SpaceAfter=No|start_char=1810|end_char=1811|ner=O
-8	Tis	tis	ADP	IN	_	10	case	_	start_char=1811|end_char=1814|ner=O
+7	'	'	PUNCT	``	_	8	punct	_	SpaceAfter=No|start_char=1810|end_char=1811|ner=O
+8	Tis	tis	VERB	VB	Mood=Ind|Number=Sing|Tense=Pres|VerbForm=Fin	4	ccomp	_	start_char=1811|end_char=1814|ner=O
 9	the	the	DET	DT	Definite=Def|PronType=Art	10	det	_	start_char=1815|end_char=1818|ner=O
-10	season	season	NOUN	NN	Number=Sing	4	obl	_	SpaceAfter=No|start_char=1819|end_char=1825|ner=O
-11	.	.	PUNCT	.	_	4	punct	_	start_char=1825|end_char=1826|ner=O
-12	'	'	PUNCT	``	_	13	punct	_	SpaceAfter=No|start_char=1827|end_char=1828|ner=O
-13	Em	Em	PRON	PRP	Case=Acc|Number=Plur|Person=3|PronType=Prs|Style=Coll	4	parataxis	_	SpaceAfter=No|start_char=1828|end_char=1830|ner=O
+10	season	season	NOUN	NN	Number=Sing	8	obj	_	SpaceAfter=No|start_char=1819|end_char=1825|ner=O
+11	.	.	PUNCT	.	_	8	punct	_	start_char=1825|end_char=1826|ner=O
+12	'	'	PUNCT	''	_	8	punct	_	SpaceAfter=No|start_char=1827|end_char=1828|ner=O
+13	Em	Em	PRON	PRP	Case=Acc|Number=Plur|Person=3|PronType=Prs|Style=Coll|Typo=Yes	18	nsubj	_	SpaceAfter=No|start_char=1828|end_char=1830|ner=O
 14	,	,	PUNCT	,	_	16	punct	_	start_char=1830|end_char=1831|ner=O
 15	I	I	PRON	PRP	Case=Nom|Number=Sing|Person=1|PronType=Prs	16	nsubj	_	start_char=1832|end_char=1833|ner=O
-16	mean	mean	VERB	VBP	Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin	13	parataxis	_	SpaceAfter=No|start_char=1834|end_char=1838|ner=O
+16	mean	mean	VERB	VBP	Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin	8	parataxis	_	SpaceAfter=No|start_char=1834|end_char=1838|ner=O
 17	,	,	PUNCT	,	_	16	punct	_	start_char=1838|end_char=1839|ner=O
-18	them	they	PRON	PRP	Case=Acc|Number=Plur|Person=3|PronType=Prs	13	conj	_	SpaceAfter=No|start_char=1840|end_char=1844|ner=O
-19	.	.	PUNCT	.	_	4	punct	_	SpacesAfter=\n\n|start_char=1844|end_char=1845|ner=O
+18	them	they	PRON	PRP	Case=Acc|Number=Plur|Person=3|PronType=Prs	8	parataxis	_	SpaceAfter=No|start_char=1840|end_char=1844|ner=O
+19	.	.	PUNCT	.	_	8	punct	_	SpacesAfter=\n\n|start_char=1844|end_char=1845|ner=O
 
 # text = I'd've done it if I'd had time. We'd better leave. You'd rather stay?
 # sent_id = 21
 # sentiment = 0
 1-2	I'd've	_	_	_	_	_	_	_	start_char=1847|end_char=1853|ner=O
 1	I'd	if	PRON	PRP	Case=Nom|Number=Sing|Person=1|PronType=Prs	3	nsubj	_	start_char=1847|end_char=1850
-2	've	have	AUX	VBP	Mood=Ind|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin	3	aux	_	start_char=1850|end_char=1853
+2	've	have	AUX	VBP	Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin	3	aux	_	start_char=1850|end_char=1853
 3	done	do	VERB	VBN	Tense=Past|VerbForm=Part	0	root	_	start_char=1854|end_char=1858|ner=O
 4	it	it	PRON	PRP	Case=Acc|Gender=Neut|Number=Sing|Person=3|PronType=Prs	3	obj	_	start_char=1859|end_char=1861|ner=O
 5	if	if	SCONJ	IN	_	8	mark	_	start_char=1862|end_char=1864|ner=O
@@ -802,9 +802,9 @@
 9	.	.	PUNCT	.	_	13	punct	_	start_char=1944|end_char=1945|ner=O
 10-11	YOU’LL	_	_	_	_	_	_	_	start_char=1946|end_char=1952|ner=O
 10	YOU	you	PRON	PRP	Case=Nom|Person=2|PronType=Prs	13	nsubj:pass	_	start_char=1946|end_char=1949
-11	’LL	be	AUX	MD	VerbForm=Fin	13	aux	_	start_char=1949|end_char=1952
+11	’LL	’ll	AUX	MD	VerbForm=Fin	13	aux	_	start_char=1949|end_char=1952
 12	GET	get	AUX	VB	VerbForm=Inf	13	aux:pass	_	start_char=1953|end_char=1956|ner=O
-13	BURNED	burned	VERB	VBN	Tense=Past|VerbForm=Part|Voice=Pass	3	parataxis	_	SpaceAfter=No|start_char=1957|end_char=1963|ner=O
+13	BURNED	burn	VERB	VBN	Tense=Past|VerbForm=Part|Voice=Pass	3	parataxis	_	SpaceAfter=No|start_char=1957|end_char=1963|ner=O
 14	.	.	PUNCT	.	_	3	punct	_	SpacesAfter=\n\n|start_char=1963|end_char=1964|ner=O
 
 # text = He's been here; he's got it. She's done; she's left.
@@ -951,7 +951,7 @@
 11	we	we	PRON	PRP	Case=Nom|Number=Plur|Person=1|PronType=Prs	13	nsubj	_	SpaceAfter=No|start_char=2328|end_char=2330|ner=O
 12	?	?	PUNCT	.	_	9	punct	_	start_char=2330|end_char=2331|ner=O
 13-14	Hadn't	_	_	_	_	_	_	_	start_char=2332|end_char=2338|ner=O
-13	Had	have	AUX	VBD	Mood=Ind|Number=Sing|Person=1|Tense=Past|VerbForm=Fin	0	root	_	start_char=2332|end_char=2335
+13	Had	have	AUX	VBD	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	_	start_char=2332|end_char=2335
 14	n't	not	PART	RB	Polarity=Neg	13	advmod	_	start_char=2335|end_char=2338
 15	they	they	PRON	PRP	Case=Nom|Number=Plur|Person=3|PronType=Prs	13	nsubj	_	SpaceAfter=No|start_char=2339|end_char=2343|ner=O
 16	?	?	PUNCT	.	_	13	punct	_	SpacesAfter=\n\n|start_char=2343|end_char=2344|ner=O
@@ -961,7 +961,7 @@
 # sentiment = 1
 1	"	"	PUNCT	``	_	2	punct	_	SpaceAfter=No|start_char=2346|end_char=2347|ner=O
 2-3	Don't	_	_	_	_	_	_	_	SpaceAfter=No|start_char=2347|end_char=2352|ner=O
-2	Do	do	AUX	VB	Mood=Imp|VerbForm=Fin	7	ccomp	_	start_char=2347|end_char=2349
+2	Do	do	AUX	VB	Mood=Imp|Number=Sing|VerbForm=Fin	7	ccomp	_	start_char=2347|end_char=2349
 3	n't	not	PART	RB	Polarity=Neg	2	advmod	_	start_char=2349|end_char=2352
 4	,	,	PUNCT	,	_	2	punct	_	SpaceAfter=No|start_char=2352|end_char=2353|ner=O
 5	"	"	PUNCT	''	_	2	punct	_	start_char=2353|end_char=2354|ner=O
@@ -1012,7 +1012,7 @@
 17	's	be	AUX	VBZ	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	18	cop	_	start_char=2453|end_char=2455
 18	fine	fine	ADJ	JJ	Degree=Pos	5	parataxis	_	SpaceAfter=No|start_char=2456|end_char=2460|ner=O
 19	.	.	PUNCT	.	_	18	punct	_	SpaceAfter=No|start_char=2460|end_char=2461|ner=O
-20	}	}	PUNCT	.	_	5	punct	_	SpacesAfter=\n\n|start_char=2461|end_char=2462|ner=O
+20	}	}	PUNCT	NFP	_	5	punct	_	SpacesAfter=\n\n|start_char=2461|end_char=2462|ner=O
 
 # text = The result (see below) was unexpected. A few (perhaps 10%) disagreed. Results [Table 3] confirm this.
 # sent_id = 31
@@ -1035,12 +1035,12 @@
 16	)	)	PUNCT	-RRB-	_	15	punct	_	start_char=2521|end_char=2522|ner=O
 17	disagreed	disagree	VERB	VBD	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	8	parataxis	_	SpaceAfter=No|start_char=2523|end_char=2532|ner=O
 18	.	.	PUNCT	.	_	17	punct	_	start_char=2532|end_char=2533|ner=O
-19	Results	result	NOUN	NNS	Number=Plur	17	obj	_	start_char=2534|end_char=2541|ner=O
+19	Results	result	NOUN	NNS	Number=Plur	24	nsubj	_	start_char=2534|end_char=2541|ner=O
 20	[	[	PUNCT	-LRB-	_	21	punct	_	SpaceAfter=No|start_char=2542|end_char=2543|ner=O
 21	Table	table	NOUN	NN	Number=Sing	17	parataxis	_	start_char=2543|end_char=2548|ner=O
 22	3	3	NUM	CD	NumForm=Digit|NumType=Card	21	flat	_	SpaceAfter=No|start_char=2549|end_char=2550|ner=S-CARDINAL
 23	]	]	PUNCT	-RRB-	_	21	punct	_	start_char=2550|end_char=2551|ner=O
-24	confirm	confirm	VERB	VB	VerbForm=Fin	17	advcl	_	start_char=2552|end_char=2559|ner=O
+24	confirm	confirm	VERB	VBP	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	8	parataxis	_	start_char=2552|end_char=2559|ner=O
 25	this	this	PRON	DT	Number=Sing|PronType=Dem	24	obj	_	SpaceAfter=No|start_char=2560|end_char=2564|ner=O
 26	.	.	PUNCT	.	_	8	punct	_	SpacesAfter=\n\n|start_char=2564|end_char=2565|ner=O
 
@@ -1061,10 +1061,10 @@
 12	[	[	PUNCT	-LRB-	_	13	punct	_	SpaceAfter=No|start_char=2604|end_char=2605|ner=O
 13	brackets	bracket	NOUN	NNS	Number=Plur	8	conj	_	start_char=2605|end_char=2613|ner=O
 14	[	[	PUNCT	-LRB-	_	15	punct	_	SpaceAfter=No|start_char=2614|end_char=2615|ner=O
-15	inside	inside	ADV	RB	_	13	appos	_	SpaceAfter=No|start_char=2615|end_char=2621|ner=O
+15	inside	inside	ADP	IN	_	17	case	_	SpaceAfter=No|start_char=2615|end_char=2621|ner=O
 16	]	]	PUNCT	-RRB-	_	15	punct	_	start_char=2621|end_char=2622|ner=O
-17	brackets	bracket	NOUN	NNS	Number=Plur	13	appos	_	SpaceAfter=No|start_char=2623|end_char=2631|ner=O
-18	]	]	PUNCT	-RRB-	_	15	punct	_	start_char=2631|end_char=2632|ner=O
+17	brackets	bracket	NOUN	NNS	Number=Plur	13	nmod	_	SpaceAfter=No|start_char=2623|end_char=2631|ner=O
+18	]	]	PUNCT	-RRB-	_	17	punct	_	start_char=2631|end_char=2632|ner=O
 19	too	too	ADV	RB	_	13	advmod	_	SpaceAfter=No|start_char=2633|end_char=2636|ner=O
 20	.	.	PUNCT	.	_	8	punct	_	SpacesAfter=\n\n|start_char=2636|end_char=2637|ner=O
 
@@ -1106,24 +1106,24 @@
 2	answer	answer	NOUN	NN	Number=Sing	30	nsubj:pass	_	start_char=2733|end_char=2739|ner=O
 3	is	be	AUX	VBZ	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	30	aux:pass	_	start_char=2740|end_char=2742|ner=O
 4	(	(	PUNCT	-LRB-	_	5	punct	_	SpaceAfter=No|start_char=2743|end_char=2744|ner=O
-5	a	a	DET	DT	Definite=Ind|PronType=Art	7	det	_	SpaceAfter=No|start_char=2744|end_char=2745|ner=O
+5	a	a	DET	DT	Definite=Ind|PronType=Art	2	appos	_	SpaceAfter=No|start_char=2744|end_char=2745|ner=O
 6	)	)	PUNCT	-RRB-	_	5	punct	_	start_char=2745|end_char=2746|ner=O
 7	yes	yes	INTJ	UH	Polarity=Pos	30	discourse	_	SpaceAfter=No|start_char=2747|end_char=2750|ner=O
 8	,	,	PUNCT	,	_	10	punct	_	start_char=2750|end_char=2751|ner=O
 9	(	(	PUNCT	-LRB-	_	10	punct	_	SpaceAfter=No|start_char=2752|end_char=2753|ner=O
 10	b	b	NOUN	NN	Number=Sing	7	conj	_	SpaceAfter=No|start_char=2753|end_char=2754|ner=O
 11	)	)	PUNCT	-RRB-	_	10	punct	_	start_char=2754|end_char=2755|ner=O
-12	no	no	INTJ	UH	Polarity=Neg	10	flat	_	SpaceAfter=No|start_char=2756|end_char=2758|ner=O
+12	no	no	INTJ	UH	Polarity=Neg	10	conj	_	SpaceAfter=No|start_char=2756|end_char=2758|ner=O
 13	,	,	PUNCT	,	_	14	punct	_	start_char=2758|end_char=2759|ner=O
 14	or	or	CCONJ	CC	_	16	cc	_	start_char=2760|end_char=2762|ner=O
 15	(	(	PUNCT	-LRB-	_	16	punct	_	SpaceAfter=No|start_char=2763|end_char=2764|ner=O
-16	c	c	PROPN	NNP	Number=Sing	10	conj	_	SpaceAfter=No|start_char=2764|end_char=2765|ner=O
+16	c	c	NOUN	NN	Number=Sing	10	conj	_	SpaceAfter=No|start_char=2764|end_char=2765|ner=O
 17	)	)	PUNCT	-RRB-	_	16	punct	_	start_char=2765|end_char=2766|ner=O
 18	maybe	maybe	ADV	RB	_	20	advmod	_	SpaceAfter=No|start_char=2767|end_char=2772|ner=O
 19	.	.	PUNCT	.	_	20	punct	_	start_char=2772|end_char=2773|ner=O
 20	Options	option	NOUN	NNS	Number=Plur	30	nsubj:pass	_	start_char=2774|end_char=2781|ner=O
-21	i	i	NUM	CD	NumForm=Roman|NumType=Card	20	nmod:unmarked	_	SpaceAfter=No|start_char=2782|end_char=2783|ner=O
-22	)	)	PUNCT	-RRB-	_	20	punct	_	SpaceAfter=No|start_char=2783|end_char=2784|ner=O
+21	i	i	NUM	LS	NumForm=Roman|NumType=Card	20	discourse	_	SpaceAfter=No|start_char=2782|end_char=2783|ner=O
+22	)	)	PUNCT	-RRB-	_	21	punct	_	SpaceAfter=No|start_char=2783|end_char=2784|ner=O
 23	,	,	PUNCT	,	_	24	punct	_	start_char=2784|end_char=2785|ner=O
 24	ii	ii	NUM	LS	NumForm=Roman|NumType=Card	30	discourse	_	SpaceAfter=No|start_char=2786|end_char=2788|ner=O
 25	)	)	PUNCT	-RRB-	_	24	punct	_	start_char=2788|end_char=2789|ner=O
@@ -1157,7 +1157,7 @@
 16	's	's	PART	POS	_	15	case	_	start_char=2862|end_char=2864
 17	houses	house	NOUN	NNS	Number=Plur	11	nmod	_	start_char=2865|end_char=2871|ner=O
 18	were	be	AUX	VBD	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	19	cop	_	start_char=2872|end_char=2876|ner=O
-19	nearby	nearby	ADV	RB	_	0	root	_	SpaceAfter=No|start_char=2877|end_char=2883|ner=O
+19	nearby	nearby	ADJ	JJ	Degree=Pos	0	root	_	SpaceAfter=No|start_char=2877|end_char=2883|ner=O
 20	.	.	PUNCT	.	_	19	punct	_	SpacesAfter=\n\n|start_char=2883|end_char=2884|ner=O
 
 # text = The '60s were wild; the '70s, wilder. Rock'n'roll never died.

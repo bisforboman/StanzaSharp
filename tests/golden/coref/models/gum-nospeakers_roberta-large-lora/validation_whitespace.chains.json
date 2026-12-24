@@ -252,7 +252,7 @@
     2
    ]
   ],
-  "representative_text": "Non-breaking spaces",
+  "representative_text": "Non-breaking spaces",
   "representative_index": 0
  },
  {
@@ -276,7 +276,7 @@
     7
    ]
   ],
-  "representative_text": "10 kg",
+  "representative_text": "10 kg",
   "representative_index": 0
  },
  {
@@ -288,7 +288,7 @@
     10
    ]
   ],
-  "representative_text": "5 km",
+  "representative_text": "5 km",
   "representative_index": 0
  },
  {
@@ -300,7 +300,7 @@
     2
    ]
   ],
-  "representative_text": "Mr. Smith",
+  "representative_text": "Mr. Smith",
   "representative_index": 0
  },
  {
@@ -312,7 +312,7 @@
     2
    ]
   ],
-  "representative_text": "Thin spaces",
+  "representative_text": "Thin spaces",
   "representative_index": 0
  },
  {
@@ -324,7 +324,7 @@
     5
    ]
   ],
-  "representative_text": "en spaces",
+  "representative_text": "en spaces",
   "representative_index": 0
  },
  {
@@ -348,7 +348,7 @@
     8
    ]
   ],
-  "representative_text": "em spaces",
+  "representative_text": "em spaces",
   "representative_index": 0
  },
  {
@@ -360,7 +360,7 @@
     3
    ]
   ],
-  "representative_text": "The figure space",
+  "representative_text": "The figure space",
   "representative_index": 0
  },
  {
@@ -372,7 +372,7 @@
     3
    ]
   ],
-  "representative_text": "An ideographic space",
+  "representative_text": "An ideographic　space",
   "representative_index": 0
  },
  {
@@ -449,7 +449,7 @@
     2
    ]
   ],
-  "representative_text": "Line separator",
+  "representative_text": "Line separator",
   "representative_index": 0
  },
  {
@@ -478,7 +478,7 @@
     8
    ]
   ],
-  "representative_text": "paragraph separator",
+  "representative_text": "paragraph separator",
   "representative_index": 0
  },
  {
@@ -502,7 +502,7 @@
     3
    ]
   ],
-  "representative_text": "A vertical tab",
+  "representative_text": "A vertical\u000btab",
   "representative_index": 0
  },
  {
@@ -526,7 +526,7 @@
     3
    ]
   ],
-  "representative_text": "Next line character",
+  "representative_text": "Nextline character",
   "representative_index": 0
  },
  {
@@ -550,7 +550,7 @@
     5
    ]
   ],
-  "representative_text": "group separator",
+  "representative_text": "group\u001dseparator",
   "representative_index": 0
  },
  {
@@ -610,7 +610,7 @@
     4
    ]
   ],
-  "representative_text": "more spaces",
+  "representative_text": "more      spaces",
   "representative_index": 0
  },
  {
@@ -646,7 +646,7 @@
     4
    ]
   ],
-  "representative_text": "Whitespace - only lines",
+  "representative_text": "Whitespace-only lines",
   "representative_index": 0
  },
  {
@@ -764,7 +764,7 @@
     12
    ]
   ],
-  "representative_text": "Primes 5 ′ 11 ″ and guillemets « bonjour » and ‹hi›",
+  "representative_text": "Primes 5′ 11″ and guillemets «bonjour» and ‹hi›",
   "representative_index": 0
  },
  {
@@ -776,7 +776,7 @@
     5
    ]
   ],
-  "representative_text": "11 ″",
+  "representative_text": "11″",
   "representative_index": 0
  },
  {
@@ -872,7 +872,7 @@
     5
    ]
   ],
-  "representative_text": "Superscripts x ² and y³",
+  "representative_text": "Superscripts x² and y³",
   "representative_index": 0
  },
  {

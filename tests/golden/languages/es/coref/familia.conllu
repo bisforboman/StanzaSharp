@@ -1,0 +1,158 @@
+# text = María llegó a la casa de su abuela el lunes.
+# sent_id = 0
+1	María	_	PROPN	np00000	_	0	_	_	start_char=0|end_char=5|coref_chains=unit-repr-id0
+2	llegó	_	VERB	vmis3s0	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	1	_	_	start_char=6|end_char=11
+3	a	_	ADP	sps00	_	2	_	_	start_char=12|end_char=13
+4	la	_	DET	da0fs0	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	3	_	_	start_char=14|end_char=16
+5	casa	_	NOUN	ncfs000	Gender=Fem|Number=Sing	4	_	_	start_char=17|end_char=21
+6	de	_	ADP	sps00	_	5	_	_	start_char=22|end_char=24
+7	su	_	DET	dp3cs0	Number=Sing|Person=3|Poss=Yes|PronType=Prs	6	_	_	start_char=25|end_char=27|coref_chains=unit-id0,start-repr-id1
+8	abuela	_	NOUN	ncfs000	Gender=Fem|Number=Sing	7	_	_	start_char=28|end_char=34|coref_chains=end-repr-id1
+9	el	_	DET	da0ms0	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	8	_	_	start_char=35|end_char=37
+10	lunes	_	NOUN	_	_	9	_	_	SpaceAfter=No|start_char=38|end_char=43
+11	.	_	PUNCT	fp	PunctType=Peri	10	_	_	start_char=43|end_char=44
+
+# text = La anciana la esperaba en la puerta del jardín y la abrazó con fuerza.
+# sent_id = 1
+1	La	_	DET	da0fs0	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	0	_	_	start_char=45|end_char=47|coref_chains=start-id1
+2	anciana	_	NOUN	ncfs000	Gender=Fem|Number=Sing	1	_	_	start_char=48|end_char=55|coref_chains=end-id1
+3	la	_	PRON	pp3fsa00	Case=Acc|Gender=Fem|Number=Sing|Person=3|PrepCase=Npr|PronType=Prs	2	_	_	start_char=56|end_char=58|coref_chains=unit-id0
+4	esperaba	_	VERB	vmii3s0	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	3	_	_	start_char=59|end_char=67
+5	en	_	ADP	sps00	_	4	_	_	start_char=68|end_char=70
+6	la	_	DET	da0fs0	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	5	_	_	start_char=71|end_char=73
+7	puerta	_	NOUN	ncfs000	Gender=Fem|Number=Sing	6	_	_	start_char=74|end_char=80
+8-9	del	_	_	_	_	_	_	_	start_char=81|end_char=84
+8	de	_	ADP	spcms	_	7	_	_	_
+9	el	_	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	8	_	_	_
+10	jardín	_	NOUN	ncms000	Gender=Masc|Number=Sing	9	_	_	start_char=85|end_char=91
+11	y	_	CCONJ	cc	_	10	_	_	start_char=92|end_char=93
+12	la	_	PRON	pp3fsa00	Case=Acc|Gender=Fem|Number=Sing|Person=3|PrepCase=Npr|PronType=Prs	11	_	_	start_char=94|end_char=96|coref_chains=unit-id1
+13	abrazó	_	VERB	vmis3s0	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	12	_	_	start_char=97|end_char=103
+14	con	_	ADP	sps00	_	13	_	_	start_char=104|end_char=107
+15	fuerza	_	NOUN	ncfs000	Gender=Fem|Number=Sing	14	_	_	SpaceAfter=No|start_char=108|end_char=114
+16	.	_	PUNCT	fp	PunctType=Peri	15	_	_	start_char=114|end_char=115
+
+# text = Su abuela le dijo que había preparado sopa para ella y para su hermano Pablo.
+# sent_id = 2
+1	Su	_	DET	dp3cs0	Number=Sing|Person=3|Poss=Yes|PronType=Prs	0	_	_	start_char=116|end_char=118|coref_chains=unit-id0,start-id1
+2	abuela	_	NOUN	ncfs000	Gender=Fem|Number=Sing	1	_	_	start_char=119|end_char=125|coref_chains=end-id1
+3	le	_	PRON	pp3csd00	Case=Dat|Number=Sing|Person=3|PronType=Prs	2	_	_	start_char=126|end_char=128|coref_chains=unit-id0
+4	dijo	_	VERB	vmis3s0	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	3	_	_	start_char=129|end_char=133
+5	que	_	SCONJ	cs	_	4	_	_	start_char=134|end_char=137
+6	había	_	AUX	vaii3s0	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	5	_	_	start_char=138|end_char=143|coref_chains=unit-id1
+7	preparado	_	VERB	vmp00sm	Gender=Masc|Number=Sing|Tense=Past|VerbForm=Part	6	_	_	start_char=144|end_char=153
+8	sopa	_	NOUN	ncfs000	Gender=Fem|Number=Sing	7	_	_	start_char=154|end_char=158
+9	para	_	ADP	sps00	_	8	_	_	start_char=159|end_char=163
+10	ella	_	PRON	pp3fs000	Case=Acc,Nom|Gender=Fem|Number=Sing|Person=3|PronType=Prs	9	_	_	start_char=164|end_char=168|coref_chains=unit-id0
+11	y	_	CCONJ	cc	_	10	_	_	start_char=169|end_char=170
+12	para	_	ADP	sps00	_	11	_	_	start_char=171|end_char=175
+13	su	_	DET	dp3cs0	Number=Sing|Person=3|Poss=Yes|PronType=Prs	12	_	_	start_char=176|end_char=178|coref_chains=unit-id2
+14	hermano	_	NOUN	ncms000	Gender=Masc|Number=Sing	13	_	_	start_char=179|end_char=186
+15	Pablo	_	PROPN	np00000	_	14	_	_	SpaceAfter=No|start_char=187|end_char=192
+16	.	_	PUNCT	fp	PunctType=Peri	15	_	_	start_char=192|end_char=193
+
+# text = Él llegaría más tarde, porque su tren salía de Sevilla al mediodía.
+# sent_id = 3
+1	Él	_	PRON	pp3ms000	Case=Acc,Nom|Gender=Masc|Number=Sing|Person=3|PronType=Prs	0	_	_	start_char=194|end_char=196|coref_chains=unit-id2
+2	llegaría	_	VERB	vmic3s0	Mood=Cnd|Number=Sing|Person=3|VerbForm=Fin	1	_	_	start_char=197|end_char=205
+3	más	_	ADV	rg	Degree=Cmp	2	_	_	start_char=206|end_char=209
+4	tarde	_	ADV	rg	_	3	_	_	SpaceAfter=No|start_char=210|end_char=215
+5	,	_	PUNCT	fc	PunctType=Comm	4	_	_	start_char=215|end_char=216
+6	porque	_	SCONJ	cs	_	5	_	_	start_char=217|end_char=223
+7	su	_	DET	dp3cs0	Number=Sing|Person=3|Poss=Yes|PronType=Prs	6	_	_	start_char=224|end_char=226|coref_chains=unit-id2,start-repr-id3
+8	tren	_	NOUN	ncms000	Gender=Masc|Number=Sing	7	_	_	start_char=227|end_char=231|coref_chains=end-repr-id3
+9	salía	_	VERB	vmii3s0	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	8	_	_	start_char=232|end_char=237
+10	de	_	ADP	sps00	_	9	_	_	start_char=238|end_char=240
+11	Sevilla	_	PROPN	np00000	_	10	_	_	start_char=241|end_char=248
+12-13	al	_	_	_	_	_	_	_	start_char=249|end_char=251
+12	a	_	ADP	spcms	_	11	_	_	_
+13	el	_	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	12	_	_	_
+14	mediodía	_	NOUN	ncms000	Gender=Masc|Number=Sing	13	_	_	SpaceAfter=No|start_char=252|end_char=260
+15	.	_	PUNCT	fp	PunctType=Peri	14	_	_	SpacesAfter=\n\n|start_char=260|end_char=261
+
+# text = Cuando Pablo entró, saludó a todos y dejó su maleta junto al sofá.
+# sent_id = 4
+1	Cuando	_	SCONJ	cs	_	0	_	_	start_char=263|end_char=269
+2	Pablo	_	PROPN	np00000	_	1	_	_	start_char=270|end_char=275|coref_chains=unit-repr-id2
+3	entró	_	VERB	vmis3s0	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	2	_	_	SpaceAfter=No|start_char=276|end_char=281
+4	,	_	PUNCT	fc	PunctType=Comm	3	_	_	start_char=281|end_char=282
+5	saludó	_	VERB	vmis3s0	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	4	_	_	start_char=283|end_char=289|coref_chains=unit-id2
+6	a	_	ADP	sps00	_	5	_	_	start_char=290|end_char=291
+7	todos	_	PRON	pi0mp000	Gender=Masc|Number=Plur|PronType=Tot	6	_	_	start_char=292|end_char=297
+8	y	_	CCONJ	cc	_	7	_	_	start_char=298|end_char=299
+9	dejó	_	VERB	vmis3s0	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	8	_	_	start_char=300|end_char=304|coref_chains=unit-id2
+10	su	_	DET	dp3cs0	Number=Sing|Person=3|Poss=Yes|PronType=Prs	9	_	_	start_char=305|end_char=307|coref_chains=unit-id2
+11	maleta	_	NOUN	ncfs000	Gender=Fem|Number=Sing	10	_	_	start_char=308|end_char=314
+12	junto	_	ADJ	spcms	ExtPos=ADP|Gender=Masc|Number=Sing	11	_	_	start_char=315|end_char=320
+13-14	al	_	_	_	_	_	_	_	start_char=321|end_char=323
+13	a	_	ADP	_	_	12	_	_	_
+14	el	_	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	13	_	_	_
+15	sofá	_	NOUN	ncms000	Gender=Masc|Number=Sing	14	_	_	SpaceAfter=No|start_char=324|end_char=328
+16	.	_	PUNCT	fp	PunctType=Peri	15	_	_	start_char=328|end_char=329
+
+# text = María le preguntó por su viaje.
+# sent_id = 5
+1	María	_	PROPN	np00000	_	0	_	_	start_char=330|end_char=335|coref_chains=unit-id0
+2	le	_	PRON	pp3csd00	Case=Dat|Number=Sing|Person=3|PronType=Prs	1	_	_	start_char=336|end_char=338|coref_chains=unit-id2
+3	preguntó	_	VERB	vmis3s0	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	2	_	_	start_char=339|end_char=347
+4	por	_	ADP	sps00	_	3	_	_	start_char=348|end_char=351
+5	su	_	DET	dp3cs0	Number=Sing|Person=3|Poss=Yes|PronType=Prs	4	_	_	start_char=352|end_char=354|coref_chains=unit-id2
+6	viaje	_	NOUN	ncms000	Gender=Masc|Number=Sing	5	_	_	SpaceAfter=No|start_char=355|end_char=360
+7	.	_	PUNCT	fp	PunctType=Peri	6	_	_	start_char=360|end_char=361
+
+# text = Él le contestó que el tren se había retrasado, pero que no le importaba, porque había leído el libro que ella le regaló.
+# sent_id = 6
+1	Él	_	PRON	pp3ms000	Case=Acc,Nom|Gender=Masc|Number=Sing|Person=3|PronType=Prs	0	_	_	start_char=362|end_char=364|coref_chains=unit-id2
+2	le	_	PRON	pp3csd00	Case=Dat|Number=Sing|Person=3|PronType=Prs	1	_	_	start_char=365|end_char=367|coref_chains=unit-id0
+3	contestó	_	VERB	vmis3s0	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	2	_	_	start_char=368|end_char=376
+4	que	_	SCONJ	cs	_	3	_	_	start_char=377|end_char=380|coref_chains=start-repr-id4
+5	el	_	DET	da0ms0	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	4	_	_	start_char=381|end_char=383|coref_chains=start-id3,middle-repr-id4
+6	tren	_	NOUN	ncms000	Gender=Masc|Number=Sing	5	_	_	start_char=384|end_char=388|coref_chains=end-id3,middle-repr-id4
+7	se	_	PRON	p0300000	Case=Acc|Person=3|PrepCase=Npr|PronType=Prs|Reflex=Yes	6	_	_	start_char=389|end_char=391|coref_chains=middle-repr-id4
+8	había	_	AUX	vaii3s0	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	7	_	_	start_char=392|end_char=397|coref_chains=middle-repr-id4
+9	retrasado	_	VERB	vmp00sm	Gender=Masc|Number=Sing|Tense=Past|VerbForm=Part	8	_	_	SpaceAfter=No|start_char=398|end_char=407|coref_chains=middle-repr-id4
+10	,	_	PUNCT	fc	PunctType=Comm	9	_	_	start_char=407|end_char=408|coref_chains=end-repr-id4
+11	pero	_	CCONJ	cc	_	10	_	_	start_char=409|end_char=413
+12	que	_	SCONJ	cs	_	11	_	_	start_char=414|end_char=417
+13	no	_	ADV	rn	Polarity=Neg	12	_	_	start_char=418|end_char=420|coref_chains=unit-id4
+14	le	_	PRON	pp3csd00	Case=Dat|Number=Sing|Person=3|PronType=Prs	13	_	_	start_char=421|end_char=423|coref_chains=unit-id2
+15	importaba	_	VERB	vmii3s0	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	14	_	_	SpaceAfter=No|start_char=424|end_char=433
+16	,	_	PUNCT	fc	PunctType=Comm	15	_	_	start_char=433|end_char=434
+17	porque	_	SCONJ	cs	_	16	_	_	start_char=435|end_char=441
+18	había	_	AUX	vaii3s0	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	17	_	_	start_char=442|end_char=447|coref_chains=unit-id2
+19	leído	_	VERB	vmp00sm	Gender=Masc|Number=Sing|Tense=Past|VerbForm=Part	18	_	_	start_char=448|end_char=453
+20	el	_	DET	da0ms0	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	19	_	_	start_char=454|end_char=456|coref_chains=start-repr-id5
+21	libro	_	NOUN	ncms000	Gender=Masc|Number=Sing	20	_	_	start_char=457|end_char=462|coref_chains=middle-repr-id5
+22	que	_	PRON	pr0cn000	PronType=Rel	21	_	_	start_char=463|end_char=466|coref_chains=middle-repr-id5,unit-id5
+23	ella	_	PRON	pp3fs000	Case=Acc,Nom|Gender=Fem|Number=Sing|Person=3|PronType=Prs	22	_	_	start_char=467|end_char=471|coref_chains=unit-id1,middle-repr-id5
+24	le	_	PRON	pp3csd00	Case=Dat|Number=Sing|Person=3|PronType=Prs	23	_	_	start_char=472|end_char=474|coref_chains=unit-id2,middle-repr-id5
+25	regaló	_	VERB	vmis3s0	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	24	_	_	SpaceAfter=No|start_char=475|end_char=481|coref_chains=end-repr-id5
+26	.	_	PUNCT	fp	PunctType=Peri	25	_	_	start_char=481|end_char=482
+
+# text = La abuela los miró a los dos y sonrió.
+# sent_id = 7
+1	La	_	DET	da0fs0	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	0	_	_	start_char=483|end_char=485|coref_chains=start-id1
+2	abuela	_	NOUN	ncfs000	Gender=Fem|Number=Sing	1	_	_	start_char=486|end_char=492|coref_chains=end-id1
+3	los	_	PRON	pp3mpa00	Case=Acc|Gender=Masc|Number=Plur|Person=3|PrepCase=Npr|PronType=Prs	2	_	_	start_char=493|end_char=496|coref_chains=unit-id6
+4	miró	_	VERB	vmis3s0	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	3	_	_	start_char=497|end_char=501
+5	a	_	ADP	sps00	_	4	_	_	start_char=502|end_char=503
+6	los	_	DET	da0mp0	Definite=Def|Gender=Masc|Number=Plur|PronType=Art	5	_	_	start_char=504|end_char=507|coref_chains=start-id6
+7	dos	_	NUM	pn0cp000	Number=Plur|NumForm=Word|NumType=Card	6	_	_	start_char=508|end_char=511|coref_chains=end-id6
+8	y	_	CCONJ	cc	_	7	_	_	start_char=512|end_char=513
+9	sonrió	_	VERB	vmis3s0	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	8	_	_	SpaceAfter=No|start_char=514|end_char=520|coref_chains=unit-id1
+10	.	_	PUNCT	fp	PunctType=Peri	9	_	_	start_char=520|end_char=521
+
+# text = Ellos eran sus únicos nietos, y ella los quería mucho.
+# sent_id = 8
+1	Ellos	_	PRON	pp3mp000	Case=Acc,Nom|Gender=Masc|Number=Plur|Person=3|PronType=Prs	0	_	_	start_char=522|end_char=527|coref_chains=unit-id6
+2	eran	_	AUX	vsii3p0	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	1	_	_	start_char=528|end_char=532
+3	sus	_	DET	dp3cp0	Number=Plur|Person=3|Poss=Yes|PronType=Prs	2	_	_	start_char=533|end_char=536|coref_chains=unit-id1,start-repr-id6
+4	únicos	_	ADJ	aq0mp0	Gender=Masc|Number=Plur	3	_	_	start_char=537|end_char=543|coref_chains=middle-repr-id6
+5	nietos	_	NOUN	ncmp000	Gender=Masc|Number=Plur	4	_	_	SpaceAfter=No|start_char=544|end_char=550|coref_chains=end-repr-id6
+6	,	_	PUNCT	fc	PunctType=Comm	5	_	_	start_char=550|end_char=551
+7	y	_	CCONJ	cc	_	6	_	_	start_char=552|end_char=553
+8	ella	_	PRON	pp3fs000	Case=Acc,Nom|Gender=Fem|Number=Sing|Person=3|PronType=Prs	7	_	_	start_char=554|end_char=558|coref_chains=unit-id1
+9	los	_	PRON	pp3mpa00	Case=Acc|Gender=Masc|Number=Plur|Person=3|PrepCase=Npr|PronType=Prs	8	_	_	start_char=559|end_char=562|coref_chains=unit-id6
+10	quería	_	VERB	vmii3s0	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	9	_	_	start_char=563|end_char=569
+11	mucho	_	ADV	rg	_	10	_	_	SpaceAfter=No|start_char=570|end_char=575
+12	.	_	PUNCT	fp	PunctType=Peri	11	_	_	SpacesAfter=\n|start_char=575|end_char=576

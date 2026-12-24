@@ -194,7 +194,7 @@
 # text = “You know what my grandfather used to say?
 # sent_id = 13
 1	“	_	PUNCT	``	_	0	_	_	SpaceAfter=No|start_char=502|end_char=503
-2	You	_	PRON	PRP	Case=Nom|Number=Sing|Person=2|PronType=Prs	1	_	_	start_char=503|end_char=506|coref_chains=unit-id14
+2	You	_	PRON	PRP	Case=Nom|Person=2|PronType=Prs	1	_	_	start_char=503|end_char=506|coref_chains=unit-id14
 3	know	_	VERB	VBP	Mood=Ind|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin	2	_	_	start_char=507|end_char=511
 4	what	_	PRON	WP	PronType=Rel	3	_	_	start_char=512|end_char=516
 5	my	_	PRON	PRP$	Case=Gen|Number=Sing|Person=1|Poss=Yes|PronType=Prs	4	_	_	start_char=517|end_char=519|coref_chains=unit-id14,start-repr-id15
@@ -265,7 +265,7 @@
 # text = —Out.
 # sent_id = 19
 1	—	_	PUNCT	:	_	0	_	_	SpaceAfter=No|start_char=677|end_char=678
-2	Out	_	ADV	RB	_	1	_	_	SpaceAfter=No|start_char=678|end_char=681
+2	Out	_	ADP	RP	_	1	_	_	SpaceAfter=No|start_char=678|end_char=681
 3	.	_	PUNCT	.	_	2	_	_	SpacesAfter=\n|start_char=681|end_char=682
 
 # text = —Out where?
@@ -422,7 +422,7 @@
 7	rain	_	NOUN	NN	Number=Sing	6	_	_	SpaceAfter=No|start_char=1089|end_char=1093
 8	,	_	PUNCT	,	_	7	_	_	SpacesAfter=\n|start_char=1093|end_char=1094
 9	and	_	CCONJ	CC	_	8	_	_	start_char=1095|end_char=1098
-10	every	_	DET	DT	PronType=Tot	9	_	_	start_char=1099|end_char=1104|coref_chains=start-repr-id25
+10	every	_	DET	DT	PronType=Ind	9	_	_	start_char=1099|end_char=1104|coref_chains=start-repr-id25
 11	road	_	NOUN	NN	Number=Sing	10	_	_	start_char=1105|end_char=1109|coref_chains=end-repr-id25
 12	leads	_	VERB	VBZ	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	11	_	_	start_char=1110|end_char=1115
 13	home	_	ADV	RB	_	12	_	_	start_char=1116|end_char=1120|coref_chains=unit-repr-id26
@@ -488,7 +488,7 @@
 14	counted	_	VERB	VBD	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	13	_	_	start_char=1339|end_char=1346
 15	stones	_	NOUN	NNS	Number=Plur	14	_	_	SpacesAfter=\n|start_char=1347|end_char=1353|coref_chains=unit-repr-id30
 16	and	_	CCONJ	CC	_	15	_	_	start_char=1354|end_char=1357
-17	counted	_	VERB	VBD	Mood=Ind|Person=3|Tense=Past|VerbForm=Fin|Voice=Pass	16	_	_	start_char=1358|end_char=1365
+17	counted	_	VERB	VBD	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	16	_	_	start_char=1358|end_char=1365
 18	bones	_	NOUN	NNS	Number=Plur	17	_	_	SpacesAfter=\n|start_char=1366|end_char=1371
 19	of	_	ADP	IN	_	18	_	_	start_char=1372|end_char=1374
 20	summers	_	NOUN	NNS	Number=Plur	19	_	_	start_char=1375|end_char=1382
@@ -563,7 +563,7 @@
 8	open	_	ADJ	JJ	Degree=Pos	7	_	_	SpaceAfter=No|start_char=1622|end_char=1626
 9	…	_	PUNCT	:	_	8	_	_	start_char=1626|end_char=1627
 10	and	_	CCONJ	CC	_	9	_	_	start_char=1628|end_char=1631
-11	in	_	ADP	IN	_	10	_	_	start_char=1632|end_char=1634
+11	in	_	ADV	RB	_	10	_	_	start_char=1632|end_char=1634
 12	walked	_	VERB	VBD	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	11	_	_	start_char=1635|end_char=1641
 13	the	_	DET	DT	Definite=Def|PronType=Art	12	_	_	start_char=1642|end_char=1645|coref_chains=start-repr-id41
 14	cat	_	NOUN	NN	Number=Sing	13	_	_	SpaceAfter=No|start_char=1646|end_char=1649|coref_chains=end-repr-id41
@@ -598,7 +598,7 @@
 # text = “Who else would it be?” “Sorry.
 # sent_id = 42
 1	“	_	PUNCT	``	_	0	_	_	SpaceAfter=No|start_char=1715|end_char=1716
-2	Who	_	PRON	WP	Case=Nom|PronType=Int	1	_	_	start_char=1716|end_char=1719
+2	Who	_	PRON	WP	PronType=Int	1	_	_	start_char=1716|end_char=1719
 3	else	_	ADV	RB	_	2	_	_	start_char=1720|end_char=1724
 4	would	_	AUX	MD	VerbForm=Fin	3	_	_	start_char=1725|end_char=1730
 5	it	_	PRON	PRP	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	4	_	_	start_char=1731|end_char=1733

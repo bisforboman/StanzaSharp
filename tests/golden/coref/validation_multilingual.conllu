@@ -146,7 +146,7 @@
 1	The	_	DET	DT	Definite=Def|PronType=Art	0	_	_	start_char=590|end_char=593|coref_chains=start-repr-id30
 2	Japanese	_	ADJ	JJ	Degree=Pos	1	_	_	start_char=594|end_char=602|coref_chains=middle-repr-id30
 3	word	_	NOUN	NN	Number=Sing	2	_	_	start_char=603|end_char=607|coref_chains=end-repr-id30
-4	東京	_	PROPN	NNP	Number=Sing	3	_	_	start_char=608|end_char=610|coref_chains=unit-id30
+4	東京	_	PRON	PRP	Case=Nom|Number=Sing|Person=3|PronType=Prs	3	_	_	start_char=608|end_char=610|coref_chains=unit-id30
 5	means	_	VERB	VBZ	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	4	_	_	start_char=611|end_char=616
 6	"	_	PUNCT	``	_	5	_	_	SpaceAfter=No|start_char=617|end_char=618
 7	eastern	_	ADJ	JJ	Degree=Pos	6	_	_	start_char=618|end_char=625|coref_chains=start-id30
@@ -173,7 +173,7 @@
 # sent_id = 13
 1	She	_	PRON	PRP	Case=Nom|Gender=Fem|Number=Sing|Person=3|PronType=Prs	0	_	_	start_char=684|end_char=687|coref_chains=unit-id25
 2	studied	_	VERB	VBD	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	1	_	_	start_char=688|end_char=695
-3	한국어	_	SYM	SYM	_	2	_	_	start_char=696|end_char=699|coref_chains=unit-repr-id35
+3	한국어	_	PROPN	NNP	Number=Sing	2	_	_	start_char=696|end_char=699|coref_chains=unit-repr-id35
 4	for	_	ADP	IN	_	3	_	_	start_char=700|end_char=703
 5	two	_	NUM	CD	NumForm=Word|NumType=Card	4	_	_	start_char=704|end_char=707|coref_chains=start-repr-id36
 6	years	_	NOUN	NNS	Number=Plur	5	_	_	start_char=708|end_char=713|coref_chains=end-repr-id36
@@ -202,7 +202,7 @@
 6	peace	_	NOUN	NN	Number=Sing	5	_	_	SpaceAfter=No|start_char=788|end_char=793|coref_chains=middle-repr-id38,unit-repr-id39
 7	"	_	PUNCT	''	_	6	_	_	start_char=793|end_char=794|coref_chains=end-repr-id38
 8	is	_	AUX	VBZ	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	7	_	_	start_char=795|end_char=797
-9	мир	_	ADV	RB	_	8	_	_	SpaceAfter=No|start_char=798|end_char=801|coref_chains=unit-id38
+9	мир	_	PROPN	NNP	Number=Sing	8	_	_	SpaceAfter=No|start_char=798|end_char=801|coref_chains=unit-id38
 10	.	_	PUNCT	.	_	9	_	_	start_char=801|end_char=802
 
 # text = Москва is the capital; Санкт-Петербург is the second-largest city.
@@ -227,16 +227,16 @@
 # sent_id = 17
 1	Greek	_	ADJ	JJ	Degree=Pos	0	_	_	start_char=871|end_char=876|coref_chains=start-repr-id41
 2	letters	_	NOUN	NNS	Number=Plur	1	_	_	start_char=877|end_char=884|coref_chains=middle-repr-id41
-3	such	_	ADJ	JJ	Degree=Pos|ExtPos=ADP	2	_	_	start_char=885|end_char=889|coref_chains=middle-repr-id41
+3	such	_	ADJ	JJ	ExtPos=ADP	2	_	_	start_char=885|end_char=889|coref_chains=middle-repr-id41
 4	as	_	ADP	IN	_	3	_	_	start_char=890|end_char=892|coref_chains=middle-repr-id41
 5	α	_	NOUN	NN	Number=Sing	4	_	_	SpaceAfter=No|start_char=893|end_char=894|coref_chains=middle-repr-id41,unit-repr-id42
 6	,	_	PUNCT	,	_	5	_	_	start_char=894|end_char=895|coref_chains=middle-repr-id41
-7	β	_	X	FW	_	6	_	_	SpaceAfter=No|start_char=896|end_char=897|coref_chains=middle-repr-id41,unit-repr-id43
+7	β	_	NOUN	NN	Number=Sing	6	_	_	SpaceAfter=No|start_char=896|end_char=897|coref_chains=middle-repr-id41,unit-repr-id43
 8	,	_	PUNCT	,	_	7	_	_	start_char=897|end_char=898|coref_chains=middle-repr-id41
-9	γ	_	PUNCT	''	_	8	_	_	start_char=899|end_char=900|coref_chains=middle-repr-id41,unit-repr-id44
+9	γ	_	NOUN	NN	Number=Sing	8	_	_	start_char=899|end_char=900|coref_chains=middle-repr-id41,unit-repr-id44
 10	and	_	CCONJ	CC	_	9	_	_	start_char=901|end_char=904|coref_chains=middle-repr-id41
 11	Ω	_	NOUN	NN	Number=Sing	10	_	_	start_char=905|end_char=906|coref_chains=end-repr-id41,unit-repr-id45
-12	appear	_	VERB	VBP	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	11	_	_	start_char=907|end_char=913
+12	appear	_	VERB	VB	VerbForm=Fin	11	_	_	start_char=907|end_char=913
 13	in	_	ADP	IN	_	12	_	_	start_char=914|end_char=916
 14	physics	_	NOUN	NN	Number=Sing	13	_	_	start_char=917|end_char=924|coref_chains=unit-repr-id46,start-repr-id47
 15	formulas	_	NOUN	NNS	Number=Plur	14	_	_	SpaceAfter=No|start_char=925|end_char=933|coref_chains=end-repr-id47
@@ -267,7 +267,7 @@
 # sent_id = 20
 1	Hebrew	_	PROPN	NNP	Number=Sing	0	_	_	start_char=1014|end_char=1020|coref_chains=unit-repr-id52
 2	writes	_	VERB	VBZ	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	1	_	_	start_char=1021|end_char=1027
-3	שלום	_	PUNCT	:	_	2	_	_	start_char=1028|end_char=1032|coref_chains=unit-repr-id53
+3	שלום	_	PUNCT	``	_	2	_	_	start_char=1028|end_char=1032|coref_chains=unit-repr-id53
 4	for	_	ADP	IN	_	3	_	_	start_char=1033|end_char=1036
 5	peace	_	NOUN	NN	Number=Sing	4	_	_	SpaceAfter=No|start_char=1037|end_char=1042|coref_chains=unit-id39
 6	.	_	PUNCT	.	_	5	_	_	SpacesAfter=\n\n|start_char=1042|end_char=1043
@@ -386,20 +386,20 @@
 2	uses	_	VERB	VBZ	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	1	_	_	start_char=1458|end_char=1462
 3	Devanagari	_	PROPN	NNP	Number=Sing	2	_	_	SpaceAfter=No|start_char=1463|end_char=1473|coref_chains=unit-repr-id74
 4	:	_	PUNCT	:	_	3	_	_	start_char=1473|end_char=1474
-5	नमस्ते	_	INTJ	UH	_	4	_	_	start_char=1475|end_char=1481|coref_chains=unit-repr-id75
+5	नमस्ते	_	PRON	PRP	Number=Sing|PronType=Prs	4	_	_	start_char=1475|end_char=1481|coref_chains=unit-repr-id75
 6	means	_	VERB	VBZ	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	5	_	_	start_char=1482|end_char=1487
 7	hello	_	INTJ	UH	_	6	_	_	SpaceAfter=No|start_char=1488|end_char=1493|coref_chains=unit-repr-id76
 8	.	_	PUNCT	.	_	7	_	_	start_char=1493|end_char=1494
 
 # text = Tamil uses its own script: வணக்கம்.
 # sent_id = 31
-1	Tamil	_	PROPN	NNP	Number=Sing	0	_	_	start_char=1495|end_char=1500|coref_chains=unit-id72
+1	Tamil	_	ADJ	JJ	Degree=Pos	0	_	_	start_char=1495|end_char=1500|coref_chains=unit-id72
 2	uses	_	VERB	VBZ	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	1	_	_	start_char=1501|end_char=1505
 3	its	_	PRON	PRP$	Case=Gen|Gender=Neut|Number=Sing|Person=3|Poss=Yes|PronType=Prs	2	_	_	start_char=1506|end_char=1509|coref_chains=unit-id72,start-repr-id77
 4	own	_	ADJ	JJ	Degree=Pos	3	_	_	start_char=1510|end_char=1513|coref_chains=middle-repr-id77
 5	script	_	NOUN	NN	Number=Sing	4	_	_	SpaceAfter=No|start_char=1514|end_char=1520|coref_chains=end-repr-id77
 6	:	_	PUNCT	:	_	5	_	_	start_char=1520|end_char=1521
-7	வணக்கம்	_	ADV	RB	_	6	_	_	SpaceAfter=No|start_char=1522|end_char=1529|coref_chains=unit-repr-id78
+7	வணக்கம்	_	INTJ	UH	_	6	_	_	SpaceAfter=No|start_char=1522|end_char=1529|coref_chains=unit-repr-id78
 8	.	_	PUNCT	.	_	7	_	_	SpacesAfter=\n\n|start_char=1529|end_char=1530
 
 # text = Herr Müller from Düsseldorf ordered a Weißbier.
@@ -452,7 +452,7 @@
 8	translated	_	VERB	VBN	Tense=Past|VerbForm=Part|Voice=Pass	7	_	_	start_char=1725|end_char=1735
 9	as	_	ADP	IN	_	8	_	_	start_char=1736|end_char=1738
 10	One	_	NUM	CD	NumForm=Word|NumType=Card	9	_	_	start_char=1739|end_char=1742|coref_chains=start-repr-id91
-11	Hundred	_	NUM	NNP	NumForm=Word|NumType=Card	10	_	_	start_char=1743|end_char=1750|coref_chains=middle-repr-id91
+11	Hundred	_	NUM	CD	NumForm=Word|NumType=Card	10	_	_	start_char=1743|end_char=1750|coref_chains=middle-repr-id91
 12	Years	_	PROPN	NNPS	Number=Plur	11	_	_	start_char=1751|end_char=1756|coref_chains=middle-repr-id91
 13	of	_	ADP	IN	_	12	_	_	start_char=1757|end_char=1759|coref_chains=middle-repr-id91
 14	Solitude	_	PROPN	NNP	Number=Sing	13	_	_	SpaceAfter=No|start_char=1760|end_char=1768|coref_chains=end-repr-id91
@@ -505,7 +505,7 @@
 1	The	_	DET	DT	Definite=Def|PronType=Art	0	_	_	start_char=1924|end_char=1927|coref_chains=start-repr-id99
 2	Thai	_	ADJ	JJ	Degree=Pos	1	_	_	start_char=1928|end_char=1932|coref_chains=middle-repr-id99
 3	word	_	NOUN	NN	Number=Sing	2	_	_	start_char=1933|end_char=1937|coref_chains=end-repr-id99
-4	สวัสดี	_	PUNCT	,	_	3	_	_	start_char=1938|end_char=1944
+4	สวัสดี	_	PUNCT	''	_	3	_	_	start_char=1938|end_char=1944
 5	is	_	AUX	VBZ	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	4	_	_	start_char=1945|end_char=1947
 6	a	_	DET	DT	Definite=Ind|PronType=Art	5	_	_	start_char=1948|end_char=1949|coref_chains=start-id99
 7	greeting	_	NOUN	NN	Number=Sing	6	_	_	SpaceAfter=No|start_char=1950|end_char=1958|coref_chains=end-id99
@@ -519,7 +519,7 @@
 4	own	_	ADJ	JJ	Degree=Pos	3	_	_	start_char=1977|end_char=1980|coref_chains=middle-repr-id101
 5	alphabet	_	NOUN	NN	Number=Sing	4	_	_	SpaceAfter=No|start_char=1981|end_char=1989|coref_chains=end-repr-id101
 6	:	_	PUNCT	:	_	5	_	_	start_char=1989|end_char=1990
-7	ქართული	_	ADV	RB	_	6	_	_	SpaceAfter=No|start_char=1991|end_char=1998|coref_chains=unit-id100
+7	ქართული	_	INTJ	UH	_	6	_	_	SpaceAfter=No|start_char=1991|end_char=1998|coref_chains=unit-id100
 8	.	_	PUNCT	.	_	7	_	_	SpacesAfter=\n\n|start_char=1998|end_char=1999
 
 # text = Mr. Ødegaard flew from Oslo to Ålesund.
@@ -568,7 +568,7 @@
 1	The	_	DET	DT	Definite=Def|PronType=Art	0	_	_	start_char=2137|end_char=2140|coref_chains=start-repr-id106
 2	sign	_	NOUN	NN	Number=Sing	1	_	_	start_char=2141|end_char=2145|coref_chains=end-repr-id106
 3	said	_	VERB	VBD	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	2	_	_	start_char=2146|end_char=2150
-4	ДОБРО	_	NOUN	NN	Number=Sing	3	_	_	start_char=2151|end_char=2156|coref_chains=start-repr-id107
+4	ДОБРО	_	PROPN	NNP	Number=Sing	3	_	_	start_char=2151|end_char=2156|coref_chains=start-repr-id107
 5	ПОЖАЛОВАТЬ	_	PROPN	NNP	Number=Sing	4	_	_	SpaceAfter=No|start_char=2157|end_char=2167|coref_chains=middle-repr-id107
 6	,	_	PUNCT	,	_	5	_	_	start_char=2167|end_char=2168|coref_chains=middle-repr-id107
 7	which	_	PRON	WDT	PronType=Rel	6	_	_	start_char=2169|end_char=2174|coref_chains=middle-repr-id107
@@ -582,9 +582,9 @@
 # sent_id = 47
 1	I	_	PRON	PRP	Case=Nom|Number=Sing|Person=1|PronType=Prs	0	_	_	start_char=2193|end_char=2194
 2	ordered	_	VERB	VBD	Mood=Ind|Number=Sing|Person=1|Tense=Past|VerbForm=Fin	1	_	_	start_char=2195|end_char=2202
-3	pão	_	PROPN	NNP	Number=Sing	2	_	_	start_char=2203|end_char=2206
-4	de	_	PROPN	NNP	Number=Sing	3	_	_	start_char=2207|end_char=2209
-5	queijo	_	PROPN	NNP	Number=Sing	4	_	_	SpaceAfter=No|start_char=2210|end_char=2216
+3	pão	_	X	FW	_	2	_	_	start_char=2203|end_char=2206
+4	de	_	X	FW	Foreign=Yes	3	_	_	start_char=2207|end_char=2209
+5	queijo	_	X	FW	Foreign=Yes	4	_	_	SpaceAfter=No|start_char=2210|end_char=2216
 6	,	_	PUNCT	,	_	5	_	_	start_char=2216|end_char=2217
 7	dulce	_	X	FW	Foreign=Yes	6	_	_	start_char=2218|end_char=2223
 8	de	_	X	FW	Foreign=Yes	7	_	_	start_char=2224|end_char=2226
@@ -592,8 +592,8 @@
 10	and	_	CCONJ	CC	_	9	_	_	start_char=2233|end_char=2236
 11	a	_	DET	DT	Definite=Ind|PronType=Art	10	_	_	start_char=2237|end_char=2238
 12	café	_	NOUN	NN	Number=Sing	11	_	_	start_char=2239|end_char=2243
-13	con	_	X	FW	Foreign=Yes	12	_	_	start_char=2244|end_char=2247
-14	leche	_	X	FW	Foreign=Yes	13	_	_	SpaceAfter=No|start_char=2248|end_char=2253
+13	con	_	X	FW	_	12	_	_	start_char=2244|end_char=2247
+14	leche	_	X	FW	_	13	_	_	SpaceAfter=No|start_char=2248|end_char=2253
 15	.	_	PUNCT	.	_	14	_	_	SpacesAfter=\n\n|start_char=2253|end_char=2254
 
 # text = Ēriks Lūsis, Žydrūnas Ilgauskas and Ģirts Āboliņš are Baltic names.
@@ -604,8 +604,8 @@
 4	Žydrūnas	_	PROPN	NNP	Number=Sing	3	_	_	start_char=2269|end_char=2277|coref_chains=start-repr-id109,middle-repr-id110
 5	Ilgauskas	_	PROPN	NNP	Number=Sing	4	_	_	start_char=2278|end_char=2287|coref_chains=end-repr-id109,middle-repr-id110
 6	and	_	CCONJ	CC	_	5	_	_	start_char=2288|end_char=2291|coref_chains=middle-repr-id110
-7	Ģirts	_	PROPN	NNPS	Number=Plur	6	_	_	start_char=2292|end_char=2297|coref_chains=middle-repr-id110,start-repr-id111
-8	Āboliņš	_	PROPN	NNP	Number=Sing	7	_	_	start_char=2298|end_char=2305|coref_chains=end-repr-id110,end-repr-id111
+7	Ģirts	_	NOUN	NNS	Number=Plur	6	_	_	start_char=2292|end_char=2297|coref_chains=middle-repr-id110,start-repr-id111
+8	Āboliņš	_	NOUN	NNS	Number=Plur	7	_	_	start_char=2298|end_char=2305|coref_chains=end-repr-id110,end-repr-id111
 9	are	_	AUX	VBP	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	8	_	_	start_char=2306|end_char=2309
 10	Baltic	_	ADJ	JJ	Degree=Pos	9	_	_	start_char=2310|end_char=2316|coref_chains=start-id110
 11	names	_	NOUN	NNS	Number=Plur	10	_	_	SpaceAfter=No|start_char=2317|end_char=2322|coref_chains=end-id110
@@ -630,7 +630,7 @@
 # sent_id = 50
 1	Kyiv	_	PROPN	NNP	Number=Sing	0	_	_	start_char=2384|end_char=2388|coref_chains=unit-id17
 2	(	_	PUNCT	-LRB-	_	1	_	_	SpaceAfter=No|start_char=2389|end_char=2390
-3	Київ	_	PROPN	NNP	Number=Sing	2	_	_	SpaceAfter=No|start_char=2390|end_char=2394|coref_chains=unit-id17
+3	Київ	_	NOUN	NN	Number=Sing	2	_	_	SpaceAfter=No|start_char=2390|end_char=2394|coref_chains=unit-id17
 4	)	_	PUNCT	-RRB-	_	3	_	_	start_char=2394|end_char=2395
 5	is	_	AUX	VBZ	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	4	_	_	start_char=2396|end_char=2398
 6	the	_	DET	DT	Definite=Def|PronType=Art	5	_	_	start_char=2399|end_char=2402|coref_chains=start-repr-id17
@@ -657,8 +657,8 @@
 2	old	_	ADJ	JJ	Degree=Pos	1	_	_	start_char=2466|end_char=2469|coref_chains=middle-repr-id117
 3	sign	_	NOUN	NN	Number=Sing	2	_	_	start_char=2470|end_char=2474|coref_chains=end-repr-id117
 4	said	_	VERB	VBD	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	3	_	_	start_char=2475|end_char=2479
-5	ΤΗΣ	_	ADP	IN	_	4	_	_	start_char=2480|end_char=2483|coref_chains=start-repr-id118
-6	ΠΟΛΕΩΣ	_	NOUN	NN	Number=Sing	5	_	_	start_char=2484|end_char=2490|coref_chains=end-repr-id118
+5	ΤΗΣ	_	PROPN	NNP	Number=Sing	4	_	_	start_char=2480|end_char=2483|coref_chains=start-repr-id118
+6	ΠΟΛΕΩΣ	_	PROPN	NNP	Number=Sing	5	_	_	start_char=2484|end_char=2490|coref_chains=end-repr-id118
 7	in	_	ADP	IN	_	6	_	_	start_char=2491|end_char=2493
 8	capitals	_	NOUN	NNS	Number=Plur	7	_	_	SpaceAfter=No|start_char=2494|end_char=2502|coref_chains=unit-repr-id119
 9	,	_	PUNCT	,	_	8	_	_	start_char=2502|end_char=2503
@@ -672,7 +672,7 @@
 
 # text = ΕΙΣ was carved below it.
 # sent_id = 53
-1	ΕΙΣ	_	PRON	PRP	Case=Nom|Number=Sing|PronType=Prs	0	_	_	start_char=2533|end_char=2536
+1	ΕΙΣ	_	PROPN	NNP	Number=Sing	0	_	_	start_char=2533|end_char=2536
 2	was	_	AUX	VBD	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	1	_	_	start_char=2537|end_char=2540
 3	carved	_	VERB	VBN	Tense=Past|VerbForm=Part|Voice=Pass	2	_	_	start_char=2541|end_char=2547
 4	below	_	ADP	IN	_	3	_	_	start_char=2548|end_char=2553

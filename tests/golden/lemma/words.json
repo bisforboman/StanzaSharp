@@ -66,10 +66,10 @@
  {
   "word": "GOOGLING",
   "upos": "VERB",
-  "lemma": "goodling",
-  "seq2seq": "goodling",
+  "lemma": "googling",
+  "seq2seq": "googling",
   "edit": 0,
-  "model": "goodling"
+  "model": "googling"
  },
  {
   "word": "Zoomers",
@@ -82,18 +82,18 @@
  {
   "word": "ãntennae",
   "upos": "NOUN",
-  "lemma": "ãntenna",
-  "seq2seq": "ãntenna",
+  "lemma": "sntenna",
+  "seq2seq": "sntenna",
   "edit": 0,
-  "model": "ãntenna"
+  "model": "sntenna"
  },
  {
   "word": "Zürichers",
   "upos": "PROPN",
-  "lemma": "Zürichers",
+  "lemma": "Züricher",
   "seq2seq": "Züricher",
-  "edit": 1,
-  "model": "Zürichers"
+  "edit": 0,
+  "model": "Züricher"
  },
  {
   "word": "naïvely",
@@ -114,18 +114,18 @@
  {
   "word": "𝒳s",
   "upos": "NOUN",
-  "lemma": "𝒳",
-  "seq2seq": "𝒳",
-  "edit": 0,
-  "model": "𝒳"
+  "lemma": "𝒳s",
+  "seq2seq": "bs",
+  "edit": 2,
+  "model": "𝒳s"
  },
  {
   "word": "😀😀s",
   "upos": "SYM",
-  "lemma": "😀😀s",
-  "seq2seq": "😀😀s",
-  "edit": 1,
-  "model": "😀😀s"
+  "lemma": "😀😀",
+  "seq2seq": "😀😀",
+  "edit": 0,
+  "model": "😀😀"
  },
  {
   "word": "blorptastically",
@@ -139,7 +139,7 @@
   "word": "supercalifragilisticexpialidociousnessesqwertyuiopasdfgh",
   "upos": "NOUN",
   "lemma": "supercalifragilisticexpialidociousnessesqwertyuiopasdfgh",
-  "seq2seq": "supercalifragilisticexpialidociousnessessessessess",
+  "seq2seq": "supercalifragilisticexpialidociousdesqesqesqesqesq",
   "edit": 1,
   "model": "supercalifragilisticexpialidociousnessesqwertyuiopasdfgh"
  },
@@ -178,17 +178,17 @@
  {
   "word": "ÉCOLES",
   "upos": "NOUN",
-  "lemma": "lcole",
-  "seq2seq": "lcole",
+  "lemma": "bcole",
+  "seq2seq": "bcole",
   "edit": 0,
-  "model": "lcole"
+  "model": "bcole"
  },
  {
   "word": "ﬁnalized",
   "upos": "VERB",
-  "lemma": "ﬁnalize",
-  "seq2seq": "ﬁnalize",
+  "lemma": "cnalize",
+  "seq2seq": "cnalize",
   "edit": 0,
-  "model": "ﬁnalize"
+  "model": "cnalize"
  }
 ]

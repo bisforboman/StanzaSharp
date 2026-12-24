@@ -60,6 +60,6 @@ body:
     attributes:
       label: What you expected
       description: >
-        If Python Stanza 1.15.0 gives a different result, paste its output
+        If Python Stanza 1.15.1 gives a different result, paste its output
         (`"{:C}".format(nlp(text))` with the same processors).
       render: text

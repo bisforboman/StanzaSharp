@@ -120,7 +120,7 @@
 13	,	,	PUNCT	$,	_	12	_	_	start_char=440|end_char=441
 14	besuchte	besuchen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	13	_	_	start_char=442|end_char=450
 15	gestern	gestern	ADV	ADV	_	14	_	_	start_char=451|end_char=458
-16	https://www.beispiel.de/ueber-uns.	alpild	X	XY	_	15	_	_	SpacesAfter=\n\n|start_char=459|end_char=493
+16	https://www.beispiel.de/ueber-uns.	https://www.beispiel.de/ueber-uns.	X	XY	_	15	_	_	SpacesAfter=\n\n|start_char=459|end_char=493
 
 # text = Marias Schwester wäre nicht zum Treffen gegangen, wenn sie gewusst hätte, dass es am Freitag um 15 Uhr abgesagt worden war;
 # sent_id = 8
@@ -163,7 +163,7 @@
 
 # text = Wow... das ist ja großartig!!
 # sent_id = 10
-1	Wow...	wow...	PUNCT	$(	_	0	_	_	start_char=641|end_char=647
+1	Wow...	Wow...	PUNCT	$(	_	0	_	_	start_char=641|end_char=647
 2	das	der	PRON	PDS	Case=Nom|Gender=Neut|Number=Sing|PronType=Dem,Rel	1	_	_	start_char=648|end_char=651
 3	ist	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	2	_	_	start_char=652|end_char=655
 4	ja	ja	ADV	ADV	_	3	_	_	start_char=656|end_char=658

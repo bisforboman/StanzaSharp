@@ -1,3 +1,5 @@
+using System.Text;
+
 namespace StanzaSharp;
 
 /// <summary>
@@ -192,14 +194,20 @@ internal static class CorefLinks
     }
 
     /// <summary>
-    /// coref_processor.extract_text: the mention's words, a token's text in place of its words when the mention covers the
-    /// whole token, joined by single spaces. Stanza means to join them by each piece's spacing, but reads it from the
-    /// token's <c>misc</c>, which holds none in its documents (the spacing lives in <c>spaces_after</c>), so
-    /// <c>misc_to_space_after</c> always gives one space: <c>$ 4.50</c>, <c>HARBORVIEW , Ore.</c>.
+    /// coref_processor.extract_text (Stanza 1.15.1): the mention's words, a token's text in place of its words when the
+    /// mention covers the whole token, each piece followed by its token's spacing (a word inside a multi-word token by
+    /// none, its last word by the token's), the last piece's dropped: <c>$4.50</c>, <c>HARBORVIEW, Ore.</c>.
     /// </summary>
     internal static string MentionText(Sentence sentence, CorefMention mention)
     {
-        var pieces = new List<string>();
+        var text = new StringBuilder();
+        string? space = null;
+        void Add(string piece, string after)
+        {
+            text.Append(space).Append(piece);
+            space = after;
+        }
+
         int w = 0;
         foreach (var token in sentence.Tokens)
         {
@@ -209,14 +217,14 @@ internal static class CorefLinks
                 continue;
             if (!token.IsMultiWord || (first >= mention.StartWord && last < mention.EndWord))
             {
-                pieces.Add(token.Text);
+                Add(token.Text, token.SpaceAfter);
                 continue;
             }
 
             for (int i = Math.Max(first, mention.StartWord); i <= Math.Min(last, mention.EndWord - 1); i++)
-                pieces.Add(token.Words[i - first].Text);
+                Add(token.Words[i - first].Text, i == last ? token.SpaceAfter : "");
         }
 
-        return string.Join(' ', pieces);
+        return text.ToString();
     }
 }

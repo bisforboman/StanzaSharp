@@ -89,7 +89,7 @@ public class CoreTests
     public void SafeTensors_ReadsGoldenIntermediates()
     {
         var file = SafeTensorFile.Load(Path.Combine(Repo.Golden, "intermediates.safetensors"));
-        Assert.Equal("1.15.0", file.Metadata["stanza"]);
+        Assert.Equal(ModelDownloader.StanzaVersion, file.Metadata["stanza"]);
         Assert.Equal([7L, 1024L], file["s0.charlm_forward"].Shape);
 
         var data = file.Read<float>("s0.charlm_forward");
@@ -108,9 +108,9 @@ public class CoreTests
 
         // Values checked against torch.load of the original .pt file.
         var w = ckpt.Tensor<float>(node);
-        Assert.Equal(-0.3193548619747162f, w[0]);
-        Assert.Equal(0.04704305902123451f, w[20 * 400 + 399]);
-        Assert.Equal(-1275.744, w.Sum(x => (double)x), tolerance: 0.01);
+        Assert.Equal(-0.3711528480052948f, w[0]);
+        Assert.Equal(0.02794027514755726f, w[20 * 400 + 399]);
+        Assert.Equal(-1425.101, w.Sum(x => (double)x), tolerance: 0.01);
 
         Assert.Equal(200, ckpt.Root["config"]!["hidden_dim"]!.GetValue<int>());
     }

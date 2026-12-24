@@ -34,7 +34,7 @@ the same backend on libtorch's CPU kernels. The benchmark's `--device cuda` sele
 ## Exactness
 
 Measured on an RTX 3080 (driver 610.88, libtorch 2.10 for CUDA 12.8 from TorchSharp-cuda-windows 0.107.0)
-against the golden files from Python Stanza 1.15.0 on CPU. `GpuTests` runs both comparisons.
+against the golden files from Python Stanza 1.15.1 on CPU. `GpuTests` runs both comparisons.
 
 **With TF32 off, the GPU output was identical to the golden data on every file.**
 

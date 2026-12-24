@@ -35,12 +35,19 @@ What the English checkpoints actually use (Stanza 1.15.0). Port only these paths
     lowercased, `target_upos`). Each runs **once per document**, every target word a row with its whole sentence,
     padded (ids 0) to the longest; argmax replaces the lemma. Per word [conll17 row of the lowercased word +
     `delta_embedding` row | `upos_emb` 20 | forward charlm | backward charlm] (2168; build_char_representation over the
-    word texts, no simplify_punct), a 1-layer biLSTM 2×128 **unpacked** (Stanza packs every row at the padded width:
-    `lengths` iterates the padded tensor), the output at the target, MLP 256 → 64 → ReLU → 2. Delta ids are 0-based
-    (`enumerate(known_words)`, so the first word shares the padding row with unknowns; a repeated word's last index
-    wins). The lemma model's resources.json dependencies add conll17, so `BackendModels.Lemma` takes a pretrain. Net
-    seam `ILemmaClassifierNet` (`LemmaClassifierNet` / `ManagedLemmaClassifierNet`: `ManagedLstm.ForwardUnpacked`,
-    `Gemm`; no new kernel). Not ported (unused): attention (`num_heads` > 0), no-charlm, the transformer variant.
+    word texts, no simplify_punct), a 1-layer biLSTM 2×128 packed at each row's sentence length (Stanza 1.15.1,
+    `enforce_sorted=False`; 1.15.0 packed every row at the padded width, since its `lengths` iterated the padded tensor,
+    so padding reached the backward direction and a row's logits depended on its batch), the output at the target, MLP
+    256 → 64 → ReLU → 2. Delta ids: a classifier whose `known_words` start with `VOCAB_PREFIX` (`<PAD>`, `<UNK>`,
+    `<EMPTY>`, `<ROOT>`; the ones trained since 1.15.1) maps the words after it and gives unknown words `UNK_ID`; an older
+    one numbers them from 0 (`enumerate(known_words)`, so the first word shares the padding row with unknowns). A
+    repeated word's last index wins. A UPOS tag the classifier never saw (`convert_tags`, 1.15.1) gets `<UNK>`'s id, or
+    in an older classifier, which has none, the padding id 0; 1.15.0 raised a `KeyError` and StanzaSharp threw. The
+    pinned classifiers (en `03960e98`, adopted 2026-12-06, #279) are the new kind: `VOCAB_PREFIX` words and a `<UNK>`
+    UPOS; they know all 17 UD tags, so only pretagged non-UD tags reach `<UNK>`. The lemma model's resources.json
+    dependencies add conll17, so `BackendModels.Lemma` takes a pretrain. Net seam `ILemmaClassifierNet`
+    (`LemmaClassifierNet`: `Rnn.RunPackedAt`; `ManagedLemmaClassifierNet`: `ManagedLstm.ForwardPacked`, `Gemm`; no new
+    kernel). Not ported (unused): attention (`num_heads` > 0), no-charlm, the transformer variant.
   - `copy`: a copy gate mixes the vocab distribution with attention over the source chars (minus the
     POS step), scattered onto char ids. Characters missing from the vocab get ids past it (DeltaVocab,
     built per document over the model's words in code point order), so they can be copied.
@@ -251,7 +258,10 @@ One multilingual model, trained on `gerrom_udcoref` (CorefUD's Germanic and Roma
   constituency and sentiment), fr `default` and fr `default_fast`, all with coref; the TorchSharp backend's CoNLL-U equals
   the managed one's on every run. About 35 chains per text; no zero mention predicted on these texts (the zero path is
   language-independent and covered by `coref/zeros/`).
-- Offering them (an `Alternatives` and `Transformers` entry each, golden data, a CI group) is the owner's decision (#282).
+- Offered (owner's decision, 2026-12-06, #282): an `Alternatives` and `Transformers` entry each; golden data on three
+  texts per language (`tests/golden/languages/{es,fr}/coref/`: es 16 chains, 97 mentions; fr 46 chains, 126 mentions;
+  no zero mentions), golden shard 4. CI links the coref `.pt` to en's, which showed that `TorchCheckpoint.Load` took a
+  symbolic link's own length as the file's (fixed: it reads the target's).
 
 ## Checkpoint findings (Odia, `or`)
 
@@ -297,8 +307,9 @@ code change, except KB-BERT's maximum length:
   `ArgumentException` there instead (owner's decision, 2026-11-09; `TransformerEmbedder.TokenizerMaxLength` null).
 - `tests/golden/languages/sv/tokenizer_KBLab_bert-base-swedish-cased.json` holds the tokenizer cases (å, ä, ö, combining
   accents, abbreviations, numbers and units; `LanguageGoldenTests` checks it in Swedish's rows).
-- Not offered: ner `suc3licensed` (owner's decision, 2026-11-09, until its licence is checked; licence findings
-  2026-11-16 in docs/swedish.md, #280). Same architecture and config as `suc3shuffle` (charlm, word_emb_dim 100,
+- Not offered: ner `suc3licensed` (withheld 2026-11-09 until its licence was checked; findings 2026-11-16 in
+  docs/swedish.md, #280; not offered, owner's decision 2026-12-06). Same architecture and config as `suc3shuffle`
+  (charlm, word_emb_dim 100,
   hidden_dim 256, one layer, BIOES; only `shorthand` `sv_suc3` and the train/dev files differ). Its tag vocabulary holds
   SUC's manual name types in lower case (`person`, `place`, `inst`, `work`, `product`, `event`, `animal`, `myth`,
   `other`; no TME or MSR), so its output layer is wider. It ran with no new code: `stanzasharp compare` was byte for
