@@ -9,7 +9,9 @@ namespace StanzaSharp.TasmanianDevil;
 /// "be", Swedish "barnen" and "barn") in any language Stanza has a lemmatizer for, instead of English Porter stems.
 /// </summary>
 /// <remarks>
-/// <para><see cref="Tokenize"/> gives Stanza's tokens with their offsets. <see cref="Normalize"/> gives a word's lowercased
+/// <para><see cref="Tokenize"/> gives the words of Stanza's tokens with their offsets: a token is split at punctuation
+/// and at a change of letter case the way TasmanianDevil's own <see cref="EnglishTokenNormalizer"/> does ("Id-nr" → "Id",
+/// "nr"), and punctuation is left out. <see cref="Fold"/> is that normalizer's too. <see cref="Normalize"/> gives a word's lowercased
 /// lemma (a multi-word token's lemmas joined by spaces, "don't" → "do not"), always from the word tagged alone, so a word
 /// normalizes the same wherever it appears and whatever was analyzed before. <see cref="Tokenize"/> lemmatizes the
 /// text's new words in one bulk call, and the results are cached (up to 100,000 words).</para>
@@ -50,7 +52,7 @@ public sealed class StanzaTokenNormalizer : ITokenNormalizer
         foreach (var token in _pipeline.Process(text).Sentences.SelectMany(s => s.Tokens))
         {
             if (token.StartChar is int start && token.EndChar is int end)
-                tokens.Add((text[start..end], start, end));
+                tokens.AddRange(EnglishTokenNormalizer.Instance.Tokenize(text[start..end]).Select(w => (w.Token, start + w.Start, start + w.End)));
         }
 
         // The text's new words, each tagged alone, in one call.
@@ -66,12 +68,19 @@ public sealed class StanzaTokenNormalizer : ITokenNormalizer
     }
 
     /// <inheritdoc />
+    public string Fold(string token) => EnglishTokenNormalizer.Instance.Fold(token);
+
+    /// <inheritdoc />
     public string Normalize(string token) => Lookup(token).Lemma;
 
     /// <inheritdoc />
     public bool IsStopWord(string token) => Lookup(token).IsStopWord;
 
-    /// <inheritdoc />
+    /// <summary>
+    /// Whether the token is punctuation. <see cref="Tokenize"/> never returns such a token, and TasmanianDevil 0.4.0 no
+    /// longer asks.
+    /// </summary>
+    /// <param name="token">A token.</param>
     public bool IsPunctuation(string token) => Lookup(token).IsPunctuation;
 
     private Word Lookup(string token)

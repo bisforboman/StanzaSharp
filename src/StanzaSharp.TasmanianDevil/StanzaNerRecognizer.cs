@@ -153,7 +153,7 @@ public sealed class StanzaNerRecognizer : EntityRecognizer
     /// <code>
     /// var results = engine.Analyze(text);
     /// var anonymized = new AnonymizerEngine().Anonymize(text, results,
-    ///     StanzaNerRecognizer.PersonPlaceholders(text, results), ConflictResolutionStrategy.MergeSimilarOrContained, false);
+    ///     StanzaNerRecognizer.PersonPlaceholders(text, results), mergeEntitiesWithSpaces: false);
     /// </code>
     /// <para>The operators are made for this one text: build them again for the next.</para>
     /// </remarks>

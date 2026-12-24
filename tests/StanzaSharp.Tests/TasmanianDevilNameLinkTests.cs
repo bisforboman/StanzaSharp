@@ -97,7 +97,7 @@ public class TasmanianDevilNameLinkTests(SharedPipelines pipelines) : IClassFixt
             Result(text, "Bo", null), Result(text, "Lisa", null), Result(text, "Lisa", null, 1),
         ];
         var operators = StanzaNerRecognizer.PersonPlaceholders(text, results);
-        var anonymized = new AnonymizerEngine().Anonymize(text, results, operators, ConflictResolutionStrategy.MergeSimilarOrContained, false);
+        var anonymized = new AnonymizerEngine().Anonymize(text, results, operators, mergeEntitiesWithSpaces: false);
         Assert.Equal("<PERSON_1> och <PERSON_2>. <PERSON_1> bror <PERSON_3>. <PERSON_4> ringde <PERSON_4>.", anonymized.Text);
     }
 
@@ -123,7 +123,7 @@ public class TasmanianDevilNameLinkTests(SharedPipelines pipelines) : IClassFixt
         using var engine = new PiiEngine(new PiiOptions(), extraRecognizers: [recognizer]);
         var results = engine.Analyze(text);
         var anonymized = new AnonymizerEngine().Anonymize(text, results, StanzaNerRecognizer.PersonPlaceholders(text, results),
-            ConflictResolutionStrategy.MergeSimilarOrContained, false);
+            mergeEntitiesWithSpaces: false);
         Assert.Equal("<PERSON_1> met <PERSON_2> in <LOCATION>. Later <PERSON_1> thanked <PERSON_2>, and <PERSON_3> left <LOCATION>.",
             anonymized.Text);
         Assert.Equal(["PERSON", "ORGANIZATION", "LOCATION", "DATE_TIME"], recognizer.SupportedEntities);

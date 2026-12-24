@@ -166,11 +166,12 @@ Packages, the public API, downloads, versions and the release process, with the 
     breaks, close to the volunteer-made Amara subtitles' 10.4% / 41.4% (the sample's README, #291).
   - `StanzaSharp.TasmanianDevil` (#234; owner's decisions 2026-10-31: TasmanianDevil adapters as a package, Deidentify.NET
     only if asked, ManagedCode.Presidio deferred; kept after learning of TasmanianDevil.Onnx, its zero-shot GLiNER NER): depends
-    on StanzaSharp (same version) and TasmanianDevil 0.3.0 (stable, so no `-preview`). `StanzaNerRecognizer` = an
+    on StanzaSharp (same version) and TasmanianDevil 0.4.0 (stable, so no `-preview`). `StanzaNerRecognizer` = an
     `EntityRecognizer` per language (`supportedLanguage`), `DefaultTypeMap` over both NER conventions (OntoNotes PERSON/ORG/
     GPE/LOC/FAC/DATE/TIME, and PER/LOC/ORG/TME) to PERSON/ORGANIZATION/LOCATION/DATE_TIME, a fixed score (0.85, Presidio's
     spaCy recognizer's), `stanzaType` metadata; throws without ner. `StanzaTokenNormalizer` = an `ITokenNormalizer` for
-    `LemmaContextAwareEnhancer`: Stanza's tokens; each word's lemma and UPOS from the word tagged alone (deterministic,
+    `LemmaContextAwareEnhancer`: Stanza's tokens, split into words by its `EnglishTokenNormalizer` (0.4.0's contract; `Fold` is
+    also that class's); each word's lemma and UPOS from the word tagged alone (deterministic,
     cached up to 100,000 words, warmed per `Tokenize` with one bulk call); stop words = function UPOS (DET, ADP, PRON, AUX,
     CCONJ, SCONJ, PART), punctuation = PUNCT/SYM or no letter/digit; throws without lemma (`Pipeline.HasLemma`, internal).
     `SePersonnummerRecognizer`/`SeOrganisationsnummerRecognizer` (owner's decision 2026-10-31: ship them here, not wait for
@@ -225,6 +226,12 @@ Packages, the public API, downloads, versions and the release process, with the 
     other recognizers' matches it cuts person spans at characters no name has (`<>()[]{}@|/\`, digits) and skips
     occurrences inside e-mail addresses; places and organisations are repeated, dates not. Same scores as the sample's
     on both labelled sets (test: 95% one placeholder per person, no wrong merges, 11 leaks, 20 over-masks).
+    TasmanianDevil 0.4.0 (2026-12-24, replaces #307): `Fold` added, `Tokenize` without punctuation; `IsPunctuation`, gone
+    from the interface, stays as a public method so the class loses no member. Context words under five letters no
+    longer match inside longer words. Compared on 0.3.0 and 0.4.0 over the Masking sample's labelled texts (no Swedish
+    recognizer's result changed) and a grid of context words × numbers: `bild`, `mobil`, `sport`, ... stop being
+    context, and the real compounds that were lost (`tjänstebil`, `bostadsort`, `bgnr`, ...) are listed in the
+    recognizers. `orten` isn't: `transporten` and `rapporten` contain it.
     Public specifications (owner's decisions 2026-11-15/16): the Swedish identifier recognizers stay in this package,
     not upstream as a TasmanianDevil `se` country pack, and are written from the public specifications only, each rule
     cited in its doc comment: folkbokföringslagen (1991:481) 18 § and lagen (2022:1697) om samordningsnummer 8 § (date,
