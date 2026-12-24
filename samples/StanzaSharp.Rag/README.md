@@ -10,8 +10,8 @@ search filtered by a named entity. Everything runs locally; there is no service,
    metadata key `entities`.
 4. DataIngestion's `VectorStoreWriter` stores the chunks in Semantic Kernel's `InMemoryVectorStore`.
    [all-MiniLM-L6-v2](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) embeds them (or another model, see
-   `--model` below). It runs on StanzaSharp's managed transformer encoder with the model's own tokenizer and mean
-   pooling, as sentence-transformers does (`SentenceEmbeddingGenerator.cs`).
+   `--model` below), through StanzaSharp.Embeddings' `SentenceEmbeddingGenerator`: StanzaSharp's managed transformer
+   encoder with the model's own tokenizer and mean pooling, as sentence-transformers runs it.
 5. The sample prints the most frequent entities, then the top 3 chunks for a query, first unfiltered, then only those whose
    `entities` contain the chosen name.
 
@@ -23,15 +23,17 @@ dotnet run --project samples/StanzaSharp.Rag -- [DOCS] [--query TEXT] [--entity 
 - `--entity ""` skips the filtered search.
 - `DIR` defaults to `models`. The first run downloads two sets of models there:
   - English `tokenize` and `ner` (about 210 MB) to `DIR/stanza/en`;
-  - the embedding model (a pinned revision, each file checked by sha256) to its own folder in `DIR`.
-- `--model` chooses the embedding model. Each gives the vectors sentence-transformers gives
-  ([docs/embedding-spike.md](../../docs/embedding-spike.md)):
+  - the embedding model (`SentenceEmbeddingGenerator.DownloadAsync`: a pinned revision, each file checked by sha256) to
+    its own folder in `DIR`.
+- `--model` chooses the embedding model, one of `SentenceEmbeddingModel`'s. Each gives the vectors sentence-transformers
+  gives (within 1e-4; tests/golden/embeddings, [docs/embedding-spike.md](../../docs/embedding-spike.md)):
 
   | `--model` | Model | Languages | Dimensions | Token limit | Download | Licence |
   |---|---|---|---|---|---|---|
   | `minilm` (default) | [all-MiniLM-L6-v2](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) | English | 384 | 256 | 91 MB | Apache 2.0 |
   | `e5-small` | [multilingual-e5-small](https://huggingface.co/intfloat/multilingual-e5-small) | about 100 | 384 | 512 | 488 MB | MIT |
   | `e5-base` | [multilingual-e5-base](https://huggingface.co/intfloat/multilingual-e5-base) | about 100 | 768 | 512 | 1.1 GB | MIT |
+  | `e5-large` | [multilingual-e5-large](https://huggingface.co/intfloat/multilingual-e5-large) | about 100 | 1024 | 512 | 2.24 GB | MIT |
   | `swedish` | [sentence-bert-swedish-cased](https://huggingface.co/KBLab/sentence-bert-swedish-cased) | Swedish, English | 768 | 384 | 500 MB | Apache 2.0 |
 
   The licences are the model cards'. The sample's notes and its NER stay English whatever the model.
@@ -59,16 +61,17 @@ finds.
   that scope.
 - Swap in another store (Qdrant, Postgres, Azure AI Search, ...) or another `IEmbeddingGenerator`. Keep the chunker's
   tokenizer the embedding model's, so chunks stay under the model's input limit (256 tokens for `minilm`).
-- The chunker and the encoder share one tokenizer: StanzaSharp's own WordPiece or SentencePiece Unigram, read from the
-  model's `tokenizer.json`, behind a small `Microsoft.ML.Tokenizers.Tokenizer` that only counts. Its ids are
-  transformers'. Microsoft.ML.Tokenizers' `BertTokenizer`, which the sample used before, differs on some words
+- The chunker and the encoder share one tokenizer: `SentenceEmbeddingGenerator.Tokenizer`, StanzaSharp's own WordPiece or
+  SentencePiece Unigram read from the model's `tokenizer.json`, as a `Microsoft.ML.Tokenizers.Tokenizer` that counts
+  (and gives ids) but doesn't decode. Its ids are transformers', and its counts include the passage prefix and the special
+  tokens, exactly what the encoder is given. Microsoft.ML.Tokenizers' `BertTokenizer`, which the sample used before, differs on some words
   ("Tomas" is two other pieces, and "café" is `[UNK]`), so the scores moved a little from earlier versions.
 - E5 expects `query: ` before a question and `passage: ` before a stored text. The store embeds the chunks through
-  `GenerateAsync` (the passage prefix); the sample embeds the question itself with `EmbedQueryAsync` and searches by
-  vector. The other models have no prefixes.
+  the generator itself (the passage prefix); the sample embeds the question with `embedder.Queries` (the query prefix)
+  and searches by vector. The other models have no prefixes.
 - The scores are cosine similarities and each model has its own scale: E5's lie close together (0.75 to 0.80 here), so
   compare ranks, not values, between models.
 - The embedding model runs on the encoder StanzaSharp uses for Stanza's transformer models, in place of ONNX Runtime
-  (#268). That encoder and the tokenizers are not in the package's public API yet: `SentenceEmbeddingGenerator.cs`
-  builds only inside this repository, which gives the sample access to StanzaSharp's internals.
+  (#268): no native library. The sample uses only public API, so it can be copied into an app that references the
+  StanzaSharp.DataIngestion and StanzaSharp.Embeddings packages.
 - Microsoft.Extensions.DataIngestion and the Semantic Kernel connector are previews, so their APIs may still change.

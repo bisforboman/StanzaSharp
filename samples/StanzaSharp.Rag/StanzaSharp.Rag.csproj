@@ -1,6 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
-  <!-- In your own project this is just: <PackageReference Include="StanzaSharp.DataIngestion" Version="..." />.
+  <!-- In your own project this is just: <PackageReference Include="StanzaSharp.DataIngestion" Version="..." /> and
+       <PackageReference Include="StanzaSharp.Embeddings" Version="..." />.
        Inside this repository the sample references the projects instead (see CLAUDE.md, Packaging). -->
   <ItemGroup>
     <ProjectReference Include="..\..\src\StanzaSharp\StanzaSharp.csproj" />
@@ -28,6 +29,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\StanzaSharp.DataIngestion\StanzaSharp.DataIngestion.csproj" />
+    <ProjectReference Include="..\..\src\StanzaSharp.Embeddings\StanzaSharp.Embeddings.csproj" />
     <PackageReference Include="Microsoft.Extensions.DataIngestion.Markdig" Version="10.11.0-preview.1.26513.7" />
     <PackageReference Include="Microsoft.SemanticKernel.Connectors.InMemory" Version="1.74.0-preview" />
   </ItemGroup>
