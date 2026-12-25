@@ -5,7 +5,9 @@ conflict on CHANGELOG.md. This folds them in at release time.
     python tools/changelog.py release 1.1.0    # write it into CHANGELOG.md and delete the files
 
 `release` also sets Directory.Build.props' PackageValidationBaselineVersion to the newest version already released,
-so the release's packages (and every later pack) are checked for API compatibility against a published package.
+so the release's packages (and every later pack) are checked for API compatibility against a published package. It sets
+EmbeddingsBaselineVersion (StanzaSharp.Embeddings') the same way once a released version has that package, i.e. once
+CHANGELOG.md's released sections name it.
 
 Standard library only. Entries keep their file's text (Markdown bullets) and are ordered by file name.
 """
@@ -20,6 +22,7 @@ CHANGES = ROOT / "changes"
 CHANGELOG = ROOT / "CHANGELOG.md"
 PROPS = ROOT / "Directory.Build.props"
 BASELINE = re.compile(r"<PackageValidationBaselineVersion>[^<]*</PackageValidationBaselineVersion>")
+EMBEDDINGS_BASELINE = re.compile(r"<EmbeddingsBaselineVersion>[^<]*</EmbeddingsBaselineVersion>")
 # Keep a Changelog's order.
 SECTIONS = ["added", "changed", "deprecated", "removed", "fixed", "security"]
 
@@ -49,12 +52,17 @@ def main() -> None:
         log = CHANGELOG.read_text(encoding="utf-8")
         at = log.index("\n## [")  # the newest released version
         previous = log[at + 5 : log.index("]", at)]
+        embeddings_released = "StanzaSharp.Embeddings" in log[at:]
         log = log[: at + 1] + f"## [{version}] - {today}\n\n{text}\n" + log[at + 1 :]
         CHANGELOG.write_text(log, encoding="utf-8", newline="\n")
         props = PROPS.read_text(encoding="utf-8")
         if len(BASELINE.findall(props)) != 1:
             sys.exit("Directory.Build.props: expected one PackageValidationBaselineVersion")
         props = BASELINE.sub(f"<PackageValidationBaselineVersion>{previous}</PackageValidationBaselineVersion>", props)
+        if embeddings_released:
+            if len(EMBEDDINGS_BASELINE.findall(props)) != 1:
+                sys.exit("Directory.Build.props: expected one EmbeddingsBaselineVersion")
+            props = EMBEDDINGS_BASELINE.sub(f"<EmbeddingsBaselineVersion>{previous}</EmbeddingsBaselineVersion>", props)
         PROPS.write_text(props, encoding="utf-8", newline="\n")
         for name in SECTIONS:
             for f in (CHANGES / name).glob("*.md") if (CHANGES / name).is_dir() else []:
