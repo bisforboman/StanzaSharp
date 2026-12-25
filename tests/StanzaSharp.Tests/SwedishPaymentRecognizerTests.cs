@@ -102,6 +102,11 @@ public class SwedishPaymentRecognizerTests
             engine.Anonymize("Betala till bankgiro 5050-1055 eller plusgiro 12 34 56-6; lönen går till konto 5000-1234560.").Text);
     }
 
+    [Fact]
+    public void PiiEngine_TakesTheShortFormsAsContext() =>
+        Assert.Equal(("5050-1055", "12 34 56-6"),
+            (Single("Bgnr 5050-1055", SeBankgiroRecognizer.EntityType), Single("Pgnr 12 34 56-6", SePlusgiroRecognizer.EntityType)));
+
     // All of the package's Swedish recognizers together: each number gets its own type.
     [Fact]
     public void PiiEngine_WithEverySwedishRecognizer_TypesEachNumber()
@@ -150,11 +155,16 @@ public class SwedishVehicleAndBirthDateRecognizerTests
     [InlineData("Bilen med registreringsnummer ABC 123 stod parkerad.", "ABC 123")]
     [InlineData("Regnr: GHJ12K", "GHJ12K")]
     [InlineData("Fordonet XYZ 98W besiktades i maj.", "XYZ 98W")]
+    [InlineData("Hennes tjänstebil ABC 123 stod parkerad.", "ABC 123")]
+    [InlineData("Hyrbilen ABC 123 och en lastbil.", "ABC 123")]
+    [InlineData("Lastbilar: ABC 12D", "ABC 12D")]
     public void Plate_WithContext_IsMasked(string text, string expected) =>
         Assert.Equal(expected, Single(text, SeVehicleRegistrationRecognizer.EntityType));
 
     [Theory]
     [InlineData("Artikel ABC 123 finns i lager.")]
+    [InlineData("Se bild ABC 123 i bilaga.")]
+    [InlineData("Utbildning ABC 123 ges i maj.")]
     [InlineData("Bilen kostade EUR 100 per dag.")]
     [InlineData("Bilen kostade SEK 250 per dag.")]
     [InlineData("Bilen abc 123 i gemener.")]

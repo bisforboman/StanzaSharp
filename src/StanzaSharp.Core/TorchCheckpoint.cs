@@ -31,7 +31,10 @@ internal static class TorchCheckpoint
     {
         if (!BitConverter.IsLittleEndian)
             throw new PlatformNotSupportedException("Tensor data is read as little-endian");
-        long fileLength = new FileInfo(path).Length;
+
+        // A symbolic link's own FileInfo has the link's length, not its target's (#282: CI links es and fr's coref model to en's).
+        var info = new FileInfo(path);
+        long fileLength = (info.ResolveLinkTarget(returnFinalTarget: true) as FileInfo ?? info).Length;
         var (obj, stored, read) = IsZip(path) ? ReadZip(path, fileLength) : ReadLegacy(path);
         if (obj is PyDict top)
         {

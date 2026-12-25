@@ -107,7 +107,7 @@
 38	,	,	PUNCT	$,	_	28	punct	_	start_char=440|end_char=441|ner=O
 39	besuchte	besuchen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	19	conj	_	start_char=442|end_char=450|ner=O
 40	gestern	gestern	ADV	ADV	_	39	advmod	_	start_char=451|end_char=458|ner=O
-41	https://www.beispiel.de/ueber-uns.	Ölbille	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	39	obj	_	SpacesAfter=\n\n|start_char=459|end_char=493|ner=S-MISC
+41	https://www.beispiel.de/ueber-uns.	https://www.beispiel.de/ueber-uns.	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	39	obj	_	SpacesAfter=\n\n|start_char=459|end_char=493|ner=S-MISC
 
 # text = Marias Schwester wäre nicht zum Treffen gegangen, wenn sie gewusst hätte, dass es am Freitag um 15 Uhr abgesagt worden war; niemand sagte es ihr. Wow... das ist ja großartig!!
 # sent_id = 3

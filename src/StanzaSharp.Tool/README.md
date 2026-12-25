@@ -25,17 +25,17 @@ In a Dockerfile, `dotnet tool install --tool-path /tools StanzaSharp.Tool` avoid
 
 ## Check it yourself
 
-`stanzasharp compare FILE` runs Python Stanza 1.15.0 and StanzaSharp on your own text with the same model files and
-reports whether their CoNLL-U output is identical. It needs Python with `pip install stanza==1.15.0`.
+`stanzasharp compare FILE` runs Python Stanza 1.15.1 and StanzaSharp on your own text with the same model files and
+reports whether their CoNLL-U output is identical. It needs Python with `pip install stanza==1.15.1`.
 
 ```
 stanzasharp compare my-text.txt [--lang CODE] [--package NAME] [--processors LIST] [--models DIR] [--python PATH]
 ```
 ```
-Stanza 1.15.0 (Python) and StanzaSharp on my-text.txt
+Stanza 1.15.1 (Python) and StanzaSharp on my-text.txt
   language:    en
   package:     default (tokenize,mwt,pos,lemma,constituency,depparse,sentiment,ner)
-  models:      /home/me/models/stanza/en: the same 11 files on both sides, checksums match Stanza 1.15.0's
+  models:      /home/me/models/stanza/en: the same 11 files on both sides, checksums match Stanza 1.15.1's
   text:        10 sentences, 140 words
   Stanza:      loaded in 10.4 s, processed in 25.3 s
   StanzaSharp: loaded in 5.8 s, processed in 14.4 s
@@ -54,7 +54,7 @@ Different: 1 of 68 sentences differ. The first difference, line 384 of the CoNLL
 ```
 
 - `--lang CODE`: the language, `en` (default), `de` or another supported code. Stanza runs `stanza.Pipeline(CODE)` with
-  Stanza 1.15.0's resources.json (shipped with StanzaSharp, so nothing is downloaded), StanzaSharp loads with
+  the resources.json shipped with StanzaSharp (Stanza's 1.15.0, which 1.15.1 reads; nothing is downloaded), StanzaSharp loads with
   `Language = CODE`. A treebank package (e.g. `--package ewt`, or German `gsd`) runs only its processors.
 - `--models DIR`: Stanza's `.pt` files as `download` writes them (default `models/stanza/<lang>`), in a folder of any
   name. Both sides load the same files, and
@@ -73,7 +73,7 @@ Different: 1 of 68 sentences differ. The first difference, line 384 of the CoNLL
 ## Benchmark it on your machine
 
 `stanzasharp benchmark` times StanzaSharp on a built-in English text (our own test texts: 1,500 words by whitespace,
-2,009 after tokenizing), or with `--lang de` a German one (our German test texts, cut the same way) and, if Python Stanza 1.15.0 is available, Stanza on the same text with the same models,
+2,009 after tokenizing), or with `--lang de` a German one (our German test texts, cut the same way) and, if Python Stanza 1.15.1 is available, Stanza on the same text with the same models,
 alternating their runs (warm-up runs on the whole text until each side's times settle, at most 5, then the median of 3). It reports load time, each processor, words/s, single-sentence calls (median and p90) and
 peak memory, and prints a Markdown block with the CPU, cores, RAM, OS, .NET version, SIMD path and StanzaSharp version,
 ready to paste into an issue. With Python it takes about four minutes on 4 cores. Results from GitHub's free runners:

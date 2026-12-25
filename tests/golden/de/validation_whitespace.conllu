@@ -2,7 +2,7 @@
 # sent_id = 0
 # constituency = (ROOT (VROOT (S (NP (ADJ Führende) (CNP (NOUN Leerzeilen) (CCONJ und) (NOUN Leerzeichen))) (VERB kommen) (ADV zuerst)) (PUNCT .)))
 # sentiment = 2
-1	Führende	Führender	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Fem|Number=Plur	2	amod	_	SpacesBefore=\n\n\n\s\s\s|start_char=6|end_char=14|ner=O
+1	Führende	Führende	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Fem|Number=Plur	2	amod	_	SpacesBefore=\n\n\n\s\s\s|start_char=6|end_char=14|ner=O
 2	Leerzeilen	Leerzeile	NOUN	NN	Case=Nom|Gender=Fem|Number=Plur	5	nsubj	_	start_char=15|end_char=25|ner=O
 3	und	und	CCONJ	KON	_	4	cc	_	start_char=26|end_char=29|ner=O
 4	Leerzeichen	Leerzeichen	NOUN	NN	Case=Nom|Gender=Neut|Number=Plur	2	conj	_	start_char=30|end_char=41|ner=O

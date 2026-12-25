@@ -76,10 +76,10 @@ internal sealed class LemmaClassifierNet : ILemmaClassifierNet
         var backward = CharReps(_charlmBackward, sentences, width);
         ct.ThrowIfCancellationRequested();
 
-        // Stanza packs every row at the padded width, so the LSTM runs unpacked: padding reaches the backward direction.
-        var (output, _, _) = _lstm.call(cat([embedded, upos, forward, backward], 2));
-        var rows = torch.tensor(positions.Select((p, i) => (long)(i * width + p)).ToArray(), device: _device);
-        var reps = output.reshape(n * width, output.shape[2]).index_select(0, rows);
+        // pack_padded_sequence at each row's sentence length (Stanza 1.15.1), so padding reaches neither direction; only
+        // each row's target word is read back.
+        long[] lengths = [.. sentences.Select(s => (long)s.Count)];
+        var reps = cat(Rnn.RunPackedAt(_lstm, cat([embedded, upos, forward, backward], 2), lengths, [.. positions.Select(p => new[] { (long)p })]), 0);
         return _output.forward(F.relu(_hidden.forward(reps))).ToArray<float>();
     }
 

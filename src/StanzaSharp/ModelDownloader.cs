@@ -19,15 +19,19 @@ namespace StanzaSharp;
 public static class ModelDownloader
 {
     /// <summary>The Stanza release whose models the golden tests verify.</summary>
-    public const string StanzaVersion = "1.15.0";
+    public const string StanzaVersion = "1.15.1";
+
+    // The resources.json version StanzaVersion reads (Stanza's __resources_version__; 1.15.1 still reads 1.15.0's), the
+    // stanza_version of the embedded stanza_resources.json and the stanza-<lang> repositories' tag.
+    internal const string ResourcesVersion = "1.15.0";
 
     // The commit of each stanfordnlp/stanza-<lang> repository holding the files Files lists, pinned rather than the v1.15.0
     // tag, which Stanford moved once already: on 2026-10-20 they re-uploaded English's conll03 NER models and German's NER
     // models (germeval2014 replaced by germeval2014_charlm) and moved the tag to these commits (#215).
     internal static readonly Dictionary<string, string> Revisions = new()
     {
-        [Pipeline.English] = "d323be19452ac4058ea10fb0edba6ba77ea14874",
-        ["de"] = "a8ecd6c8b4f81298918eade263208fedccddd652",
+        [Pipeline.English] = "03960e981a2e7e86151a898a8e675d2026cecc73",
+        ["de"] = "e7acb8e5f0ff683032c9c60fe95c2a003c672a16",
         ["es"] = "6c5cf2278847a76cd1efd05ee4fddd80594b569d",
         ["fr"] = "caeb7742148cb0368e4a0f2c68a0f7b09bc22880",
         ["it"] = "56584df8218c8db87a8941383cd3ab9741bc28d2",

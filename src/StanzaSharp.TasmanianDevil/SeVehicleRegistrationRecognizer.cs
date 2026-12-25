@@ -26,10 +26,13 @@ public sealed class SeVehicleRegistrationRecognizer : PatternRecognizer
             0.3),
     ];
 
+    // TasmanianDevil finds a context word inside a longer one only from five letters: "bilen" covers "hyrbilen", but
+    // compounds of "bil" are listed (and "bild" and "mobil" don't count).
     private static readonly IReadOnlyList<string> DefaultContext =
     [
         "registreringsnummer", "regnummer", "regnr", "reg.nr", "reg nr", "registreringsskylt", "nummerplåt", "bil", "bilen",
-        "bilens", "fordon", "fordonet", "fordonets", "registration", "licence plate", "license plate",
+        "bilens",
+        "bilar", "tjänstebil", "firmabil", "hyrbil", "lånebil", "leasingbil", "personbil", "lastbil", "skåpbil", "elbil", "husbil", "fordon", "fordonet", "fordonets", "registration", "licence plate", "license plate",
     ];
 
     // ISO 4217 codes a plate's letters could spell, for amounts such as "EUR 100"
