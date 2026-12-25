@@ -624,8 +624,32 @@ ingestion.ChunkProcessors.Add(new EntityEnricher(nlp));
 
 [samples/StanzaSharp.Rag](samples/StanzaSharp.Rag/README.md) runs the whole path locally. It reads Markdown, stores the
 chunks in an in-memory vector store with all-MiniLM-L6-v2 embeddings (or multilingual E5 or KBLab's Swedish model, with
-`--model`), and then searches, filtered to the chunks that name an entity. The embedding model runs on StanzaSharp's
-managed transformer encoder, so the sample has no native library.
+`--model`), and then searches, filtered to the chunks that name an entity. The embeddings come from StanzaSharp.Embeddings
+(below), so the sample has no native library.
+
+### Sentence embeddings (Microsoft.Extensions.AI)
+
+The `StanzaSharp.Embeddings` package runs sentence-transformers models on StanzaSharp's managed transformer encoder, as a
+Microsoft.Extensions.AI `IEmbeddingGenerator<string, Embedding<float>>`. It needs no ONNX Runtime or other native library
+and works with Native AOT.
+
+- The vectors are within 1e-4 of sentence-transformers' float32 vectors (4.6e-7 or less on the test texts), with the
+  same token ids. They are bit-identical across batches, thread counts, concurrent callers and CPUs (x64, Arm64).
+- `SentenceEmbeddingModel` pins five models: all-MiniLM-L6-v2 (English), multilingual-e5-small, -base and -large (about
+  100 languages) and KBLab/sentence-bert-swedish-cased. `DownloadAsync` fetches them from Hugging Face at a pinned commit
+  and checks each file's SHA-256.
+- The generator embeds texts to store. `Queries` embeds questions, adding E5's `query: ` where the generator adds
+  `passage: `. `Tokenizer` counts tokens exactly as the encoder sees them, for `SentenceChunker`.
+
+```csharp
+await SentenceEmbeddingGenerator.DownloadAsync(SentenceEmbeddingModel.MultilingualE5Small, "models/multilingual-e5-small");
+using var embedder = SentenceEmbeddingGenerator.Load("models/multilingual-e5-small");
+var stored = await embedder.GenerateAsync(["The cold store opens in May."]);
+var question = await embedder.Queries.GenerateVectorAsync("When does the cold store open?");
+```
+
+Speed against ONNX Runtime on the same models: [docs/embedding-spike.md](docs/embedding-spike.md). The design is in
+[docs/embeddings-plan.md](docs/embeddings-plan.md).
 
 ### Language identification
 

@@ -52,10 +52,11 @@ src/StanzaSharp.{Tokenize,Mwt,Pos,Lemma,Constituency,Depparse,Ner,Sentiment,Core
 src/StanzaSharp                Pipeline facade (Pipeline, PipelineOptions, ModelDownloader, LanguageIdentifier, ...).
 src/StanzaSharp.DataIngestion  Microsoft.Extensions.DataIngestion (#233): SentenceChunker, EntityEnricher; own package.
 src/StanzaSharp.TasmanianDevil TasmanianDevil (PII, #234): NER recognizer, lemma normalizer, Swedish id numbers; own package.
+src/StanzaSharp.Embeddings     Sentence embeddings (#268): IEmbeddingGenerator on the managed encoder; own package.
 src/StanzaSharp.Tool           The `stanzasharp` .NET tool: download, compare, benchmark.
 samples/                       Cli (experiments), Benchmark (speed/memory; tools/benchmark.py is its Python twin),
                                Example (API tour), Rag (#233: Markdown → SentenceChunker → EntityEnricher →
-                               in-memory store, MiniLM on the managed encoder, #268), Masking (Swedish masking, #234: NER + Luhn-checked id/phone/e-mail/
+                               in-memory store, embeddings from StanzaSharp.Embeddings), Masking (Swedish masking, #234: NER + Luhn-checked id/phone/e-mail/
                                address patterns; MaskingTests), Subtitles (#267: SRT line breaks checked against
                                the dependency parse; SubtitlesTests), docker (standalone app on the published package).
 tests/StanzaSharp.Tests        xUnit; golden tests against Python Stanza output.
@@ -137,8 +138,8 @@ language or model, run `stanzasharp compare` against Python Stanza: it finds wha
   only where its one caller returns it. Build large GEMM inputs/outputs a chunk of rows at a time.
 - Hot per-step code (pool loops, LSTM steps, GEMM kernels, activations) is `[MethodImpl(AggressiveOptimization)]`.
 - Check the `CancellationToken` per time step and per GEMM block, outside dispose scopes or inside a `try/finally`.
-- `Gemm.Path` and `ManagedThreads.Count` are process-wide: only `Pipeline.Load`, `LanguageIdentifier.Load` and tests in
-  `ManagedKernelsCollection` set them.
+- `Gemm.Path` and `ManagedThreads.Count` are process-wide: only `Pipeline.Load`, `LanguageIdentifier.Load`,
+  `SentenceEmbeddingGenerator.Load` (the count) and tests in `ManagedKernelsCollection` set them.
 
 ## Thread safety and API rules
 
@@ -151,7 +152,8 @@ language or model, run `stanzasharp compare` against Python Stanza: it finds wha
   (DataIngestion's `SentenceChunker`, `EntityEnricher`; TasmanianDevil's `StanzaNerRecognizer`, `StanzaTokenNormalizer`,
   `SePersonnummerRecognizer`, `SeOrganisationsnummerRecognizer`, `SeStreetAddressRecognizer`, `SePostnummerRecognizer`,
   `SeBankgiroRecognizer`, `SePlusgiroRecognizer`, `SeBankAccountRecognizer`, `SeVehicleRegistrationRecognizer`,
-  `SeDateOfBirthRecognizer`).
+  `SeDateOfBirthRecognizer`; Embeddings' `SentenceEmbeddingGenerator`, `SentenceEmbeddingOptions`,
+  `SentenceEmbeddingModel`).
   New types default to `internal`; making one public is the owner's decision. Every public member needs an XML doc
   (CS1591 is an error in src/).
 - **API compatibility**: packing StanzaSharp or StanzaSharp.Cuda checks the public API against the last release
@@ -195,7 +197,8 @@ context), no `Type.GetType`/`Activator`/`MakeGenericType`/`Assembly.Load`/member
   line of `tools/ci-models.sh`, nowhere else. A new required CI job must also be added to branch protection (the
   owner's step). Keep paths forward-slash and file names case-exact; golden files are pinned binary/LF by
   `tests/golden/.gitattributes`. Details: docs/ci.md.
-- Dependabot auto-merges minor/patch updates; library dependencies the package exposes (Logging.Abstractions) and
+- Dependabot auto-merges minor/patch updates; library dependencies the packages expose (Logging.Abstractions;
+  Embeddings' AI.Abstractions and ML.Tokenizers) and
   TorchSharp/libtorch/StyleBro are excluded and moved by hand.
 
 ## Code style
