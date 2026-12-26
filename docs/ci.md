@@ -156,7 +156,7 @@ How `.github/workflows/` test and publish StanzaSharp, and the decisions behind 
     shards leave the class out (`SHARD_NIGHTLY`) and the no-skip checks exempt it; `embedding-models` (#268, owner's
     decision 2026-12-07) downloads `tools/ci-models.sh embedding-models` (multilingual-e5-base and -large, the Swedish
     sentence BERT: 3.9 GB, no cache) and runs `EmbeddingNightlyTests`, also in `SHARD_NIGHTLY` and exempted; `benchmark` calls benchmark.yml `quick` without
-    the avx512 jobs (`no_avx512`). Any failure comments on the open issue "Nightly run failed" (`report`, created if
+    the avx512 jobs (`no_avx512`). Any failure, or job cancelled by a timeout or for want of a runner, comments on the open issue "Nightly run failed" (`report`, created if
     missing; closed by a person). Never required; release.yml waits for main's push run only, so it never sees these.
   - `benchmark.yml` (owner's decision 2026-10-10): `workflow_dispatch` (inputs `lang`, `package`, `quick`) and
     `workflow_call` (nightly.yml), never on pushes/PRs, never required; free standard runners only (ubuntu-26.04, ubuntu-26.04-arm, windows-2025,

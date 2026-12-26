@@ -281,9 +281,11 @@ jobs:
       no_avx512: true
 
   # One open issue collects the failures: a comment per failed night with the run and its failed jobs.
+  # 'cancelled' counts too: a job that timed out or never got a runner (macOS, 2026-12-10..25) is cancelled, and makes
+  # the whole called workflow (ci, benchmark) 'cancelled', even with a failed job in it. A run a person cancels stays quiet.
   report:
     needs: [main-ci, ci, fuzz, languages, coref-models, embedding-models, benchmark]
-    if: ${{ always() && contains(needs.*.result, 'failure') }}
+    if: ${{ !cancelled() && (contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')) }}
     runs-on: ubuntu-26.04
     permissions:
       issues: write
