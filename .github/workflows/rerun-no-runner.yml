@@ -1,0 +1,36 @@
+name: Re-run jobs without a runner
+
+# Every hour: re-runs the failed jobs of a CI or Nightly run whose only problem was that GitHub had no runner for a job
+# (macOS; owner's decision, 2026-12-26). Up to five attempts, one an hour at most; a run with any other failure stays
+# red. The rules are in tools/rerun-no-runner.sh and docs/ci.md. A schedule rather than `on: workflow_run`, as the wait
+# is wanted (capacity comes back later) and doesn't occupy a runner. Never a required check.
+on:
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Only say what would be re-run
+        type: boolean
+        default: false
+
+concurrency:
+  group: rerun-no-runner
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  actions: write # re-run
+  checks: read # the annotation that says no runner took the job
+
+jobs:
+  rerun:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - run: tools/rerun-no-runner.sh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DRY_RUN: ${{ inputs.dry_run && '1' || '' }}

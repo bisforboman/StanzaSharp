@@ -171,6 +171,15 @@ How `.github/workflows/` test and publish StanzaSharp, and the decisions behind 
     `requirements-embedding.txt`), runs `tools/embedding_spike.py` and `StanzaSharp.Benchmark embedding-spike` (managed
     and ONNX Runtime; batch 32, batch 1, one thread), and prints the managed vectors' sha256; `embedding-compare`
     compares those vectors' bits across the runners. Results: docs/embedding-spike.md.
+  - `rerun-no-runner.yml` (owner's decision, 2026-12-26): hourly (and `workflow_dispatch`, with `dry_run`) runs
+    `tools/rerun-no-runner.sh`. From 2026-12-10 macOS jobs were often cancelled before their first step ("The job was not
+    acquired by Runner", GitHub capacity), which failed most nightlies and main's CI with every test green. The script
+    re-runs a CI or Nightly run's failed jobs when each job that didn't pass is such a job, or the aggregate `golden` or
+    `cross-os (<os>)` over it; anything else (a failed test, a timeout, a lost runner) leaves the run red. Only the newest
+    run of a workflow, event and branch in the last 24 hours (re-running an older one would cancel the newest: they
+    share a concurrency group), for a pull request only its current commit while open, and at most five attempts. Each
+    nightly attempt that fails again comments on "Nightly run failed", and a person still closes that issue. The other
+    choice was fewer macOS shards at once: fewer misses, but slower.
   - `vulnerable-packages.yml` (owner's decision, 2026-11-06; docs/decisions/packaging-and-releases.md): Mondays 04:17
     UTC on main, and `workflow_dispatch`; never required. Every restore already fails on a vulnerable package (NU1901-NU1904
     are errors in Directory.Build.props); this run catches advisories published after the last merge. It restores
