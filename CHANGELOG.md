@@ -3,25 +3,75 @@
 All notable changes to the `StanzaSharp` NuGet package. Versions follow [Semantic Versioning](https://semver.org/);
 before 1.0, minor versions may change the public API.
 
-Output is verified against Python Stanza 1.15.0 and its English models (`ModelDownloader.StanzaVersion`).
+Output is verified against Python Stanza 1.15.1 and its English models (`ModelDownloader.StanzaVersion`).
 
 Unreleased changes are one file each under [`changes/`](changes/README.md), so pull requests don't conflict here;
 a release folds them in (`python tools/changelog.py release X.Y.Z`).
 
-## [1.17.1] - 2026-11-16
+## [1.18.0] - 2026-12-27
 
 ### Added
+- Coreference in Spanish and French (`Language = "es"` or `"fr"` with `Processor.Coref`): Stanza's multilingual
+  `udcoref_xlm-roberta-lora`, the same model as English's and German's, on both backends.
+- New package StanzaSharp.Embeddings (#268): local sentence embeddings as a Microsoft.Extensions.AI
+  `IEmbeddingGenerator<string, Embedding<float>>`, on the managed transformer encoder, with no native library and Native
+  AOT-compatible. `SentenceEmbeddingGenerator` loads a sentence-transformers directory (BERT or XLM-RoBERTa, WordPiece or
+  Unigram, mean pooling, optional normalization). Its vectors are within 1e-4 of sentence-transformers' float32 vectors
+  (4.6e-7 or less on the test texts) and bit-identical across batches, threads and CPUs. `Queries` embeds questions
+  with the query prefix (E5's `query: `), and `Tokenizer` counts tokens for `SentenceChunker`.
+  `SentenceEmbeddingModel` pins five models (all-MiniLM-L6-v2, multilingual-e5-small/-base/-large,
+  KBLab/sentence-bert-swedish-cased), which `DownloadAsync` fetches from Hugging Face, checking each file's SHA-256.
 - `samples/StanzaSharp.Subtitles`: reads tagged text (MuST-Cinema's `<eol>`/`<eob>`) besides SRT, and `--measure`
   compares a file's own line breaks with midpoint breaks; on MuST-Cinema's English Amara test set (`measure.sh`) it
   flags 10.4% of the human breaks and 41.4% of the midpoint ones (#267).
 
 ### Changed
+- The managed backend's transformer encoder computes attention's exponentials with its own vectorized exp instead of
+  the C runtime's: the encoder is about 10% faster on one thread (MiniLM), and attention no longer depends on the
+  platform's libm. The results stay within the score tolerances; on the test texts no output changed.
+- The managed backend's transformer encoder (the `default_accurate` package, `_electra-large` models, coref) runs its
+  GELU and attention faster and gives the same results: ELECTRA-large's encoder takes about 11% less time.
 - `samples/StanzaSharp.Rag` takes `--model`: all-MiniLM-L6-v2 (the default), multilingual-e5-small, multilingual-e5-base
   or KBLab's sentence-bert-swedish-cased, each on the managed encoder with sentence-transformers' vectors. It now sizes
   and encodes with StanzaSharp's own tokenizers, whose ids are transformers'; Microsoft.ML.Tokenizers' `BertTokenizer`
   differed on some words, so the sample's scores moved slightly.
+- `stanzasharp download` now fetches Stanford's re-uploaded English pos (`combined_charlm`, `combined_nocharlm`,
+  `combined_electra-large`) and lemma (`combined_charlm`, `combined_nocharlm`) models and German lemma models
+  (`combined_charlm`, `combined_nocharlm`), pinned at their new commits (en `03960e98`, de `e7acb8e5`) with new
+  SHA-256s. Re-run `stanzasharp download` to update (it replaces only the changed files; older copies fail
+  `VerifyChecksums`). Annotations move with the models, as they do in Stanza 1.15.1 with today's models: on the golden
+  texts about 2.2% of English UPOS, 1.4% of lemmas and 1.7% of heads (default_fast about 3%), and 1.3% of German lemmas
+  (German UPOS unchanged). NER and sentiment are unchanged; coref finds the same mentions (four chains choose another
+  representative). English `lemma=combined_charlm`'s contextual classifiers are retrained (`'s`, `her`; one of their 35
+  decisions on the test texts changed). Every other language keeps its models.
+- StanzaSharp.TasmanianDevil's Swedish recognizers follow the public specifications more closely, each rule cited from
+  Skatteverket's descriptions, the statutes or Bankgirot's "Bankernas kontonummer". `SePersonnummerRecognizer` accepts
+  only real dates (no 30 February; 29 February only in a leap year). `SeBankAccountRecognizer` no longer checks the fifth
+  digit of Swedbank's five-digit clearing numbers, and accepts Plusgirot and Swedbank 8xxx accounts of up to ten digits.
+- StanzaSharp now follows Python Stanza 1.15.1 (was 1.15.0), with the same models: `stanzasharp compare` and `benchmark`
+  run against `pip install stanza==1.15.1`, and every golden test was regenerated with it. Two outputs move with it. A
+  coreference chain's representative text (`CorefChain.RepresentativeText`) keeps the text's own spacing (`$4.50`,
+  `HARBORVIEW, Ore.`; was `$ 4.50`, `HARBORVIEW , Ore.`). The contextual lemma classifiers of English
+  `lemma=combined_charlm` (`'s`, `her`) no longer read past each sentence's end, so their scores no longer depend on the
+  other sentences in the document (they moved by up to 0.06; none of the 33 decisions on the test texts changed). Stanza
+  1.15.1's lemma result cache is not ported: StanzaSharp lemmatizes every word in every call, with the same lemmas.
+- StanzaSharp.TasmanianDevil uses TasmanianDevil 0.4.0 (was 0.3.0), whose API and detection changed: see
+  [its changelog](https://github.com/filipw/tasmaniandevil/blob/main/CHANGELOG.md). `AnonymizerEngine.Anonymize` no
+  longer takes a conflict-resolution strategy: with `PersonPlaceholders`, pass `mergeEntitiesWithSpaces: false`.
+  `StanzaTokenNormalizer.Tokenize` returns words only (no punctuation; tokens split at punctuation and at a change of
+  letter case), and it has the new `Fold`. A context word is found inside a longer word only from five letters, so the
+  Swedish recognizers no longer take `bild`, `mobil` or `sport` as context for a plate or postal code; compounds such as
+  `tjänstebil`, `hyrbil` and `bostadsort`, and `bgnr` and `pgnr`, are now context words of their own. A personnummer
+  written with an en dash is found.
 
 ### Fixed
+- The lemmatizer no longer returns a runaway lemma when its seq2seq model never ends a word: a prediction as long as the
+  model's `max_dec_len` falls back to the word, as in Stanza 1.15.1 (English `lemma=combined_charlm` lemmatized
+  `19,250,000` as `1925` followed by 46 zeros, `atis` a URL as `Tttps:/weutoutout...`, German `default` cut a 65-letter
+  compound at 50 letters). Contextual lemma classifiers no longer throw on a part-of-speech tag they
+  never saw (only possible with pretagged non-UD tags); they read it as unknown, like Stanza 1.15.1.
+- `.pt` loading: a model file reached through a symbolic link failed to load ("compressed or larger than the file"),
+  as the link's own length was taken for the file's.
 - RoBERTa and XLM-RoBERTa transformers (both backends): a sentence holding the text `<pad>` gave every later piece the
   wrong position row, so its hidden states differed from transformers'. The pad piece now has row `pad_token_id` and is
   not counted, as in transformers' `create_position_ids_from_input_ids`.
