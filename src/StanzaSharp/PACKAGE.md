@@ -11,7 +11,7 @@
 - sentence sentiment (negative, neutral, positive)
 
 It runs Stanza's own pretrained models in plain .NET code, with no Python and no native libraries. The output is
-identical to Python Stanza 1.15.0 on its golden test data (845 English and 181 German sentences, about 10 in each other
+identical to Python Stanza 1.15.1 on its golden test data (845 English and 181 German sentences, about 10 in each other
 language), on Linux, Windows and
 macOS, x64 and Arm64;
 [how that is checked](https://github.com/bisforboman/StanzaSharp/blob/main/docs/verification.md).
@@ -98,7 +98,7 @@ stanzasharp download models/stanza/en --processors tokenize,mwt,pos,lemma   # --
 stanzasharp download --lang de                                              # German, into models/stanza/de
 ```
 
-**Check it yourself:** `stanzasharp compare my-text.txt` runs Python Stanza 1.15.0 (`pip install stanza==1.15.0`) and
+**Check it yourself:** `stanzasharp compare my-text.txt` runs Python Stanza 1.15.1 (`pip install stanza==1.15.1`) and
 StanzaSharp on your text with the same model files and reports whether the CoNLL-U output is identical, or shows the
 first difference, with both sides' timings. `stanzasharp benchmark` times StanzaSharp (and Python Stanza, if installed)
 on a built-in text on your machine and prints a shareable Markdown block with the hardware and both sides' results.

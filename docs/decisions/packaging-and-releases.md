@@ -438,6 +438,11 @@ Packages, the public API, downloads, versions and the release process, with the 
   Trusted Publishing (`NuGet/login@v1`, repo variable `NUGET_USER`), and only then creates the tag on that commit
   and the GitHub release (`gh release create --target`; a prerelease if the version has `-`). Never push release
   tags by hand. A failed publish is retried by re-running the run; `--skip-duplicate` keeps already-pushed packages.
+  - 1.17.1 was never published: its CHANGELOG PR merged on 2026-11-16, but the `release` environment's approval was not
+    given and the job expired after GitHub's 30 days (2026-12-16; "The deployment was rejected or didn't satisfy other
+    protection rules"). Its entries went into 1.18.0 and its heading was removed (owner's decision, 2026-12-27), so
+    `tools/changelog.py`, which takes the newest heading for the last release, kept the API baseline at 1.17.0. After a
+    CHANGELOG PR merges, check that the version reaches nuget.org.
   - Environment `prerelease` is for versions with `-`; `release` (approval required) for the rest. Both allow
     deployments from branch `main`.
   - One-time setup, done 2026-10-06:
