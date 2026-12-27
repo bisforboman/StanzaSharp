@@ -77,8 +77,9 @@ internal sealed class Unigram : ITransformerTokenizer
         if (root.TryGetProperty("normalizer", out var norm) && norm.ValueKind != JsonValueKind.Null)
         {
             var parts = Text(norm, "type") == "Sequence" ? [.. norm.GetProperty("normalizers").EnumerateArray()] : new[] { norm };
-            converted = parts.Length == 2 && Text(parts[1], "type") == "Replace" && Text(parts[1], "content") == " "
-                && parts[1].TryGetProperty("pattern", out var pattern) && Text(pattern, "Regex") == " {2,}";
+            var replace = parts[^1];
+            converted = (parts.Length == 2 || (parts.Length == 3 && Text(parts[1], "type") == "Strip")) && Text(replace, "type") == "Replace"
+                && Text(replace, "content") is " " or "▁" && replace.TryGetProperty("pattern", out var pattern) && Text(pattern, "Regex") == " {2,}";
             normalizer = Text(parts[0], "type") == "Precompiled" && (parts.Length == 1 || converted)
                 ? Precompiled.Load(Convert.FromBase64String(Text(parts[0], "precompiled_charsmap") ?? ""), tokenizerJson)
                 : throw new InvalidDataException($"{tokenizerJson}: normalizer {Text(norm, "type")}; StanzaSharp's Unigram supports Precompiled, alone or "
