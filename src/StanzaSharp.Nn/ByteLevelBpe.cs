@@ -22,7 +22,8 @@ internal interface ITransformerTokenizer
 /// pre-tokenizer checks U+0020 only), is split by GPT-2's pattern
 /// (<c>'s|'t|'re|'ve|'m|'ll|'d| ?\p{L}+| ?\p{N}+| ?[^\s\p{L}\p{N}]+|\s+(?!\S)|\s+</c>, scanned here by code point rather than
 /// run as a .NET regex, which would see a non-BMP letter as two surrogates), turned into the byte-to-unicode alphabet
-/// and merged by rank (lowest first, leftmost on a tie, like the library's BPE without dropout).
+/// and merged by rank (lowest first, leftmost on a tie, like the library's BPE without dropout). A symbol the vocabulary
+/// lacks is left out before merging (the library's BPE without an <c>unk_token</c>).
 /// </summary>
 internal sealed class ByteLevelBpe : ITransformerTokenizer
 {
@@ -65,7 +66,15 @@ internal sealed class ByteLevelBpe : ITransformerTokenizer
             throw new InvalidDataException($"{tokenizerJson}: a BPE model with options StanzaSharp doesn't support (dropout, byte fallback, prefixes, ignore_merges)");
         }
 
+        // transformers' RobertaTokenizer (5.20.1) takes only the vocabulary and merges from the file and builds ByteLevel
+        // itself, so robbert-2023-dutch-large's Whitespace + ByteLevel + Punctuation runs as ByteLevel alone too.
         var pre = root.GetProperty("pre_tokenizer");
+        if (Text(pre, "type") == "Sequence" && pre.GetProperty("pretokenizers") is { ValueKind: JsonValueKind.Array } steps && steps.GetArrayLength() == 3
+            && Text(steps[0], "type") == "Whitespace" && Text(steps[1], "type") == "ByteLevel" && Text(steps[2], "type") == "Punctuation")
+        {
+            pre = steps[1];
+        }
+
         var post = root.GetProperty("post_processor");
         if ((root.TryGetProperty("normalizer", out var normalizer) && normalizer.ValueKind != JsonValueKind.Null) || Text(pre, "type") != "ByteLevel"
             || (pre.TryGetProperty("use_regex", out var regex) && regex.ValueKind == JsonValueKind.False) || Text(post, "type") != "RobertaProcessing")
@@ -249,7 +258,13 @@ internal sealed class ByteLevelBpe : ITransformerTokenizer
     {
         var symbols = new List<string>();
         foreach (var r in piece.EnumerateRunes())
-            symbols.Add(r.ToString());
+        {
+            // The library's BPE without an unk_token leaves a symbol the vocabulary lacks out before merging (robbert-2023-dutch-large
+            // has no symbol for some bytes, e.g. of Cyrillic letters), so its neighbours can merge.
+            if (_vocab.ContainsKey(r.ToString()))
+                symbols.Add(r.ToString());
+        }
+
         while (symbols.Count > 1)
         {
             int best = -1, bestRank = int.MaxValue;

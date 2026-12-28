@@ -28,6 +28,12 @@ What StanzaSharp ports and supports, with the owner's decisions behind each part
   makes Dutch's default `combined`, and Stanford's resources.json followed with a re-upload (2026-11-11/12: a new
   `combined` package without MWT), but the pinned `nl` commit and its resources.json entry keep `alpino`, and so does
   StanzaSharp for now. `compare` runs Stanza with the shipped resources.json, so both sides use `alpino`.
+  `default_accurate` for es, it, pt, fr and nl (owner's decision, 2026-12-28: all five, nightly only like their other
+  packages; docs/checkpoint-findings.md, "default_accurate (es, it, pt, fr, nl)"): `compare` matched Stanza byte for byte on
+  the golden texts and on 700 to 850 words of the hard validation texts per language. es, it and pt needed only their
+  `Transformers` entries; fr CamemBERT's names in the loader, nl a BPE vocabulary that lacks some bytes' symbols.
+  camembert-large's page states no licence (camembert-base: MIT): StanzaSharp only downloads it and the README says so.
+  pt's BERTimbau has no `model_max_length`, so the KB-BERT rule below holds for it: over 512 pieces StanzaSharp throws.
   The sweep (2026-10-30; owner's decisions: the zero-code languages first, then a PR per fix group; nightly all of them,
   a batch at a time; the sweep's short texts as golden): every other Stanza language's `default` through `compare`. 79
   matched byte for byte and ship with `default` only (`Pipeline.DefaultOnly`; their text 2–3 sentences, the historical
@@ -346,7 +352,13 @@ What StanzaSharp ports and supports, with the owner's decisions behind each part
     x64 machine TorchSharp gives −0.0242 and managed −0.0210, with 207 of the text's 343 rows in another top-k order than
     torch's and start scores up to 0.36 from Stanza's. The nightly of 2026-11-09 went positive there on TorchSharp, adding a
     singleton "three dots", where the same commit had passed the night before, so the x64 runners' libtorch bits evidently
-    still differ here despite `ATEN_CPU_CAPABILITY=default`, and a TorchSharp near-tie can show on some nights only. Stanza's
+    still differ here despite `ATEN_CPU_CAPABILITY=default`, and a TorchSharp near-tie can show on some nights only. A fourth
+    (owner's sign-off, 2026-12-28; reported in #279): gum-speakers on validation_news, sentence 42 ("Parents who spoke at the
+    meeting were divided."), TorchSharp, the singleton "the meeting". Start vs dummy of "meeting" on one x64 machine: Stanza
+    +0.0172, TorchSharp −0.1950, managed +0.0224; with `ATEN_CPU_CAPABILITY=default MKL_CBWR=COMPATIBLE,STRICT`: Stanza
+    −0.3753, TorchSharp +0.2058, managed +0.0224. So Python Stanza flips it on its own with the CPU kernels. Every run has the
+    same 50 candidates, in another order (225 of 973 rows). Over the 39 model × text pairs the same setting flips one other
+    of Stanza's own decisions, gum-nospeakers' "int" above (−0.0299 against +0.0365). Stanza's
     own decisions with a margin below 0.05 over the 13 texts: 11 for gum-nospeakers, 18 for gum-speakers and over 20 for
     ontonotes-singletons, some under 0.001, and they hold on both backends. A small margin alone doesn't make a flip; a large
     drift in that word's start score does, as here (a sentence of many "." words).

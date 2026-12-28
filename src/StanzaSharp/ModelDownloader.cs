@@ -318,6 +318,42 @@ public static class ModelDownloader
             ("pytorch_model.bin", "47169398946aa3e4652b78f790f68e00c12ed184e7de3d7d42e655a658e6987e"),
         ]),
 
+        ["camembert/camembert-large"] = ("c6e4955c7654931d38dd1b103e8a83fc69e46b53",
+        [
+            ("config.json", "d2f14f6c892382c3e93ec2292c3811fa91697b52e52a9528b3f033d09dc26447"),
+            ("pytorch_model.bin", "f58957621e8dd659943d030fa5de02abb273d20304ce3a69be8b290642f49a19"),
+            ("tokenizer.json", "f9dc22cbef6c92ee47f748279261470a3b830e225749b67ce673fd72ec25a523"),
+            ("tokenizer_config.json", "27d7b4cc8d04e1f58d7bd569919245ec3bc2d388c60948f06f8a3ba3b0635751"),
+        ]),
+        ["bertin-project/bertin-roberta-base-spanish"] = ("72b7e584ff8552880b39045a8bb80d86dcc27672",
+        [
+            ("config.json", "e97486c5f7dcd47c137eef06b06efb315c8defbe0049406937769226bb6752d3"),
+            ("pytorch_model.bin", "84f20e57e59afca5201e92ded653780bfbae23de5d29578f30e09fed28ea0461"),
+            ("tokenizer.json", "6aeb1e2e8f346dd0970c80f914794b3c3d799f120c4d44f1536c351aceadecc4"),
+            ("tokenizer_config.json", "5858b6206220ad77f7e7075a4f4e56ad3fe47f6f17fc7d4126432735a4680f12"),
+        ]),
+        ["dbmdz/electra-base-italian-xxl-cased-discriminator"] = ("c6d38915b86f51db0ba5d2a2c150b01c2289c8e7",
+        [
+            ("config.json", "b19b51858bdada3d52938ab249f7807dc84a453ff6b66ce90f48fa58928b3f2a"),
+            ("pytorch_model.bin", "389aa2607100e468326629146b6122d4ed51892b7f3415f6eb1d4f2be4f972bb"),
+            ("tokenizer_config.json", "4c052d60b505817149a29e88c5292d7779ddecfadbfc6208729e61403ec558ba"),
+            ("vocab.txt", "873dbed1150738ae871995b5fc7ed04e7a3f5be0cb496c0219df4d3efa51e6d0"),
+        ]),
+        ["neuralmind/bert-large-portuguese-cased"] = ("aa302f6ea73b759f7df9cad58bd272127b67ec28",
+        [
+            ("config.json", "670aecb8e7db8f75e68a880b157bfad0118c017a1f2592bab7fbe1a4ce379328"),
+            ("pytorch_model.bin", "48f211712fdad2263e35c368b0ec79ad635c2df0acb275152e0f7cbd165bb7ca"),
+            ("tokenizer_config.json", "2020b6957cafcfae394cdbe287fefe26c1b180144851f30d0923a5e468d41482"),
+            ("vocab.txt", "69c28584c67a0e5018f85ca734aa272cc38e26b5dd0d33fffa28059299f21707"),
+        ]),
+        ["DTAI-KULeuven/robbert-2023-dutch-large"] = ("e6de573eb5e0d125588808ad18699ad0a86ff963",
+        [
+            ("config.json", "e19406edc390e962a289d7084bd7aa7a00b8b76218fa3890810f09c66a72099e"),
+            ("pytorch_model.bin", "db4118175f1ec2d7bab2d2da17ecf3b08f48dd7426a0843efa72b9aa42b9b9e3"),
+            ("tokenizer.json", "5f827ddfba44a02bdac4a8619166ee5cef80bf420396729ca373bd5612edc2d6"),
+            ("tokenizer_config.json", "3a40c2212f1f261462a4604781d1c8984090a7d9467ff6f3ad6d945d4d76ca64"),
+        ]),
+
         // Odia's default tagger and parser (odtb_muril-large-cased): BERT (cased) with a vocab.txt WordPiece and no
         // model_max_length in tokenizer_config.json (Stanza's update_max_length sets 512).
         ["google/muril-large-cased"] = ("ace319f0d17524297957e249aff028b0b7357ab5",

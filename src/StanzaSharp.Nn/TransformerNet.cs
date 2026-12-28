@@ -40,13 +40,13 @@ internal sealed record TransformerConfig(int Hidden, int Heads, int Layers, int 
         // layer_norm_eps to 1e-12 (google/muril-large-cased's has none);
         // only ElectraConfig has an embedding_size (BERT's and RoBERTa's embeddings are hidden_size wide).
         var type = Text("model_type");
-        bool roberta = type is "roberta" or "xlm-roberta"; // XLMRobertaModel is RobertaModel with another vocabulary
-        if (type is not ("electra" or "bert" or "roberta" or "xlm-roberta") || Text("hidden_act") != "gelu"
+        bool roberta = type is "roberta" or "xlm-roberta" or "camembert"; // XLMRobertaModel and CamembertModel are RobertaModel with other vocabularies
+        if (type is not ("electra" or "bert" or "roberta" or "xlm-roberta" or "camembert") || Text("hidden_act") != "gelu"
             || (c["position_embedding_type"]?.GetValue<string>() ?? "absolute") != "absolute"
             || (type == "electra" && Int("embedding_size") != Int("hidden_size")))
         {
             throw new InvalidDataException($"{configJson}: an architecture StanzaSharp doesn't support (ElectraModel with embedding_size = hidden_size, "
-                + "BertModel, RobertaModel or XLMRobertaModel; exact GELU, absolute positions)");
+                + "BertModel, RobertaModel, XLMRobertaModel or CamembertModel; exact GELU, absolute positions)");
         }
 
         int hidden = Int("hidden_size"), heads = Int("num_attention_heads");

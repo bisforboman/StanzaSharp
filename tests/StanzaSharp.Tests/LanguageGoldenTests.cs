@@ -100,18 +100,26 @@ public class LanguageGoldenTests(ITestOutputHelper output)
     [SwedishKbBertTheory]
     [InlineData(false)]
     [InlineData(true)]
-    public void SwedishKbBert_SentenceOverItsPositions_Throws(bool managed)
+    public void SwedishKbBert_SentenceOverItsPositions_Throws(bool managed) => AssertThrowsOverItsPositions("sv", "och", "Det här går bra.", managed);
+
+    /// <summary>BERTimbau's tokenizer has no model_max_length either (Portuguese default_accurate).</summary>
+    [PortugueseBertimbauTheory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void PortugueseBertimbau_SentenceOverItsPositions_Throws(bool managed) => AssertThrowsOverItsPositions("pt", "casa", "Tudo vai bem.", managed);
+
+    private static void AssertThrowsOverItsPositions(string lang, string word, string sentence, bool managed)
     {
-        using var nlp = Pipeline.Load(Repo.ModelsFor("sv"), new PipelineOptions
+        using var nlp = Pipeline.Load(Repo.ModelsFor(lang), new PipelineOptions
         {
-            Language = "sv",
+            Language = lang,
             Package = "default_accurate",
-            Processors = "tokenize,pos",
+            Processors = lang == "pt" ? "tokenize,mwt,pos" : "tokenize,pos",
             Backend = Repo.PipelineBackendFor(managed),
         });
-        var ex = Assert.Throws<ArgumentException>(() => nlp.Process(string.Join(' ', Enumerable.Repeat("och", 600)) + " ."));
+        var ex = Assert.Throws<ArgumentException>(() => nlp.Process(string.Join(' ', Enumerable.Repeat(word, 600)) + " ."));
         Assert.Contains("512 positions", ex.Message);
-        Assert.Single(nlp.Process("Det här går bra.").Sentences); // the pipeline still runs after the throw
+        Assert.Single(nlp.Process(sentence).Sentences); // the pipeline still runs after the throw
     }
 
     /// <summary>
@@ -187,6 +195,20 @@ public sealed class LanguageChoiceDataAttribute : Xunit.Sdk.DataAttribute
         _present.Length == 0
             ? [["none", "none", true]]
             : _present.SelectMany(c => new[] { false, true }.Select(managed => new object[] { c.Lang, c.Name, managed }));
+}
+
+/// <summary>Skips unless Portuguese default_accurate's models and neuralmind/bert-large-portuguese-cased are in models/stanza/pt.</summary>
+public sealed class PortugueseBertimbauTheoryAttribute : TheoryAttribute
+{
+    public PortugueseBertimbauTheoryAttribute()
+    {
+        var models = Repo.ModelsFor("pt");
+        var missing = new[] { Path.Combine(models, "pos", "bosque_bertimbau.pt"),
+            Path.Combine(ModelDownloader.TransformerDirectory(models, "neuralmind/bert-large-portuguese-cased"), "pytorch_model.bin"), }
+            .FirstOrDefault(f => !File.Exists(f));
+        if (missing != null)
+            Skip = $"{missing} not found; run stanzasharp download models/stanza/pt --lang pt --package default_accurate";
+    }
 }
 
 /// <summary>Skips unless Swedish default_accurate's models and KBLab/bert-base-swedish-cased are in models/stanza/sv.</summary>

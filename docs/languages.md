@@ -30,14 +30,14 @@ those of the language's `default` package, in Stanza's order.
 | Croatian | `hr` | default | tokenize, pos, lemma, depparse |  |
 | Czech | `cs` | default | tokenize, mwt, pos, lemma, depparse |  |
 | Danish | `da` | default | tokenize, pos, lemma, depparse, ner, constituency | `ddt` |
-| Dutch | `nl` | default, default_fast | tokenize, mwt, pos, lemma, depparse, ner | `conll02` |
+| Dutch | `nl` | default, default_accurate, default_fast | tokenize, mwt, pos, lemma, depparse, ner | `conll02` |
 | Egyptian | `egy` | default | tokenize, mwt, pos, lemma, depparse |  |
 | English | `en` | default, default_fast, default_accurate, treebank packages | tokenize, mwt, pos, lemma, depparse, ner, sentiment, constituency | `ontonotes-ww-multi_charlm` |
 | Erzya | `myv` | default | tokenize, mwt, pos, lemma, depparse |  |
 | Estonian | `et` | default | tokenize, mwt, pos, lemma, depparse |  |
 | Faroese | `fo` | default | tokenize, mwt, pos, lemma, depparse |  |
 | Finnish | `fi` | default | tokenize, mwt, pos, lemma, depparse, ner | `turku` |
-| French | `fr` | default, default_fast | tokenize, mwt, pos, lemma, depparse, ner | `wikinergold_charlm` |
+| French | `fr` | default, default_accurate, default_fast | tokenize, mwt, pos, lemma, depparse, ner | `wikinergold_charlm` |
 | Galician | `gl` | default | tokenize, mwt, pos, lemma, depparse |  |
 | Georgian | `ka` | default | tokenize, mwt, pos, lemma, depparse |  |
 | German | `de` | default, default_fast, default_accurate, treebank packages | tokenize, mwt, pos, lemma, depparse, ner, sentiment, constituency | `germeval2014_charlm` |
@@ -49,7 +49,7 @@ those of the language's `default` package, in Stanza's order.
 | Icelandic | `is` | default | tokenize, mwt, pos, lemma, depparse |  |
 | Indonesian | `id` | default | tokenize, mwt, pos, lemma, depparse, constituency |  |
 | Irish | `ga` | default | tokenize, pos, lemma, depparse |  |
-| Italian | `it` | default, default_fast | tokenize, mwt, pos, lemma, depparse, ner, constituency | `fbk` |
+| Italian | `it` | default, default_accurate, default_fast | tokenize, mwt, pos, lemma, depparse, ner, constituency | `fbk` |
 | Japanese | `ja` | default | tokenize, pos, lemma, depparse, ner, constituency | `gsd` |
 | Kazakh | `kk` | default | tokenize, mwt, pos, lemma, depparse, ner | `kazNERD` |
 | Khoekhoe | `naq` | default | tokenize, mwt, pos, lemma, depparse |  |
@@ -84,7 +84,7 @@ those of the language's `default` package, in Stanza's order.
 | Persian | `fa` | default | tokenize, mwt, pos, lemma, depparse, ner | `arman` |
 | Polish | `pl` | default | tokenize, mwt, pos, lemma, depparse, ner | `nkjp` |
 | Pomak | `qpm` | default | tokenize, pos, lemma, depparse |  |
-| Portuguese | `pt` | default, default_fast | tokenize, mwt, pos, lemma, depparse, constituency |  |
+| Portuguese | `pt` | default, default_accurate, default_fast | tokenize, mwt, pos, lemma, depparse, constituency |  |
 | Punjabi | `pa` | default | tokenize, pos, lemma, depparse |  |
 | Romanian | `ro` | default | tokenize, pos, lemma, depparse |  |
 | Russian | `ru` | default | tokenize, pos, lemma, depparse, ner | `wikiner` |
@@ -98,7 +98,7 @@ those of the language's `default` package, in Stanza's order.
 | Slovenian | `sl` | default | tokenize, pos, lemma, depparse, ner | `uner-ssj_nocharlm` |
 | Sorani | `ckb` | default | tokenize, mwt, pos, lemma, depparse |  |
 | Southern Kurdish | `sdh` | default | tokenize, mwt, pos, lemma, depparse |  |
-| Spanish | `es` | default | tokenize, mwt, pos, lemma, depparse, ner, sentiment, constituency | `conll02` |
+| Spanish | `es` | default, default_accurate | tokenize, mwt, pos, lemma, depparse, ner, sentiment, constituency | `conll02` |
 | Swedish | `sv` | default, default_accurate, default_fast, lines, talbanken | tokenize, pos, lemma, depparse, ner | `suc3shuffle` |
 | Tamil | `ta` | default | tokenize, mwt, pos, lemma, depparse |  |
 | Telugu | `te` | default | tokenize, pos, lemma, depparse, ner | `ilner_charlm` |

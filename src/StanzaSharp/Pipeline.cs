@@ -48,7 +48,8 @@ public sealed class Pipeline : IDisposable
     // _charlm tokenizer and lemmatizer and google/electra-large-discriminator (Transformers); the treebank packages
     // tokenize to depparse only (combined has default's models, eslspok no mwt and the identity lemmatizer, the biomedical
     // craft, genia and mimic no mwt and their own word vectors). German: default_fast keeps ner and sentiment's charlm
-    // models; default_accurate is on german-nlp-group/electra-base-german-uncased.
+    // models; default_accurate is on german-nlp-group/electra-base-german-uncased. The others' default_accurate read the
+    // transformers of Transformers.
     internal static readonly Dictionary<string, string[]> SupportedPackages = new Dictionary<string, string[]>
     {
         [English] =
@@ -57,11 +58,11 @@ public sealed class Pipeline : IDisposable
             "combined", "ewt", "gum", "lines", "partut", "atis", "childes", "eslspok", "craft", "genia", "mimic",
         ],
         ["de"] = [DefaultPackage, "default_fast", "default_accurate", "combined", "gsd", "hdt"],
-        ["es"] = [DefaultPackage], // default_fast once Stanford fixes its truncated depparse/combined_nocharlm.pt (uploaded 2026-10-27)
-        ["fr"] = [DefaultPackage, "default_fast"],
-        ["it"] = [DefaultPackage, "default_fast"],
-        ["pt"] = [DefaultPackage, "default_fast"],
-        ["nl"] = [DefaultPackage, "default_fast"],
+        ["es"] = [DefaultPackage, "default_accurate"], // default_fast once Stanford fixes its truncated depparse/combined_nocharlm.pt (uploaded 2026-10-27)
+        ["fr"] = [DefaultPackage, "default_fast", "default_accurate"],
+        ["it"] = [DefaultPackage, "default_fast", "default_accurate"],
+        ["pt"] = [DefaultPackage, "default_fast", "default_accurate"],
+        ["nl"] = [DefaultPackage, "default_fast", "default_accurate"],
         ["sv"] = [DefaultPackage, "default_fast", "default_accurate", "lines", "talbanken"],
     }.Concat(DefaultOnly.Select(l => KeyValuePair.Create(l, new[] { DefaultPackage }))).ToDictionary();
 
@@ -255,14 +256,44 @@ public sealed class Pipeline : IDisposable
             ["sentiment/sb10k_dbmdz-bert-german-cased"] = "dbmdz/bert-base-german-cased", // LoRA adapters
             ["coref/" + CorefModel] = XlmRoberta, // with its LoRA adapters
         },
-        ["es"] = new() { ["coref/" + CorefModel] = XlmRoberta },
-        ["fr"] = new() { ["coref/" + CorefModel] = XlmRoberta },
+        ["es"] = new()
+        {
+            ["coref/" + CorefModel] = XlmRoberta,
+            ["pos/combined_bertin-roberta"] = Bertin,
+            ["depparse/combined_bertin-roberta"] = Bertin,
+            ["sentiment/tass2020_bertin-roberta"] = Bertin,
+            ["constituency/combined_bertin-roberta"] = Bertin,
+        },
+        ["fr"] = new()
+        {
+            ["coref/" + CorefModel] = XlmRoberta,
+            ["pos/combined_camembert-large"] = Camembert,
+            ["depparse/combined_camembert-large"] = Camembert,
+            ["ner/wikinergold_camembert-large"] = Camembert,
+        },
         ["sv"] = new()
         {
             ["pos/talbanken_kb-swedish-bert"] = KbBert,
             ["depparse/talbanken_kb-swedish-bert"] = KbBert,
             ["pos/lines_kb-swedish-bert"] = KbBert,
             ["depparse/lines_kb-swedish-bert"] = KbBert,
+        },
+        ["it"] = new()
+        {
+            ["pos/combined_electra"] = ItalianElectra,
+            ["depparse/combined_electra"] = ItalianElectra,
+            ["constituency/vit_electra"] = ItalianElectra,
+        },
+        ["pt"] = new()
+        {
+            ["pos/bosque_bertimbau"] = Bertimbau,
+            ["depparse/bosque_bertimbau"] = Bertimbau,
+            ["constituency/cintil_bertimbau"] = Bertimbau,
+        },
+        ["nl"] = new()
+        {
+            ["pos/alpino_robbert-large"] = Robbert,
+            ["depparse/alpino_robbert-large"] = Robbert,
         },
         ["or"] = new()
         {
@@ -273,7 +304,9 @@ public sealed class Pipeline : IDisposable
 
     private const string Electra = "google/electra-large-discriminator", GermanElectra = "german-nlp-group/electra-base-german-uncased",
         XlmRoberta = "FacebookAI/xlm-roberta-large", RobertaLarge = "roberta-large", Muril = "google/muril-large-cased",
-        KbBert = "KBLab/bert-base-swedish-cased";
+        KbBert = "KBLab/bert-base-swedish-cased", Bertin = "bertin-project/bertin-roberta-base-spanish",
+        Camembert = "camembert/camembert-large", ItalianElectra = "dbmdz/electra-base-italian-xxl-cased-discriminator",
+        Bertimbau = "neuralmind/bert-large-portuguese-cased", Robbert = "DTAI-KULeuven/robbert-2023-dutch-large";
 
     /// <summary>The transformers <paramref name="models"/> of <paramref name="language"/> read (<see cref="Transformers"/>), each once.</summary>
     internal static List<string> TransformersOf(IReadOnlyDictionary<string, string> models, string language) =>

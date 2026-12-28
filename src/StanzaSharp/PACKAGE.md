@@ -260,7 +260,7 @@ var doc = nlp.Process("Angela Merkel wurde in Hamburg geboren. Sie zog im Jahr 1
 ```
 
 The other languages work the same way, with Stanza's `default` package of each (and `default_fast` for French, Italian,
-Portuguese and Dutch); the 108 codes are in
+Portuguese and Dutch, `default_accurate` for those four and Spanish, 1 to 2 GB with its transformer); the 108 codes are in
 [docs/languages.md](https://github.com/bisforboman/StanzaSharp/blob/main/docs/languages.md):
 
 ```csharp
