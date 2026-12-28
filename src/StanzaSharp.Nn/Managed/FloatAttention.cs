@@ -249,20 +249,23 @@ internal static unsafe class FloatAttention
         var buffer = pool.Rent((n16 * d) + (n * d16) + (4 * n16) + (4 * d));
         try
         {
-            fixed (float* start = buffer)
+            // The rented buffer only through spans (no pointer arithmetic on it), each part pinned on its own.
+            Span<float> keyPanels = buffer.AsSpan(0, n16 * d), valueRows = buffer.AsSpan(n16 * d, n * d16),
+                scoreRows = buffer.AsSpan((n16 * d) + (n * d16), 4 * n16), queryRows = buffer.AsSpan((n16 * d) + (n * d16) + (4 * n16), 4 * d);
+            keyPanels[((n16 - 16) * d)..].Clear();
+            for (int j = 0; j < n; j++)
             {
-                float* keys = start, values = keys + (n16 * d), scores = values + (n * d16), queries = scores + (4 * n16);
-                new Span<float>(keys + ((n16 - 16) * d), 16 * d).Clear();
-                for (int j = 0; j < n; j++)
-                {
-                    float* key = qkv + ((long)j * stride) + h, panel = keys + (j / 16 * 16 * d) + (j % 16);
-                    for (int e = 0; e < d; e++)
-                        panel[e * 16] = key[e];
-                    var value = new Span<float>(values + (j * d16), d16);
-                    new ReadOnlySpan<float>(key + h, d).CopyTo(value);
-                    value[d..].Clear();
-                }
+                float* key = qkv + ((long)j * stride) + h;
+                var panel = keyPanels.Slice(j / 16 * 16 * d, 16 * d);
+                for (int e = 0; e < d; e++)
+                    panel[(e * 16) + (j % 16)] = key[e];
+                var value = valueRows.Slice(j * d16, d16);
+                new ReadOnlySpan<float>(key + h, d).CopyTo(value);
+                value[d..].Clear();
+            }
 
+            fixed (float* keys = keyPanels, values = valueRows, scores = scoreRows, queries = queryRows)
+            {
                 // Two panels' sums and operands fit the registers of AVX-512 only (32 of them, a register per sixteen lanes).
                 bool twoPanels = typeof(T) == typeof(Z);
                 float* lanes = stackalloc float[16];
