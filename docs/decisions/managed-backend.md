@@ -31,6 +31,11 @@ The managed (C# SIMD) backend: the owner's decisions, the backend seam per proce
     Runtime on MiniLM, 1 thread). About 16% of its results are one double ulp from `Math.Exp`'s; no output state changed
     on round 51's texts, and attention no longer depends on the platform's libm
     (docs/performance/round-51-small-width-encoder.md).
+  - Attention in float32 (owner, 2026-12-28): `SelfAttention` replaces the double scores, softmax and weighted sum with
+    sixteen float lanes, the same operations in the same order on every path, so every path and batch still gives the
+    same bits. The states' bits differ from 1.18.0's (at most a few 1e-6 on MiniLM, as far from the float64 model as before);
+    no discrete output changed. 1 thread: 1.19× → 0.99× ONNX Runtime on MiniLM
+    (docs/performance/round-52-float-attention.md). LayerNorm and GELU stay in double.
 - **Status:** Phase 0 (kernels), Phase 1 (seam; tokenize and mwt ported) and Phase 2 (ner, pos, depparse, sentiment,
   lemma, constituency; `CharlmCache` backend-neutral) are done: every processor of both packages runs managed, and a
   managed pipeline loads no TorchSharp charlms. `docs/backends.md` has the design, the Cuda split plan, exactness, speed and

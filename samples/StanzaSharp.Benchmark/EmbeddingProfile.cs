@@ -279,16 +279,12 @@ internal static unsafe class EmbeddingProfile
     // ManagedTransformer.Attention, which is private: the same per-sentence-and-head tasks.
     private static void Attention(float* qkv, float* context, int[] starts, int h, int heads, int d)
     {
-        double scale = 1 / Math.Sqrt(d);
-        bool blocked = d % 8 == 0 && Gemm.Path != KernelPath.Scalar;
+        float scale = (float)(1 / Math.Sqrt(d));
         nint pq = (nint)qkv, pc = (nint)context;
         ManagedThreads.For((starts.Length - 1) * heads, task =>
         {
             int s = task / heads, head = task % heads, r0 = starts[s], n = starts[s + 1] - r0;
-            if (blocked)
-                ManagedTransformer.AttentionBlocked((float*)pq + ((long)r0 * 3 * h) + (head * d), (float*)pc + ((long)r0 * h) + (head * d), n, h, d, scale);
-            else
-                ManagedTransformer.AttentionRows((float*)pq + ((long)r0 * 3 * h) + (head * d), (float*)pc + ((long)r0 * h) + (head * d), n, h, d, scale);
+            SelfAttention.Run((float*)pq + ((long)r0 * 3 * h) + (head * d), (float*)pc + ((long)r0 * h) + (head * d), n, h, d, scale);
         });
     }
 
@@ -302,18 +298,12 @@ internal static unsafe class EmbeddingProfile
             qkv[i] = (float)((random.NextDouble() - 0.5) * 4);
         var context = GC.AllocateArray<float>(n * h, pinned: true);
         int reps = (int)Math.Max(1, 2e8 / ((double)n * n * d));
-        bool blocked = d % 8 == 0 && Gemm.Path != KernelPath.Scalar;
         var t = Median(runs, () =>
         {
             fixed (float* q = qkv, c = context)
             {
                 for (int r = 0; r < reps; r++)
-                {
-                    if (blocked)
-                        ManagedTransformer.AttentionBlocked(q, c, n, h, d, 1 / Math.Sqrt(d));
-                    else
-                        ManagedTransformer.AttentionRows(q, c, n, h, d, 1 / Math.Sqrt(d));
-                }
+                    SelfAttention.Run(q, c, n, h, d, (float)(1 / Math.Sqrt(d)));
             }
         }).Median;
         Console.WriteLine($"attention n {n}, d {d}: {t / reps * 1e6:F1} µs, {t / reps / ((double)n * n) * 1e9:F2} ns per query-key pair");

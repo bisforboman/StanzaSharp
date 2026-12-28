@@ -128,4 +128,5 @@ every path gives the same bits, and the sum is still taken from 0 in key order.
 ## What is left
 
 On one thread the managed encoder is now 1.19× ONNX Runtime's time. The rest is mostly attention in double (round 45
-chose double for exactness across paths; ONNX Runtime runs it in float). A float attention would change output bits.
+chose double for exactness across paths; ONNX Runtime runs it in float). A float attention would change output bits
+([round 52](round-52-float-attention.md) did it).

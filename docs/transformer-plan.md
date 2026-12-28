@@ -88,6 +88,7 @@ How Stanza feeds it (`stanza/models/common/bert_embedding.py`, `extract_base_emb
   transformers too, so attention per sentence and head without padding is the same function.
 - **Dense layers:** they run on `Gemm.Run`. Q, K and V are packed as one [3072, 1024] matrix.
 - **Precision:** attention scores, softmax and sums run in double, and so do the LayerNorm statistics.
+  (Attention is in float32 since [round 52](performance/round-52-float-attention.md).)
 - **GELU:** it uses Numerical Recipes' erfc in double, with relative error under 1.2e-7. The first version used a
   double series to 1e-14 and took 58.8 s; this one takes 33–37 s with the same downstream results.
 
