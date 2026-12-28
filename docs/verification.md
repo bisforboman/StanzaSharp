@@ -241,11 +241,11 @@ Each model loads from Hugging Face at its pinned commit, on 70 texts (`tools/mak
 
 | Model | Largest difference from sentence-transformers' float32 | Where |
 |---|---:|---|
-| all-MiniLM-L6-v2 | 4.6e-7 | golden shard 4 |
-| multilingual-e5-small (passages and queries) | 2.3e-7 | golden shard 4 |
-| multilingual-e5-base | 4.4e-7 | nightly |
-| multilingual-e5-large | 3.0e-7 | nightly |
-| KBLab/sentence-bert-swedish-cased | 3.7e-7 | nightly |
+| all-MiniLM-L6-v2 | 3.4e-7 | golden shard 4 |
+| multilingual-e5-small (passages and queries) | 1.9e-7 | golden shard 4 |
+| multilingual-e5-base | 4.6e-7 | nightly |
+| multilingual-e5-large | 3.4e-7 | nightly |
+| KBLab/sentence-bert-swedish-cased | 4.0e-7 | nightly |
 
 `EmbeddingGoldenTests` also checks that a text's vector has the same bits alone or in any batch, with any batch size,
 on 1 or 4 threads and with concurrent callers.

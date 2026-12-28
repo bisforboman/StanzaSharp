@@ -115,7 +115,7 @@ public sealed class SentenceEmbeddingGenerator : IEmbeddingGenerator<string, Emb
         ManagedTransformer encoder;
         try
         {
-            encoder = ManagedTransformer.Load(files.Config, SentenceTransformerFiles.Weights(directory));
+            encoder = ManagedTransformer.Load(files.Config, SentenceTransformerFiles.Weights(directory), floatAttention: true);
         }
         catch (InvalidOperationException e)
         {

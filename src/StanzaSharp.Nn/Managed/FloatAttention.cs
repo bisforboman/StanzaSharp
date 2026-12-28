@@ -5,12 +5,12 @@ using System.Runtime.Intrinsics;
 namespace StanzaSharp.Nn.Managed;
 
 /// <summary>
-/// The transformer encoder's attention, softmax(q·kᵀ / √d)·v, in float32 (docs/performance/round-52-float-attention.md; owner's
-/// decision, 2026-12-28; in double before). Every path computes the same sixteen lanes (one Vector512, two Vector256, four
+/// The sentence embeddings' attention, softmax(q·kᵀ / √d)·v, in float32 (docs/performance/round-52-float-attention.md; owner's
+/// decision, 2026-12-28; a pipeline's encoder keeps it in double, ManagedTransformer's own kernels). Every path computes the same sixteen lanes (one Vector512, two Vector256, four
 /// Vector128 or a loop) with the same operations in the same order, the multiply-adds fused, so all give the same bits; only
 /// a CPU or AOT target without a fused multiply-add rounds twice, as in the GEMMs.
 /// </summary>
-internal static unsafe class SelfAttention
+internal static unsafe class FloatAttention
 {
     private const int Lanes = 16;
 
