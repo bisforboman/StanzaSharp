@@ -49,12 +49,16 @@ public class RobertaCorefTests(ITestOutputHelper output)
     /// validation_contractions, sentences 118 and 120 ("IT": start 0.205; "He": antecedent 0.125). ontonotes-singletons on
     /// validation_whitespace, sentence 33 (owner's sign-off, 2026-11-09, #263): "dots" of "three dots..." (start vs dummy
     /// −0.0059 in Stanza; −0.0242 TorchSharp, −0.0210 managed on one x64 machine) went positive on one nightly runner and not
-    /// on the night before, adding a singleton "three dots" (a sentence of many "." words). docs/decisions/scope.md.
+    /// on the night before, adding a singleton "three dots" (a sentence of many "." words). gum-speakers on
+    /// validation_news, sentence 42 (owner's sign-off, 2026-12-28, #279): the singleton "the meeting" (start vs dummy +0.017 in
+    /// Stanza, −0.375 in Stanza itself with ATEN_CPU_CAPABILITY=default; TorchSharp −0.195 and +0.206 likewise, managed +0.022):
+    /// the same 50 candidates in another order. docs/decisions/scope.md.
     /// </summary>
     internal static readonly (string Model, string Text, bool Managed, int[] Sentences)[] KnownNearTies =
     [
         (GumNoSpeakers, "validation_tech", false, [46]),
         (GumSpeakers, "validation_contractions", false, [118, 120]),
+        (GumSpeakers, "validation_news", false, [42]),
         (OntonotesSingletons, "validation_whitespace", false, [33]),
     ];
 
