@@ -10,7 +10,8 @@ namespace StanzaSharp.Nn.Managed;
 /// <see cref="Gemm"/> runs over every sentence's pieces at once, row-invariant (no single-row kernel), so a sentence's
 /// states have the same bits in any call; attention runs per sentence and head without padding. Attention, LayerNorm
 /// and GELU are in double and vectorized lane by lane (round 45), so every <see cref="KernelPath"/> and vector width
-/// gives them the same bits; only the GEMMs differ by path.
+/// gives them the same bits; only the GEMMs differ by path. The sentence embeddings load it with attention in float32
+/// (<see cref="FloatAttention"/>, round 52): faster, but a pipeline's coreference chains would change.
 /// </summary>
 internal sealed unsafe class ManagedTransformer : ITransformerNet
 {
@@ -27,6 +28,7 @@ internal sealed unsafe class ManagedTransformer : ITransformerNet
     private readonly Layer[] _layers;
     private readonly LayerAdapters[]? _adapters;
     private readonly float _scaling;
+    private readonly bool _floatAttention;
 
     public TransformerConfig Config { get; }
 
@@ -34,11 +36,11 @@ internal sealed unsafe class ManagedTransformer : ITransformerNet
     public bool RentsOutputs => true;
 
     private ManagedTransformer(TransformerConfig config, float[] words, float[] positions, float[] type0, float[] embG, float[] embB, Layer[] layers,
-        LayerAdapters[]? adapters = null, float scaling = 0)
+        bool floatAttention, LayerAdapters[]? adapters = null, float scaling = 0)
     {
         Config = config;
         (_words, _positions, _type0, _embG, _embB, _layers) = (words, positions, type0, embG, embB, layers);
-        (_adapters, _scaling) = (adapters, scaling);
+        (_floatAttention, _adapters, _scaling) = (floatAttention, adapters, scaling);
     }
 
     public ITransformerNet WithLora(LoraWeights lora)
@@ -61,7 +63,7 @@ internal sealed unsafe class ManagedTransformer : ITransformerNet
                 Make(l, "attention.output.dense", h, h, 0), Make(l, "intermediate.dense", h, inter, 0), Make(l, "output.dense", inter, h, 0));
         }
 
-        return new ManagedTransformer(Config, _words, _positions, _type0, _embG, _embB, _layers, adapters, lora.Scaling);
+        return new ManagedTransformer(Config, _words, _positions, _type0, _embG, _embB, _layers, _floatAttention, adapters, lora.Scaling);
     }
 
     /// <summary>Loads a transformer directory (<c>config.json</c>, <c>pytorch_model.bin</c>; ModelDownloader.TransformerDirectory).</summary>
@@ -71,8 +73,11 @@ internal sealed unsafe class ManagedTransformer : ITransformerNet
         return Load(config, Checkpoint.Load(Path.Combine(directory, "pytorch_model.bin")));
     }
 
-    /// <summary>Loads the encoder from a transformer's state dict, its weights under <see cref="TransformerConfig.Prefix"/>.</summary>
-    public static ManagedTransformer Load(TransformerConfig config, Checkpoint checkpoint)
+    /// <summary>
+    /// Loads the encoder from a transformer's state dict, its weights under <see cref="TransformerConfig.Prefix"/>;
+    /// <paramref name="floatAttention"/> for sentence embeddings only (docs/performance/round-52-float-attention.md).
+    /// </summary>
+    public static ManagedTransformer Load(TransformerConfig config, Checkpoint checkpoint, bool floatAttention = false)
     {
         var root = checkpoint.Root;
         var prefix = config.Prefix;
@@ -109,7 +114,7 @@ internal sealed unsafe class ManagedTransformer : ITransformerNet
         var positions = T("embeddings.position_embeddings.weight", config.MaxPositions + config.PositionOffset, h);
         return new ManagedTransformer(config, T("embeddings.word_embeddings.weight", Rows("embeddings.word_embeddings.weight"), h), positions,
             T("embeddings.token_type_embeddings.weight", Rows("embeddings.token_type_embeddings.weight"), h)[..h], T("embeddings.LayerNorm.weight", h),
-            T("embeddings.LayerNorm.bias", h), layers);
+            T("embeddings.LayerNorm.bias", h), layers, floatAttention);
     }
 
     private static float[] Padded(float[] bias) => bias.Length % PackedMatrix.NR == 0 ? bias : [.. bias, .. new float[PackedMatrix.NR - (bias.Length % PackedMatrix.NR)]];
@@ -309,7 +314,9 @@ internal sealed unsafe class ManagedTransformer : ITransformerNet
         ManagedThreads.For(sentences * heads, task =>
         {
             int s = task / heads, head = task % heads, r0 = starts[s], n = starts[s + 1] - r0;
-            if (blocked)
+            if (_floatAttention)
+                FloatAttention.Run((float*)pq + ((long)r0 * 3 * h) + (head * d), (float*)pc + ((long)r0 * h) + (head * d), n, h, d, (float)scale);
+            else if (blocked)
                 AttentionBlocked((float*)pq + ((long)r0 * 3 * h) + (head * d), (float*)pc + ((long)r0 * h) + (head * d), n, h, d, scale);
             else
                 AttentionRows((float*)pq + ((long)r0 * 3 * h) + (head * d), (float*)pc + ((long)r0 * h) + (head * d), n, h, d, scale);

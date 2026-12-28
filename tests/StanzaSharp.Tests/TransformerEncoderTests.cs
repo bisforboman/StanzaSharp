@@ -398,6 +398,73 @@ public class TransformerKernelTests(TransformerModels models, ITestOutputHelper 
 
     [Theory]
     [MemberData(nameof(Paths))]
+    public void FloatAttention_GivesTheScalarPathsBits(string path)
+    {
+        // Head widths: 64 (ELECTRA, BERT-base), 32 (MiniLM) and two that are no multiple of the sixteen lanes.
+        foreach (int d in new[] { 64, 32, 40, 5 })
+        {
+            foreach (int n in new[] { 1, 2, 3, 4, 5, 7, 13, 16, 17, 33, 64, 131 })
+            {
+                var qkv = FloatAttentionInput(d, n);
+                Assert.True(RunFloatAttention(Enum.Parse<KernelPath>(path), qkv, d, n).AsSpan().SequenceEqual(RunFloatAttention(KernelPath.Scalar, qkv, d, n)), $"{path}, d {d}, n {n}");
+            }
+        }
+    }
+
+    [Theory]
+    [MemberData(nameof(Paths))]
+    public void FloatAttention_MatchesDoubleArithmetic(string path)
+    {
+        foreach (int d in new[] { 64, 40 })
+        {
+            foreach (int n in new[] { 1, 13, 131 })
+            {
+                int h = 2 * d;
+                var qkv = FloatAttentionInput(d, n);
+                var actual = RunFloatAttention(Enum.Parse<KernelPath>(path), qkv, d, n);
+                for (int i = 0; i < n; i++)
+                {
+                    double[] scores = [.. Enumerable.Range(0, n).Select(j => Enumerable.Range(d, d).Sum(e => 0.125 * qkv[(i * 3 * h) + e] * qkv[(j * 3 * h) + h + e]))];
+                    double[] p = [.. scores.Select(s => Math.Exp(s - scores.Max()))];
+                    for (int e = 0; e < d; e++)
+                    {
+                        Assert.Equal(0, actual[(i * h) + e]); // the other head's columns stay untouched
+                        double expected = Enumerable.Range(0, n).Sum(j => p[j] * qkv[(j * 3 * h) + (2 * h) + d + e]) / p.Sum();
+                        Assert.True(Math.Abs(expected - actual[(i * h) + d + e]) < 1e-4, $"{path}, d {d}, n {n}, row {i}, column {e}: {expected} and {actual[(i * h) + d + e]}");
+                    }
+                }
+            }
+        }
+    }
+
+    [Fact]
+    public void FloatAttentionExp_IsWithinTwoUlps()
+    {
+        for (float x = 0; x >= -87; x -= 0.00137f)
+        {
+            double expected = Math.Exp(x);
+            Assert.True(Math.Abs(FloatAttention.Exp(x) - expected) <= 2 * MathF.BitIncrement((float)expected) - 2 * (double)(float)expected, $"{x}");
+        }
+
+        Assert.Equal(1, FloatAttention.Exp(0));
+        Assert.Equal(0, FloatAttention.Exp(-87.1f));
+        Assert.Equal(0, FloatAttention.Exp(float.NegativeInfinity));
+    }
+
+    // Two heads' q, k and v, with finite scores.
+    private static float[] FloatAttentionInput(int d, int n) => [.. Values(n * 6 * d, n).Select(v => Math.Clamp(v, -50, 50) / 4)];
+
+    // The second head, whose q, k and v start d floats into each third (as in the encoder).
+    private static unsafe float[] RunFloatAttention(KernelPath path, float[] qkv, int d, int n) => With(path, 1, () =>
+    {
+        var context = new float[n * 2 * d];
+        fixed (float* q = qkv, c = context)
+            FloatAttention.Run(q + d, c + d, n, 2 * d, d, 0.125f);
+        return context;
+    });
+
+    [Theory]
+    [MemberData(nameof(Paths))]
     public unsafe void BlockedAttention_GivesTheRowLoopsBits(string path)
     {
         // Head widths: 64 (ELECTRA, BERT-base), 32 (MiniLM) and 40, which Vector512's weighted sum runs eight at a time.

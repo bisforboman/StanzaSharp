@@ -31,6 +31,11 @@ The managed (C# SIMD) backend: the owner's decisions, the backend seam per proce
     Runtime on MiniLM, 1 thread). About 16% of its results are one double ulp from `Math.Exp`'s; no output state changed
     on round 51's texts, and attention no longer depends on the platform's libm
     (docs/performance/round-51-small-width-encoder.md).
+  - Float32 attention for sentence embeddings only (owner, 2026-12-28): `FloatAttention`, chosen by
+    `ManagedTransformer.Load(..., floatAttention: true)`, which only `SentenceEmbeddingGenerator` passes. In a pipeline it
+    changed three coreference chains of the gum-speakers and gum-nospeakers models (near-ties that attention in double
+    decides as Stanza does), so pipelines keep the double kernels and their bits
+    (docs/performance/round-52-float-attention.md). Don't turn it on for pipelines without the owner.
 - **Status:** Phase 0 (kernels), Phase 1 (seam; tokenize and mwt ported) and Phase 2 (ner, pos, depparse, sentiment,
   lemma, constituency; `CharlmCache` backend-neutral) are done: every processor of both packages runs managed, and a
   managed pipeline loads no TorchSharp charlms. `docs/backends.md` has the design, the Cuda split plan, exactness, speed and

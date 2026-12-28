@@ -108,7 +108,7 @@ internal static class EmbeddingSpike
         {
             var load = Stopwatch.StartNew();
             var config = TransformerConfig.Load(Path.Combine(modelDir, "config.json")) with { Prefix = "" }; // a bare BertModel's state dict
-            using var encoder = ManagedTransformer.Load(config, Checkpoint.Load(Path.Combine(modelDir, "pytorch_model.bin")));
+            using var encoder = ManagedTransformer.Load(config, Checkpoint.Load(Path.Combine(modelDir, "pytorch_model.bin")), floatAttention: true);
             GC.Collect();
             Console.WriteLine($"managed: load {load.Elapsed.TotalMilliseconds:F0} ms, {config.Layers} layers, hidden {config.Hidden}, "
                 + $"working set {Environment.WorkingSet / 1e6:F0} MB");
