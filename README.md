@@ -302,10 +302,23 @@ var doc = nlp.Process("J'ai vu Marie au marché de Lyon.");
 
 Each runs the processors of Stanza's own `default` package for the language (all models are 1.15.0's, byte for byte
 against Python Stanza on a test text per language; the table lists them). French, Italian, Portuguese and Dutch also have
-`default_fast`; Swedish has all its packages (`default_fast`, `default_accurate` on KB-BERT, `lines`, `talbanken`; see
+`default_fast` and `default_accurate`, Spanish `default_accurate`; Swedish has all its packages (`default_fast`, `default_accurate` on KB-BERT, `lines`, `talbanken`; see
 [docs/swedish.md](docs/swedish.md)). A language's `default` package is 100 to 900 MB (Odia's 2.3 GB: its tagger and
 parser read the 2 GB google/muril-large-cased transformer, which the download fetches too). Not supported yet: the other
 languages' `default_accurate` and treebank packages. Greek waits for Stanford: its default lemmatizer fails in Python Stanza too.
+
+These `default_accurate` packages read a transformer, which the download fetches from Hugging Face; its authors' licence
+applies:
+
+| Language | Transformer | Whole download | Licence |
+|---|---|---:|---|
+| Spanish | bertin-project/bertin-roberta-base-spanish | 1.2 GB | CC BY 4.0 |
+| French | camembert/camembert-large | 1.7 GB | none stated on its page (camembert-base: MIT) |
+| Italian | dbmdz/electra-base-italian-xxl-cased-discriminator | 1.0 GB | MIT |
+| Portuguese | neuralmind/bert-large-portuguese-cased | 1.9 GB | MIT |
+| Dutch | DTAI-KULeuven/robbert-2023-dutch-large | 1.9 GB | MIT |
+
+Portuguese's has no maximum length, so a sentence of more than 512 of its pieces throws, where Python Stanza crashes.
 
 **Swedish:** [docs/swedish.md](docs/swedish.md) has a quick start, the Swedish models, their licences (the tagger,
 parser and NER read CC BY-NC-SA 4.0 word vectors) and a measured comparison with Catalyst.

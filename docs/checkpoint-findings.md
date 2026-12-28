@@ -285,6 +285,31 @@ positions, two token types; `bert.` weights in a zip `pytorch_model.bin`, 2.0 GB
   cases (`LanguageGoldenTests` checks it in Odia's rows).
 - Not in `BAD_TOKENIZERS` (only `google/muril-base-cased` is), so fix_blank_tokens behaves as for ELECTRA.
 
+## Checkpoint findings (`default_accurate`: es, it, pt, fr, nl)
+
+Read 2026-12-28 from the checkpoints, Stanza 1.15.1 and transformers 5.20.1. Every tagger, parser and NER model is frozen
+(`bert_finetune` and `use_peft` false) with `pretrain` and `charlm`; `bert_hidden_layers` is null for pos and ner, 4 with
+its mix for depparse and constituency. LoRA adapters (`use_peft`): es sentiment `tass2020_bertin-roberta`, it constituency
+`vit_electra` and pt constituency `cintil_bertimbau` (both TOP_DOWN); es constituency `combined_bertin-roberta` (IN_ORDER)
+has none (`bert_lora` null). Paths already ported.
+
+| | transformer | architecture | tokenizer |
+|---|---|---|---|
+| es | bertin-project/bertin-roberta-base-spanish | RobertaModel, 12 × 768 | byte-level BPE |
+| it | dbmdz/electra-base-italian-xxl-cased-discriminator | ElectraModel, 12 × 768 | vocab.txt WordPiece, cased |
+| pt | neuralmind/bert-large-portuguese-cased | BertModel, 24 × 1024 | vocab.txt WordPiece, cased; no `model_max_length` |
+| fr | camembert/camembert-large (now almanach/camembert-large) | CamembertModel = RobertaModel, 24 × 1024 | Unigram |
+| nl | DTAI-KULeuven/robbert-2023-dutch-large | RobertaModel, 24 × 1024 | byte-level BPE |
+
+- transformers rebuilds fr's and nl's tokenizers from the vocabulary (and charsmap or merges) and ignores the rest of
+  tokenizer.json: CamemBERT's `Precompiled` + `Strip` + `Replace` and lone `Metaspace` run as XLM-R's steps, RobBERT's
+  `Whitespace` + `ByteLevel` + `Punctuation` as `ByteLevel` alone.
+- RobBERT's vocabulary lacks the symbols of some bytes and its BPE has no `unk_token`: the library leaves such a symbol out
+  before merging, so a word of them alone has no piece (then Stanza's fix_blank_tokens). StanzaSharp threw.
+- On 10,399 words (the golden texts' and random Unicode) es, fr and nl gave transformers' ids on all. it and pt differed on
+  11 random strings, each with a rare symbol: the ones looked at are characters newer than the tokenizers library's
+  Unicode tables, which .NET counts as punctuation. `WordPiece` is the other languages' too; not changed.
+
 ## Checkpoint findings (Swedish, `sv`)
 
 Swedish's packages beyond `default` (2026-11-09, read from their configs and Stanza 1.15.0's

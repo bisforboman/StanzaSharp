@@ -509,7 +509,7 @@ class RecordContextual:
 
 def electra_locally(models):
     """
-    Has Stanza's load_bert read TRANSFORMER, ROBERTA, XLMR and ROBERTA_LARGE (English), GERMAN["TRANSFORMER"] and DBMDZ, MURIL (Odia) and KB_BERT (Swedish) from <models>/<lang>/transformer/
+    Has Stanza's load_bert read TRANSFORMER, ROBERTA, XLMR and ROBERTA_LARGE (English), GERMAN["TRANSFORMER"] and DBMDZ, MURIL (Odia), KB_BERT (Swedish) and ACCURATE_TRANSFORMERS (es, it, pt, fr, nl) from <models>/<lang>/transformer/
     (the files ModelDownloader fetches at the pinned revision) instead of Hugging Face's cache.
     """
     from stanza.models.common import bert_embedding
@@ -521,7 +521,8 @@ def electra_locally(models):
              XLMR: Path(models) / "en" / "transformer" / XLMR,
              ROBERTA_LARGE: Path(models) / "en" / "transformer" / ROBERTA_LARGE,
              MURIL: Path(models) / "or" / "transformer" / MURIL,
-             KB_BERT: Path(models) / "sv" / "transformer" / KB_BERT}
+             KB_BERT: Path(models) / "sv" / "transformer" / KB_BERT,
+             **{name: Path(models) / lang / "transformer" / name for lang, name in ACCURATE_TRANSFORMERS.items()}}
 
     def load_bert(model_name, *args, **kwargs):
         if model_name in local:
@@ -1915,6 +1916,15 @@ MURIL = "google/muril-large-cased"
 # whose tokenizer has no model_max_length: transformers' limit is then none, so Stanza never windows it.
 KB_BERT = "KBLab/bert-base-swedish-cased"
 
+# The other languages' default_accurate transformers (owner's decision, 2026-12-28): language → bert_model.
+ACCURATE_TRANSFORMERS = {
+    "es": "bertin-project/bertin-roberta-base-spanish",
+    "it": "dbmdz/electra-base-italian-xxl-cased-discriminator",
+    "pt": "neuralmind/bert-large-portuguese-cased",  # no model_max_length, like KB_BERT
+    "fr": "camembert/camembert-large",
+    "nl": "DTAI-KULeuven/robbert-2023-dutch-large",
+}
+
 # Per language, the PipelineOptions.Models choices (Pipeline.Alternatives) no package of LANGUAGES runs, each on text.txt:
 # (package, models), written as languages/<lang>/<package>+<processor>=<model>,....conllu (choice_name), the name
 # LanguageGoldenTests and tools/test-languages.sh read the choice from.
@@ -1932,16 +1942,16 @@ def choice_name(package, models):
 
 # The languages with only languages/<lang>/'s golden data, and their packages (Pipeline.SupportedPackages).
 # Every folder of languages/ is a language; its packages are these, else just "default".
-LANGUAGES = {lang: ["default", "default_fast"] for lang in ["es", "fr", "it", "pt", "nl"]}
+LANGUAGES = {lang: ["default", "default_fast", "default_accurate"] for lang in ["es", "fr", "it", "pt", "nl"]}
 LANGUAGES["sv"] = ["default", "default_fast", "default_accurate", "lines", "talbanken"]
-LANGUAGES["es"] = ["default"]  # Spanish's default_fast parser (uploaded 2026-10-27) is truncated: neither Stanza nor StanzaSharp loads it
+LANGUAGES["es"] = ["default", "default_accurate"]  # Spanish's default_fast parser (uploaded 2026-10-27) is truncated: neither Stanza nor StanzaSharp loads it
 
 
 def write_languages_golden(models, out, only=None):
     """
     languages/<lang>/<package>.conllu: each package of each languages/ folder (LANGUAGES) on its text.txt (models in
     <models>/<lang>; Odia's tagger and parser read MURIL from <models>/or/transformer/, Swedish default_accurate's KB_BERT
-    from <models>/sv/transformer/, electra_locally), then languages/<lang>/<name>.conllu for each LANGUAGE_MODEL_CHOICES row.
+    from <models>/sv/transformer/, the ACCURATE_TRANSFORMERS likewise, electra_locally), then languages/<lang>/<name>.conllu for each LANGUAGE_MODEL_CHOICES row.
     """
     electra_locally(models)
     resources = str(Path(__file__).resolve().parent.parent / "src" / "StanzaSharp" / "stanza_resources.json")
@@ -1962,6 +1972,8 @@ def write_languages_golden(models, out, only=None):
                 write_tokenizer_golden(models, folder, doc, "or", MURIL, MURIL_TOKENIZER_CASES, "MURIL_TOKENIZER_CASES")
             if lang == "sv" and package == "default_accurate":
                 write_tokenizer_golden(models, folder, doc, "sv", KB_BERT, KB_BERT_TOKENIZER_CASES, "KB_BERT_TOKENIZER_CASES")
+            if lang in ACCURATE_TRANSFORMERS and package == "default_accurate":
+                write_tokenizer_golden(models, folder, doc, lang, ACCURATE_TRANSFORMERS[lang], ACCURATE_TOKENIZER_CASES, "ACCURATE_TOKENIZER_CASES")
         for package, choice in LANGUAGE_MODEL_CHOICES.get(lang, []):
             name = choice_name(package, choice)
             # Stanza's processors dict (as write_models_golden): each chosen model with its own dependencies, the package's others
@@ -1999,6 +2011,17 @@ KB_BERT_TOKENIZER_CASES = [
     ["sara.berg@exempel.se", "Karolinska", "institutet", "kommunfullmäktige", "Norrlandskusten", "EU-kommissionen", "–", "”", "»", "…"],
     ["Sveriges", "SVERIGES", "sveriges", "Göteborgs-Posten", "Väst-", "och", "Östergötland", "kronor", "kr", "§", "3", "st.", "fr.o.m."],
     ["Malmö", "Malmo\u0308", "IKEA", "iPhone", "co2-utsläpp", "CO₂", "½", "3:e", "1:a", "100-årsjubileum", "(S)", "'", "\u00a0"],
+]
+
+
+# The ACCURATE_TRANSFORMERS' tokenizers on top of each language's golden words: accents composed or not, elisions, ligatures,
+# scripts and symbols the vocabularies lack (RobBERT has no symbol for some bytes of Cyrillic: left out, not <unk>; a word of
+# those alone is blank), numbers, special tokens' texts, emoji, spaces inside a word
+ACCURATE_TOKENIZER_CASES = [
+    ["été", "e\u0301te\u0301", "ÇA", "œuvre", "ñandú", "São", "perché", "coöperatie", "Ĳssel", "ĳs", "ﬁn", "ß"],
+    ["l'homme", "aujourd’hui", "dell'acqua", "z'n", "'t", "’s", "d'", "«", "»", "¿", "¡", "…", "–", "%", "5,2", "1.000", "€", "½", "①"],
+    ["Привет", "мир", "Đ", "д", "東京", "한국어", "עברית", "हिन्दी", "Ελλάδα", "a\u0434b", "ლ", "\U0001f600", "👨\u200d👩\u200d👧", "🇫🇷", "𝔘"],
+    ["<s>", "</s>", "<mask>", "a<mask>", "[CLS]", "[MASK]b", "<unk>", "▁", "▁▁a", "a\u00a0b", "\u00a0", "a  b", "\u200b", "x\u3000y", "http://x.fr/?a=1&b"],
 ]
 
 
@@ -2049,7 +2072,8 @@ def write_tokenizer_golden(models, folder, doc, lang, name, extra_cases, extra_s
         add([t.text for t in sent.tokens], None)
     for words in extra_cases:
         add(words, extra_source)
-    lines = (directory / "vocab.txt").read_text(encoding="utf-8").split("\n")
+    vocab = directory / "vocab.txt"  # none beside a tokenizer.json
+    lines = vocab.read_text(encoding="utf-8").split("\n") if vocab.exists() else []
     trimmed = [line.rstrip() for line in lines if line != line.rstrip() and line.rstrip() and not line.startswith("##")]
     for i in range(0, len(trimmed), 8):
         add(trimmed[i:i + 8], "vocab.txt lines ending in white space")

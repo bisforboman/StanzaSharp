@@ -22,7 +22,8 @@ internal interface ITransformerTokenizer
 /// pre-tokenizer checks U+0020 only), is split by GPT-2's pattern
 /// (<c>'s|'t|'re|'ve|'m|'ll|'d| ?\p{L}+| ?\p{N}+| ?[^\s\p{L}\p{N}]+|\s+(?!\S)|\s+</c>, scanned here by code point rather than
 /// run as a .NET regex, which would see a non-BMP letter as two surrogates), turned into the byte-to-unicode alphabet
-/// and merged by rank (lowest first, leftmost on a tie, like the library's BPE without dropout).
+/// and merged by rank (lowest first, leftmost on a tie, like the library's BPE without dropout). A symbol the vocabulary
+/// lacks is left out before merging (the library's BPE without an <c>unk_token</c>).
 /// </summary>
 internal sealed class ByteLevelBpe : ITransformerTokenizer
 {

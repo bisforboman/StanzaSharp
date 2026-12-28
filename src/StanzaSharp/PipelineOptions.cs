@@ -40,7 +40,10 @@ public sealed class PipelineOptions
     /// <c>"default_fast"</c>, <c>"default_accurate"</c> (pos and depparse read the transformer
     /// <c>KBLab/bert-base-swedish-cased</c>, 501 MB, which the downloader fetches too; a sentence of more than 512 of its
     /// pieces throws, where Stanza crashes) and the treebank packages <c>"lines"</c> and <c>"talbanken"</c>. French,
-    /// Italian, Portuguese and Dutch: <c>"default"</c> and <c>"default_fast"</c>; the other languages: <c>"default"</c>.
+    /// Italian, Portuguese and Dutch: <c>"default"</c>, <c>"default_fast"</c> and <c>"default_accurate"</c>; Spanish:
+    /// <c>"default"</c> and <c>"default_accurate"</c> (each <c>"default_accurate"</c> reads a transformer of 440 MB to 1.4 GB, which the
+    /// downloader fetches too; Portuguese's throws on a sentence of more than 512 pieces, like Swedish's); the other
+    /// languages: <c>"default"</c>.
     /// Any other name throws.
     /// </summary>
     public string Package { get; init; } = Pipeline.DefaultPackage;

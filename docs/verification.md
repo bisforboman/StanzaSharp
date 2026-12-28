@@ -53,7 +53,9 @@ of the batch padding.
 one text per language and Stanza's CoNLL-U of it for each supported package (`make_golden.py --languages-only`).
 Spanish, French, Italian, Portuguese and Dutch have hand-written texts of 10 to 11 sentences (news with names and
 numbers, quotes, a question, contractions such as `del`, `au`, `della`, `dá-mo`, an opinion), with `default` and (all but
-Spanish, whose `default_fast` parser file Stanford uploaded truncated on 2026-10-27) `default_fast`. The other 101 have 2
+Spanish, whose `default_fast` parser file Stanford uploaded truncated on 2026-10-27) `default_fast`, and all five `default_accurate` with
+`tokenizer_<transformer>.json` (its transformer's tokenizer on the golden words and on edge cases: other scripts, symbols its
+vocabulary lacks, special tokens' texts). The other 101 have 2
 to 4 sentences each in the language's own script, `default` only (Odia's also come with
 `tokenizer_google_muril-large-cased.json`, its transformer's tokenizer on them and on edge cases, checked in its rows); the historical languages use well-known public-domain
 passages (the Gothic Lord's Prayer, John 1:1 in Ancient Greek and Classical Armenian, Genesis 1:1 in Biblical Hebrew,

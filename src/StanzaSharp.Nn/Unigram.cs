@@ -5,7 +5,7 @@ using System.Text.Json;
 namespace StanzaSharp.Nn;
 
 /// <summary>
-/// XLM-RoBERTa's SentencePiece Unigram tokenizer from Hugging Face's <c>tokenizer.json</c>, as the tokenizers library runs
+/// XLM-RoBERTa's and CamemBERT's SentencePiece Unigram tokenizer from Hugging Face's <c>tokenizer.json</c>, as the tokenizers library runs
 /// it (tokenizers 0.23.3, spm_precompiled 0.1.4). Per word: the added (special) tokens' texts first, leftmost and longest
 /// (<c>lstrip</c>/<c>rstrip</c> as in <see cref="ByteLevelBpe"/>); every other piece of the word through
 /// <list type="number">
@@ -21,7 +21,8 @@ namespace StanzaSharp.Nn;
 /// </list>
 /// A file converted from the slow tokenizer by an older version (intfloat/multilingual-e5-small's) says otherwise:
 /// <c>Precompiled</c> then a <c>Replace</c> of two or more spaces with one, and <c>Metaspace</c> without
-/// <c>WhitespaceSplit</c>. transformers' XLMRobertaTokenizer (5.20.1) takes only the vocabulary and the charsmap from the
+/// <c>WhitespaceSplit</c> (camembert-large's also a <c>Strip</c> between the two, and <c>▁</c> as the replacement).
+/// transformers' XLMRobertaTokenizer and CamembertTokenizer (5.20.1) take only the vocabulary and the charsmap from the
 /// file and builds the steps above itself, so such a file runs through them too (run as written, it would give a
 /// <c>▁</c> piece for a space at the end of a text or before an added token).
 /// </summary>
@@ -71,7 +72,7 @@ internal sealed class Unigram : ITransformerTokenizer
         if (!IsUnigram(model) || Flag(model, "byte_fallback") || !model.TryGetProperty("unk_id", out var unkId) || unkId.ValueKind != JsonValueKind.Number)
             throw new InvalidDataException($"{tokenizerJson}: a Unigram model with options StanzaSharp doesn't support (byte fallback, no unk_id)");
 
-        // Precompiled, or the older conversion's Precompiled + Replace(" {2,}" -> " "), of which only the charsmap is used
+        // Precompiled, or the older conversion's Precompiled (+ Strip) + Replace(" {2,}" -> " " or "▁"), of which only the charsmap is used
         Precompiled? normalizer = null;
         bool converted = false;
         if (root.TryGetProperty("normalizer", out var norm) && norm.ValueKind != JsonValueKind.Null)
@@ -83,7 +84,7 @@ internal sealed class Unigram : ITransformerTokenizer
             normalizer = Text(parts[0], "type") == "Precompiled" && (parts.Length == 1 || converted)
                 ? Precompiled.Load(Convert.FromBase64String(Text(parts[0], "precompiled_charsmap") ?? ""), tokenizerJson)
                 : throw new InvalidDataException($"{tokenizerJson}: normalizer {Text(norm, "type")}; StanzaSharp's Unigram supports Precompiled, alone or "
-                    + "followed by a Replace of two or more spaces with one");
+                    + "followed by (a Strip and) a Replace of two or more spaces with one");
         }
 
         // WhitespaceSplit + Metaspace(▁, prepend always, split), as xlm-roberta-large's file has them; the older

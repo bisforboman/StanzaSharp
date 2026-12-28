@@ -3,7 +3,7 @@
 # download a batch's models (every package with a tests/golden/languages/<lang>/<package>.conllu, and the models of each
 # <package>+<processor>=<model>,....conllu, a PipelineOptions.Models choice), run the tests on just
 # those languages (STANZASHARP_LANGUAGES), fail on a skipped test, delete the models, next batch. The languages' models
-# come to about 31 GB (Odia's 2.3 GB with its transformer, google/muril-large-cased; Swedish's 1.2 GB with KBLab/bert-base-swedish-cased), more than a runner holds at once
+# come to about 38 GB (es, it, pt, fr and nl 1 to 2 GB each more with default_accurate; Odia's 2.3 GB with its transformer, google/muril-large-cased; Swedish's 1.2 GB with KBLab/bert-base-swedish-cased), more than a runner holds at once
 # (owner's decision, 2026-10-30: all of them every night).
 #
 #   tools/test-languages.sh [LANG...]   (default: every folder of tests/golden/languages)
@@ -37,11 +37,12 @@ download() {
 run() {
   local -a batch=("$@")
   local results="TestResults/languages-${batch[0]}"
-  # the model choices' rows and Swedish KB-BERT's long-sentence test only where their language is in the batch (else they skip)
+  # the model choices' rows and KB-BERT's and BERTimbau's long-sentence tests only where their language is in the batch (else they skip)
   local filter="FullyQualifiedName~LanguageGoldenTests.Process_MatchesGolden"
   for lang in "${batch[@]}"; do
     compgen -G "tests/golden/languages/$lang/*+*.conllu" > /dev/null && filter+="|FullyQualifiedName~LanguageGoldenTests.Models_MatchGolden"
     [ "$lang" = sv ] && filter+="|FullyQualifiedName~LanguageGoldenTests.SwedishKbBert_"
+    [ "$lang" = pt ] && filter+="|FullyQualifiedName~LanguageGoldenTests.PortugueseBertimbau_"
   done
   echo "::group::${batch[*]}"
   STANZASHARP_LANGUAGES=$(IFS=,; echo "${batch[*]}") dotnet test tests/StanzaSharp.Tests -c Release --no-build \

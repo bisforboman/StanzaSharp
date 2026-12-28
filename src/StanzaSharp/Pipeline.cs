@@ -48,7 +48,8 @@ public sealed class Pipeline : IDisposable
     // _charlm tokenizer and lemmatizer and google/electra-large-discriminator (Transformers); the treebank packages
     // tokenize to depparse only (combined has default's models, eslspok no mwt and the identity lemmatizer, the biomedical
     // craft, genia and mimic no mwt and their own word vectors). German: default_fast keeps ner and sentiment's charlm
-    // models; default_accurate is on german-nlp-group/electra-base-german-uncased.
+    // models; default_accurate is on german-nlp-group/electra-base-german-uncased. The others' default_accurate read the
+    // transformers of Transformers.
     internal static readonly Dictionary<string, string[]> SupportedPackages = new Dictionary<string, string[]>
     {
         [English] =
