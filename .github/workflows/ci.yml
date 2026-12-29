@@ -372,7 +372,10 @@ jobs:
           # UPOS logits near |285|; docs/performance/round-26-torchsharp-intel-drift.md). These two pick the same kernels on
           # every x64 CPU: results are bit-identical on all runners drawn. Test environment only; users keep the defaults.
           if [ "$RUNNER_ARCH" = X64 ]; then export ATEN_CPU_CAPABILITY=default MKL_CBWR=COMPATIBLE,STRICT; fi
-          dotnet test StanzaSharp.slnx -c Release --no-build --blame-hang-timeout 30m --blame-hang-dump-type none --logger trx --results-directory TestResults --filter "$filter"
+          # Shard 4's classes each load transformers of 1 to 2 GB: side by side they ran the runner (16 GB) out of memory, which
+          # shows only as "The runner has received a shutdown signal". So one class at a time (docs/ci.md).
+          serial=(); if [ "${{ matrix.shard }}" = 4 ]; then serial=(-- xUnit.MaxParallelThreads=1); fi
+          dotnet test StanzaSharp.slnx -c Release --no-build --blame-hang-timeout 30m --blame-hang-dump-type none --logger trx --results-directory TestResults --filter "$filter" "${serial[@]}"
 
       # A skipped test here means the models (English or German; or, for Run_PythonStanza_*, Python Stanza) were not
       # found; no test at all, a broken filter.

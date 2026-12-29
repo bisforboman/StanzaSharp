@@ -67,6 +67,11 @@ How `.github/workflows/` test and publish StanzaSharp, and the decisions behind 
       (`tools/ci-models.sh embeddings`: all-MiniLM-L6-v2 and multilingual-e5-small into models/embeddings, 560 MB, with
       retries, no cache, like the transformers); a pull request runs it also for `src/StanzaSharp.Embeddings/`,
       `tests/golden/embeddings/` and the `Embedding*` test classes.
+      It runs one test class at a time (`xUnit.MaxParallelThreads=1`, 2026-12-29): each class loads transformers of 1 to
+      2 GB, and side by side they ran out of the runner's 16 GB. GitHub then says only "The runner has received a
+      shutdown signal" or "lost communication with the server", with the Test step cancelled within a minute (twice in
+      two days; reproduced on a 16 GB machine, where the kernel killed the tests after 73 s). Seeing that message at the
+      same step twice is a memory problem, not GitHub's.
     - 1: the complement of 2, 3 and 4 (ConcurrencyTests' cancellation cases and every other class, new ones too):
       123 tests, 14.6 min. So the union is always the whole suite, each test once (checked with `--list-tests`).
     - Expected wall per shard on full: ~12–15 min (was 38–44 for one job); light: ~4–6 min.

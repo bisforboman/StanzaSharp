@@ -8,6 +8,19 @@ Output is verified against Python Stanza 1.15.1 and its English models (`ModelDo
 Unreleased changes are one file each under [`changes/`](changes/README.md), so pull requests don't conflict here;
 a release folds them in (`python tools/changelog.py release X.Y.Z`).
 
+## [1.19.0] - 2026-12-29
+
+### Added
+- `Package = "default_accurate"` for Spanish, French, Italian, Portuguese and Dutch: Stanza's most accurate models of each,
+  on both backends, byte for byte with Python Stanza. They read a transformer (BERTIN, CamemBERT-large, dbmdz's Italian
+  ELECTRA, BERTimbau-large, RobBERT-2023-large), which `stanzasharp download` fetches from Hugging Face: 1 to 2 GB in all per
+  language.
+
+### Changed
+- StanzaSharp.Embeddings: the encoder computes attention in float32 instead of double, which takes about 15% less time on
+  all-MiniLM-L6-v2 (now about ONNX Runtime's speed). The vectors' low bits differ from 1.18.0's: they are still within
+  1e-4 of sentence-transformers', and still the same bits on every CPU, batch and thread count. Pipelines are unchanged.
+
 ## [1.18.0] - 2026-12-27
 
 ### Added
