@@ -402,7 +402,7 @@ internal sealed class ConstituencyParser : IDisposable
         return parts[0]!.GetValue<string>();
     }
 
-    private static void CheckSupported(JsonNode p, JsonNode config)
+    internal static void CheckSupported(JsonNode p, JsonNode config)
     {
         void Require(string key, string expected)
         {
@@ -430,6 +430,8 @@ internal sealed class ConstituencyParser : IDisposable
             throw new NotSupportedException("Relative attention is not ported");
         if (config["maxout_k"]?.GetValue<int>() > 0)
             throw new NotSupportedException("Maxout output layers are not ported");
+        if (config["max_label_composition"]?.ToString() is not (null or "none")) // Stanza 1.16 (#315)
+            throw new NotSupportedException($"max_label_composition {config["max_label_composition"]} is not ported");
     }
 
     private static string[] Strings(JsonNode? array) => Checkpoint.Strings(array); // "words" is long: a JsonValue in a .pt

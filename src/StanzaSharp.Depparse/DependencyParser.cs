@@ -408,7 +408,7 @@ internal sealed class DependencyParser : IDisposable
         return _net.Forward(input, labelScores, cancellationToken);
     }
 
-    private static void CheckSupported(JsonNode root, JsonNode config)
+    internal static void CheckSupported(JsonNode root, JsonNode config)
     {
         void Require(bool ok, string what)
         {
@@ -421,6 +421,10 @@ internal sealed class DependencyParser : IDisposable
         Require(Flag("char", false) && config["char_emb_dim"]!.GetValue<int>() > 0, "a configuration without character features");
         Require(config["word_emb_dim"]!.GetValue<int>() > 0 && config["tag_emb_dim"]!.GetValue<int>() > 0, "disabled word or tag embeddings");
         Require(Flag("use_upos", true) && Flag("use_xpos", true) && Flag("use_ufeats", true), "a subset of UPOS/XPOS/UFeats");
+
+        // Stanza 1.16 feeds the UFeats embedding to the models trained with this flag, where the older ones (and our nets) take
+        // the tag embedding a second time: without this check such a model would load and parse wrongly (#315).
+        Require(!Flag("ufeats_embedding_fixed", false), "the UFeats embedding (ufeats_embedding_fixed, Stanza 1.16)");
         Require(!Flag("reversed", false), "reversed sentences");
         foreach (var key in new[] { "word", "lemma" })
             Require(root["vocab"]![key]!["lower"]!.GetValue<bool>(), $"a cased {key} vocab");

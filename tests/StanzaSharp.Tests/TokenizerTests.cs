@@ -1,4 +1,5 @@
 using System.Text.Json.Nodes;
+using System.Text.RegularExpressions;
 using StanzaSharp.Nn;
 using StanzaSharp.Tokenize;
 using Xunit.Abstractions;
@@ -136,6 +137,62 @@ public class TokenizerTests(ITestOutputHelper output, SharedPipelines pipelines)
         Assert.Empty(tokenizer.Process(" \n\n \t").Sentences);
     }
 
+    private static readonly Regex Mask = new(Tokenizer.MaskPattern);
+
+    private static List<(int Start, int End)> Masks(string text)
+    {
+        var result = new List<(int Start, int End)>();
+        for (int pos = 0; Tokenizer.NextMask(text, pos, out int start, out int end); pos = end)
+            result.Add((start, end));
+        return result;
+    }
+
+    /// <summary>
+    /// <see cref="Tokenizer.NextMask"/> finds exactly the matches of a plain search with Stanza's MASK_RE: matches that
+    /// follow each other directly or after a dot, the golden texts, and a fuzz over the characters the patterns turn on.
+    /// </summary>
+    [Fact]
+    public void NextMask_FindsTheMatchesOfMaskRe()
+    {
+        int matches = 0, adjacent = 0;
+        void Check(string s)
+        {
+            var expected = Mask.Matches(s).Select(m => (Start: m.Index, End: m.Index + m.Length)).ToList();
+            Assert.True(expected.SequenceEqual(Masks(s)), s);
+            matches += expected.Count;
+            adjacent += expected.Zip(expected.Skip(1)).Count(p => p.Second.Start - p.First.End <= 1);
+        }
+
+        foreach (var s in new[] { "a@b.c@d.e", "a@b.c.d@e.f", "a@b.c_d@e.f", "a@b.c-@d.e", "a@[1.2.3.4]b@c.d", "a@[1.2.3.4].b@c.d", "a@[1.2.3.4]b.com.cn", "x.a@b.c", ".a@b.c", "..a@b.c", "é.com.cn", "aé@b.c" })
+            Check(s);
+        foreach (var file in Directory.GetFiles(Repo.Golden, "*.txt"))
+            Check(File.ReadAllText(file));
+        string[] pieces =
+        [
+            "a", "b", "Z", "9", "1.2.3.4", "@", "@", ".", ".", "..", "-", "_", "+", "a@b.c", "@[1.2.3.4]", "[", "]", ":", "\"", "\\", " ",
+            "www.", "http://", "https://", ".com", ".co", ".org.", "é", "x.y",
+        ];
+        var random = new Random(116);
+        for (int i = 0; i < 300_000; i++)
+            Check(string.Concat(Enumerable.Range(0, random.Next(1, 14)).Select(_ => pieces[random.Next(pieces.Length)])));
+        output.WriteLine($"{matches} matches, {adjacent} at most one character after the one before");
+        Assert.True(matches > 10_000 && adjacent > 1000);
+    }
+
+    /// <summary>Long runs take linear time: a plain search takes over a minute on the first two.</summary>
+    [Theory]
+    [InlineData("a")]
+    [InlineData("a.")]
+    [InlineData("a@b.c.")]
+    public void NextMask_LongRunsAreLinear(string unit)
+    {
+        var text = string.Concat(Enumerable.Repeat(unit, 200_000 / unit.Length)) + " x@";
+        var watch = System.Diagnostics.Stopwatch.StartNew();
+        Masks(text);
+        output.WriteLine($"{watch.ElapsedMilliseconds} ms");
+        Assert.True(watch.Elapsed < TimeSpan.FromSeconds(10), $"{watch.Elapsed}");
+    }
+
     /// <summary>
     /// The e-mail/URL regex's matches, one per alternative of its pattern, each containing only the one literal of
     /// <see cref="Tokenizer.MaskLiterals"/> it needs: the list misses none of these, and each literal is needed.
@@ -155,21 +212,21 @@ public class TokenizerTests(ITestOutputHelper output, SharedPipelines pipelines)
     [InlineData("bbc.co.uk and site.com.au", ".co")]
     public void MaskLiterals_EveryAlternativeNeedsOne(string text, string literal)
     {
-        Assert.Matches(Tokenizer.MaskRe(), text);
+        Assert.Matches(Mask, text);
         Assert.Contains(literal, text);
         string[] all = ["@", "://", "www.", ".gov", ".org", ".edu", ".net", ".co"];
         Assert.All(all.Where(l => l != literal && !literal.Contains(l)), l => Assert.DoesNotContain(l, text));
         Assert.True(text.AsSpan().ContainsAny(Tokenizer.MaskLiterals));
     }
 
-    /// <summary>Where <see cref="Tokenizer.MaskRe"/> matches, a literal is present: the golden texts and a fuzz.</summary>
+    /// <summary>Where <see cref="Tokenizer.MaskPattern"/> matches, a literal is present: the golden texts and a fuzz.</summary>
     [Fact]
     public void MaskLiterals_PresentWhereverTheRegexMatches()
     {
         int matched = 0;
         void Check(string s)
         {
-            if (!Tokenizer.MaskRe().IsMatch(s))
+            if (!Mask.IsMatch(s))
                 return;
             matched++;
             Assert.True(s.AsSpan().ContainsAny(Tokenizer.MaskLiterals), s);
