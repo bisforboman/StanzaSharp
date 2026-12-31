@@ -69,8 +69,9 @@ What the English checkpoints actually use (Stanza 1.15.0). Port only these paths
   - A ROOT word (id 3 in every vocab, `"\n"` for the charlms) is prepended to each sentence.
   - Input 2423 = trans_pretrained 125 + word 75 + lemma 75 + (UPOS+XPOS) 50 *twice* + charlm 2048.
     Stanza appends the tag embedding a second time where it computes the UFeats one, so the
-    `ufeats_emb` weights are never used. Words and lemmas are lowercased for their vocabs and
-    `simplify_punct`ed, as in the tagger.
+    `ufeats_emb` weights are never used. Models trained with Stanza 1.16
+    (`ufeats_embedding_fixed`) take the UFeats embedding there; not ported yet, so Load refuses them (#315).
+    Words and lemmas are lowercased for their vocabs and `simplify_punct`ed, as in the tagger.
   - A 3-layer highway biLSTM, hidden 400, learned `h_init`/`c_init` (the tagger's `HighwayLstm`).
   - Deep biaffine (pairwise) arc and label scorers (hidden 400, 49 labels), plus `linearization`
     and `distance` terms added to the arc scores. No arc embedding.

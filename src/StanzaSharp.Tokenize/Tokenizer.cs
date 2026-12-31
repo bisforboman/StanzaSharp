@@ -59,14 +59,47 @@ internal sealed partial class Tokenizer : IDisposable
     ];
 
     // utils.py: EMAIL_RAW_RE and URL_RAW_RE, combined as MASK_RE. Matches are forced into one token.
-    private const string EmailRe = """"(?:[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*|"(?:[\x01-\x08\x0b\x0c\x0e-\x1f\x21\x23-\x5b\x5d-\x7f]|\\[\x01-\x09\x0b\x0c\x0e-\x7f])*")@(?:(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?|\[(?:(?:(?:2(?:5[0-5]|[0-4][0-9])|1[0-9][0-9]|[1-9]?[0-9]))\.){3}(?:(?:2(?:5[0-5]|[0-4][0-9])|1[0-9][0-9]|[1-9]?[0-9])|[a-z0-9-]*[a-z0-9]:(?:[\x01-\x08\x0b\x0c\x0e-\x1f\x21-\x5a\x53-\x7f]|\\[\x01-\x09\x0b\x0c\x0e-\x7f])+)\])"""";
-    private const string UrlRe = """"(?:https?:\/\/(?:www\.|(?!www))[a-zA-Z0-9][a-zA-Z0-9-]+[a-zA-Z0-9]\.[^\s"]{2,}|www\.[a-zA-Z0-9][a-zA-Z0-9-]+[a-zA-Z0-9]\.[^\s"]{2,}|https?:\/\/(?:www\.|(?!www))[a-zA-Z0-9]+\.[^\s"]{2,}|www\.[a-zA-Z0-9]+\.[^\s"]{2,})|[a-zA-Z0-9]+\.(?:gov|org|edu|net|com|co)(?:\.[^\s"]{2,})"""";
+    private const string EmailUnquotedRe = """"[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*"""";
+    private const string EmailQuotedRe = """"(?:"(?:[\x01-\x08\x0b\x0c\x0e-\x1f\x21\x23-\x5b\x5d-\x7f]|\\[\x01-\x09\x0b\x0c\x0e-\x7f])*")"""";
+    private const string EmailDomainRe = """"(?:(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?|\[(?:(?:(?:2(?:5[0-5]|[0-4][0-9])|1[0-9][0-9]|[1-9]?[0-9]))\.){3}(?:(?:2(?:5[0-5]|[0-4][0-9])|1[0-9][0-9]|[1-9]?[0-9])|[a-z0-9-]*[a-z0-9]:(?:[\x01-\x08\x0b\x0c\x0e-\x1f\x21-\x5a\x53-\x7f]|\\[\x01-\x09\x0b\x0c\x0e-\x7f])+)\])"""";
+    private const string UrlPrefixedRe = """"(?:https?:\/\/(?:www\.|(?!www))[a-zA-Z0-9][a-zA-Z0-9-]+[a-zA-Z0-9]\.[^\s"]{2,}|www\.[a-zA-Z0-9][a-zA-Z0-9-]+[a-zA-Z0-9]\.[^\s"]{2,}|https?:\/\/(?:www\.|(?!www))[a-zA-Z0-9]+\.[^\s"]{2,}|www\.[a-zA-Z0-9]+\.[^\s"]{2,})"""";
+    private const string UrlDomainRe = """"[a-zA-Z0-9]+\.(?:gov|org|edu|net|com|co)(?:\.[^\s"]{2,})"""";
 
-    [GeneratedRegex("(?:" + EmailRe + "|" + UrlRe + ")")]
-    internal static partial Regex MaskRe();
+    /// <summary>Stanza's MASK_RE. Searching with it is quadratic on long runs (<c>aaaa...</c>, <c>a.a.a...</c>), so <see cref="NextMask"/> finds its matches.</summary>
+    internal const string MaskPattern = "(?:(?:" + EmailUnquotedRe + "|" + EmailQuotedRe + ")@" + EmailDomainRe + "|" + UrlPrefixedRe + "|" + UrlDomainRe + ")";
+
+    [GeneratedRegex(@"\G" + MaskPattern)]
+    private static partial Regex MaskAtRe();
+
+    // MASK_RE whose unquoted local part and bare domain start only where a run of their characters does (Stanza 1.16's
+    // MASK_SEARCH_RE): the rest of a run isn't tried again from each of its positions.
+    [GeneratedRegex("(?:(?:" + EmailStartGuard + EmailUnquotedRe + "|" + EmailQuotedRe + ")@" + EmailDomainRe + "|" + UrlPrefixedRe + "|(?<![a-zA-Z0-9])" + UrlDomainRe + ")")]
+    private static partial Regex MaskSearchRe();
+
+    private const string EmailStartGuard = """"(?<![a-z0-9!#$%&'*+/=?^_`{|}~-])(?<![a-z0-9!#$%&'*+/=?^_`{|}~-]\.)"""";
 
     /// <summary>
-    /// Every match of <see cref="MaskRe"/> contains one of these (the pattern is case-sensitive), so a paragraph without
+    /// The first match of <see cref="MaskPattern"/> at or after <paramref name="pos"/>, which is 0 or the end of the match
+    /// before (Stanza 1.16's find_masks). A match starting inside a run also matches from the run's start, unless the match
+    /// before took that start: so the pattern itself is tried at <paramref name="pos"/> first (and after a <c>.</c> there,
+    /// which can separate two parts of a local part).
+    /// </summary>
+    internal static bool NextMask(string text, int pos, out int start, out int end)
+    {
+        (start, end) = (0, 0);
+        if (pos >= text.Length)
+            return false;
+        var match = MaskAtRe().Match(text, pos);
+        if (!match.Success && text[pos] == '.')
+            match = MaskAtRe().Match(text, pos + 1);
+        if (!match.Success)
+            match = MaskSearchRe().Match(text, pos);
+        (start, end) = (match.Index, match.Index + match.Length);
+        return match.Success;
+    }
+
+    /// <summary>
+    /// Every match of <see cref="MaskPattern"/> contains one of these (the pattern is case-sensitive), so a paragraph without
     /// any is skipped. Read off the pattern's alternatives: an e-mail has a literal <c>@</c> after its local part; the
     /// four URL forms start <c>https?:\/\/</c> (<c>://</c>) or <c>www\.</c>; the last one has
     /// <c>\.(?:gov|org|edu|net|com|co)</c>, and ".com" contains ".co". <c>MaskLiterals_*</c> tests check it.
@@ -356,7 +389,7 @@ internal sealed partial class Tokenizer : IDisposable
         public required string Text;     // the units, concatenated
         public required int[] UnitStart; // [Length + 1]: unit i is Text[UnitStart[i]..UnitStart[i + 1]]
         public required int[] Starts;    // UTF-16 offset of each unit in the original text, where it has the same length
-        public bool MayHaveMask;         // contains one of MaskLiterals, so MaskRe may match
+        public bool MayHaveMask;         // contains one of MaskLiterals, so MaskPattern may match
 
         // While its batch runs: rented, the first Length (ids, charlm ids) and Length * featDim (features) elements valid.
         public long[]? Ids;
@@ -791,9 +824,9 @@ internal sealed partial class Tokenizer : IDisposable
         if (!para.MayHaveMask)
             return;
 
-        foreach (var m in MaskRe().EnumerateMatches(para.CodePoints))
+        for (int pos = 0; NextMask(para.CodePoints, pos, out int first, out int after); pos = after)
         {
-            int first = m.Index, end = m.Index + m.Length - 1;
+            int end = after - 1;
             for (int i = first; i < end; i++)
                 pred[i] = 0;
             if (pred[end] == 0)

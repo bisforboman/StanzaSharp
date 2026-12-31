@@ -244,9 +244,11 @@ Tokenizer notes:
   - Those later windows run only the unfinished rows (`Tokenizer.LiveRows`, round 15: 2.4x on the benchmark text), plus
     finished (all-padding) rows placed before the last live row until `Gemm.Run`'s single-row kernel (row m − 1 when
     m % 6 is 1) falls on the same row as with the whole batch, so every used logit keeps its bits on every path.
-- `FixLabels` runs the e-mail/URL regex (`MaskRe`) only on paragraphs containing one of `MaskLiterals` (`@`, `://`,
+- `FixLabels` runs the e-mail/URL search (`Tokenizer.NextMask`) only on paragraphs containing one of `MaskLiterals` (`@`, `://`,
   `www.`, `.gov` ... read off the pattern's alternatives; round 16). If the pattern changes, re-derive them; the
   `MaskLiterals_*` tests check every alternative and a fuzz.
+- `NextMask` is Stanza 1.16's `find_masks` (ported 2026-12-31 ahead of 1.16, owner's decision, #315): the matches of 1.15.1's
+  `MASK_RE` (`MaskPattern`), without its quadratic time on long runs. `NextMask_FindsTheMatchesOfMaskRe` compares the two.
 - Regexes Stanza runs over a paragraph's code points (`STRUCTURAL_FEATURES`, `MASK_RE`) run on `Paragraph.CodePoints`,
   one char per unit (a non-BMP digit → `٠`, letter/number → `ª`, else U+FFFD), so match indices are unit indices; on
   the UTF-16 text a surrogate pair broke `\b` and counted twice in `{2,}` (found by `tools/text_fuzz.py`).
