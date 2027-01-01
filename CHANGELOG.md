@@ -8,6 +8,15 @@ Output is verified against Python Stanza 1.15.1 and its English models (`ModelDo
 Unreleased changes are one file each under [`changes/`](changes/README.md), so pull requests don't conflict here;
 a release folds them in (`python tools/changelog.py release X.Y.Z`).
 
+## [1.19.1] - 2027-01-01
+
+### Fixed
+- Tokenizer: a very long run of letters, or of letters and dots, in a paragraph with an `@` or a URL took time quadratic
+  in its length in the e-mail/URL search (3.4 s for 40,000 characters); it is now linear. The tokens are the same.
+- `Pipeline.Load` throws `NotSupportedException` for a depparse model of Stanza 1.16 that reads the UFeats embedding
+  (`ufeats_embedding_fixed`) and for a constituency model with `max_label_composition`. They loaded before and parsed
+  wrongly. No model `ModelDownloader` fetches is affected.
+
 ## [1.19.0] - 2026-12-29
 
 ### Added

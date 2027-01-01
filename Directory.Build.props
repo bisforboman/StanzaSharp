@@ -72,13 +72,13 @@
        baseline's is itself an error (CP0003). CI's build-test packs with a version of its own to run the check. -->
   <PropertyGroup Condition="('$(MSBuildProjectName)' == 'StanzaSharp' Or '$(MSBuildProjectName)' == 'StanzaSharp.Cuda') And !$(Version.StartsWith('0.'))">
     <EnablePackageValidation>true</EnablePackageValidation>
-    <PackageValidationBaselineVersion>1.18.0</PackageValidationBaselineVersion>
+    <PackageValidationBaselineVersion>1.19.0</PackageValidationBaselineVersion>
   </PropertyGroup>
   <!-- StanzaSharp.Embeddings (#268): validated from its first pack, against a baseline only once a release has published
        it. tools/changelog.py release fills EmbeddingsBaselineVersion like PackageValidationBaselineVersion, from the
        first release after the one that added the package. -->
   <PropertyGroup Condition="'$(MSBuildProjectName)' == 'StanzaSharp.Embeddings' And !$(Version.StartsWith('0.'))">
-    <EmbeddingsBaselineVersion>1.18.0</EmbeddingsBaselineVersion>
+    <EmbeddingsBaselineVersion>1.19.0</EmbeddingsBaselineVersion>
     <EnablePackageValidation>true</EnablePackageValidation>
     <PackageValidationBaselineVersion Condition="'$(EmbeddingsBaselineVersion)' != ''">$(EmbeddingsBaselineVersion)</PackageValidationBaselineVersion>
   </PropertyGroup>
